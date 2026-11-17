@@ -12,11 +12,16 @@
 :root[data-theme="dark"]{--bg:#0f1b1a;--card:#172625;--ink:#e6f1ef;--sub:#a3bab6;--line:#2c4240;--acc:#4fd1c5;--accfg:#06201d;--stop:#ff9b90;--stopbg:#3a1c19;--wait:#f5c26b;--waitbg:#3a2c10;--go:#7fddaa;--gobg:#143324;--info:#8cc7f0;--infobg:#142b3b}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.65;font-size:16px}
-main{width:90%;margin:0 auto;padding:20px 16px 40px}
+main{width:95%;margin:0 auto;padding:20px 16px 40px}
 h1{font-size:1.5rem;line-height:1.3;margin:4px 0 6px}h2{font-size:1.15rem;margin:0 0 10px}h3{font-size:1rem;margin:16px 0 6px}p{margin:0 0 10px}
 .lead{color:var(--sub)}.small{font-size:.85rem;color:var(--sub)}
 .notice{background:var(--infobg);color:var(--info);border-radius:10px;padding:10px 12px;font-size:.9rem;margin:12px 0 16px}
-.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:16px;padding-bottom:2px}
+.tab-nav{display:flex;align-items:center;gap:6px;margin-bottom:16px}
+.tabs{display:flex;flex:1;min-width:0;gap:6px;overflow-x:auto;padding:4px 2px;scrollbar-width:none;cursor:grab}
+.tabs::-webkit-scrollbar{display:none}
+.tabs.dragging{cursor:grabbing;user-select:none}
+.tab-shift{flex:0 0 34px;width:34px;height:34px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink);font:inherit;font-size:1.2rem;line-height:1;cursor:pointer}
+.tab-shift:disabled{opacity:.35;cursor:default}
 .tabs button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px;border-radius:999px;font:inherit;font-size:.92rem;cursor:pointer;white-space:nowrap}
 .tabs button[aria-selected="true"]{background:var(--acc);color:var(--accfg);border-color:var(--acc);font-weight:700}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -29,8 +34,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .res h2{font-size:1.2rem;margin-bottom:6px}.stop h2{color:var(--stop)}.wait h2{color:var(--wait)}.go h2{color:var(--go)}.ask h2{color:var(--info)}
 .rule{background:var(--bg);border-radius:10px;padding:12px;margin:12px 0}.rule b{display:block;margin-bottom:2px}
 label.f{display:block;font-weight:700;margin:12px 0 4px}
-input[type=date],input[type=datetime-local],input[type=search],textarea{width:100%;font:inherit;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input[type=date],input[type=datetime-local],input[type=time],input[type=search],textarea{width:100%;font:inherit;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 textarea{min-height:110px}
+label.small{display:block;margin:6px 0 4px}
+.date-entry{position:relative;display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+.date-entry:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.date-entry input[type=text]{width:100%;min-width:0;border:0;background:transparent}
+.date-entry input[type=text]:focus{outline:0}
+.date-entry button{flex:0 0 42px;align-self:stretch;border:0;border-left:1px solid var(--line);border-radius:0 8px 8px 0;background:transparent;color:var(--sub);cursor:pointer}
+.date-entry button:hover{color:var(--acc);background:var(--infobg)}
+.date-entry button svg{width:20px;height:20px;vertical-align:middle}
+.date-entry input[type=date]{position:absolute;top:50%;right:0;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none;transform:translateY(-50%)}
 ul{padding-left:20px;margin:6px 0 10px}li{margin-bottom:4px}
 .btn{border:1.5px solid var(--acc);background:var(--acc);color:var(--accfg);padding:10px 14px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;margin:10px 8px 0 0}.btn.ghost{background:transparent;color:var(--acc)}
 .steps{list-style:none;padding:0;counter-reset:s}.steps li{counter-increment:s;position:relative;padding:0 0 14px 40px;margin:0}
@@ -50,10 +64,10 @@ html.big{font-size:29px}html.big body{font-size:29px}html.big .small{font-size:.
 				감염병 등교 판단 도우미
 			</h1>
 			<p class="lead">
-				아플 때 언제 등교할 수 있는지, 출석 인정은 어떻게 받는지 공식 기준으로 알려 드려요.
+				아플 때 언제 등교할 수 있는지, 출석 인정은 어떻게 받는지 알려 드려요.
 			</p>
 			<div class="notice">
-				진단이나 치료를 대신하지 않는 안내예요. 입력한 내용은 저장되지 않아요. 등교 가능 여부는 원칙적으로 의사나 보건소가 판단하고, 학교 안내가 다르면 학교 안내를 먼저 따르세요.
+				진단이나 치료를 대신하지 않아요. 등교 가능 여부는 원칙적으로 의사나 보건소가 판단하고, 학교 안내가 다르면 학교 안내를 먼저 따르세요.
 			</div>
 			<div class="tools">
 				<button aria-pressed="false" class="btn ghost" id="big">
@@ -63,31 +77,35 @@ html.big{font-size:29px}html.big body{font-size:29px}html.big .small{font-size:.
 					다크 모드
 				</button>
 			</div>
-			<div class="tabs" role="tablist">
-				<button aria-selected="true" data-t="judge" role="tab">
-					등교 판단
-				</button>
-				<button aria-selected="false" data-t="dict" role="tab">
-					질병 사전
-				</button>
-				<button aria-selected="false" data-t="attend" role="tab">
-					출석 인정
-				</button>
-				<button aria-selected="false" data-t="exam" role="tab">
-					시험·평가
-				</button>
-				<button aria-selected="false" data-t="log" role="tab">
-					증상 기록장
-				</button>
-				<button aria-selected="false" data-t="prev" role="tab">
-					예방 실천
-				</button>
-				<button aria-selected="false" data-t="memo" role="tab">
-					내 메모
-				</button>
-				<button aria-selected="false" data-t="src" role="tab">
-					출처
-				</button>
+			<div class="tab-nav">
+				<button class="tab-shift" id="tab-left" type="button" aria-label="탭을 왼쪽으로 이동">‹</button>
+				<div class="tabs" role="tablist">
+					<button aria-selected="true" data-t="judge" role="tab">
+						등교 판단
+					</button>
+					<button aria-selected="false" data-t="dict" role="tab">
+						질병 사전
+					</button>
+					<button aria-selected="false" data-t="attend" role="tab">
+						출석 인정
+					</button>
+					<button aria-selected="false" data-t="exam" role="tab">
+						시험·평가
+					</button>
+					<button aria-selected="false" data-t="log" role="tab">
+						증상 기록장
+					</button>
+					<button aria-selected="false" data-t="prev" role="tab">
+						예방 실천
+					</button>
+					<button aria-selected="false" data-t="memo" role="tab">
+						내 메모
+					</button>
+					<button aria-selected="false" data-t="src" role="tab">
+						출처
+					</button>
+				</div>
+				<button class="tab-shift" id="tab-right" type="button" aria-label="탭을 오른쪽으로 이동">›</button>
 			</div>
 			<section class="panel" id="judge">
 				<h2>
@@ -305,7 +323,7 @@ html.big{font-size:29px}html.big body{font-size:29px}html.big .small{font-size:.
 				<label class="f" for="m2">
 					담임 선생님께 연락하는 방법
 				</label>
-				<input id="m2" placeholder="예: 학교 앱 메시지" type="text"/>
+				<input id="m2" placeholder="예: 카카오톡, 문자, 전화" type="text"/>
 				<label class="f" for="m3">
 					우리 학교 규정 메모
 				</label>
@@ -409,7 +427,7 @@ html.big{font-size:29px}html.big body{font-size:29px}html.big .small{font-size:.
 						지침 기준이라 현재와 다를 수 있어요.
 					</li>
 					<li>
-						눈병과 비법정 감염성 질환:
+						눈병:
 						<a href="https://www.law.go.kr/LSW/lsLawLinkInfo.do?lsJoLnkSeq=900724933&chrClsCd=010202" rel="noopener" target="_blank">
 							학교보건법 제8조
 						</a>
@@ -446,12 +464,11 @@ html.big{font-size:29px}html.big body{font-size:29px}html.big .small{font-size:.
 						</a>
 					</li>
 				</ul>
-				<p class="small">
-					대전시교육청의 별도 지침은 확인 중이에요.
-				</p>
 			</section>
 			<p class="small" style="margin-top:20px">
-				탐구 프로젝트로 만든 시제품이에요. 의학적 판단은 의료진과 상담하세요.
+				명칭: 버러지특공대 | 서비스 시작 연월일: 2026. 11. 17 | 제호: 전염병알리미<br>
+				팀장: 최지후 | 발행소: 대전광역시 중구 대흥로 110 (대흥동 320-2번지) 3층 2-9반<br>
+				전화번호(문의): 010 - 6267 - 9072 | E-mail: 26-20925@djhs.djsch.kr
 			</p>
 		</main>
 		<script>
@@ -480,13 +497,21 @@ html.big{font-size:29px}html.big body{font-size:29px}html.big .small{font-size:.
 				var h=(d.z?'<p class="notice">'+d.z+'</p>':'')+'<div class="rule"><b>등교중지 기준</b>'+d.r+'</div>'+(d.s?'<p class="small">주요 증상: '+d.s+'</p>':'')+(d.x?'<p>'+d.x+'</p>':'');
 				var c=d.c;
 				if(c&&c.t==="a"){h+='<label class="f">'+c.l+'</label><div class="grid"><button class="opt" data-a="y">네, 모두 앉았어요</button><button class="opt" data-a="n">아직이에요</button></div>'}
-				else if(c){h+='<label class="f" for="dt">'+c.l+'</label><input id="dt" type="'+(c.t==="h"?"datetime-local":"date")+'" value="'+now(c.t==="h")+'">'}
+				else if(c&&c.t==="h"){var initial=now(true);h+='<label class="f" for="dt-date">'+c.l+'</label><div class="date-entry"><input id="dt-date" type="text" inputmode="numeric" autocomplete="off" placeholder="YYYY-MM-DD" value="'+initial.slice(0,10)+'"><button id="dt-calendar" type="button" aria-label="달력에서 날짜 선택"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></button><input id="dt-picker" type="date" value="'+initial.slice(0,10)+'" aria-hidden="true" tabindex="-1"></div><label class="small" for="dt-time">시간 입력</label><input id="dt-time" type="time" value="'+initial.slice(11)+'">'}
+				else if(c){h+='<label class="f" for="dt">'+c.l+'</label><input id="dt" type="date" value="'+now(false)+'">'}
 				h+='<div id="out"></div>';
 				$("dview").innerHTML=h;
 				if(c&&c.t==="a"){Array.prototype.forEach.call($("dview").querySelectorAll("[data-a]"),function(x){x.onclick=function(){out(d,x.dataset.a==="y"?null:"wait",x.dataset.a)}})}
+				else if(c&&c.t==="h"){
+				$("dt-calendar").onclick=function(){var picker=$("dt-picker");if(typeof picker.showPicker==="function")picker.showPicker();else picker.click()};
+				$("dt-date").oninput=function(){var date=normalizeDate(this.value);$("dt-picker").value=date;calc(d)};
+				$("dt-picker").onchange=function(){$("dt-date").value=this.value;calc(d)};
+				$("dt-time").oninput=function(){calc(d)};
+				calc(d)}
 				else if(c){$("dt").onchange=function(){calc(d)};calc(d)}
 				else out(d,d.k||"ask")}
-				function calc(d){var v=$("dt").value;if(!v)return;var t=new Date(d.c.t==="h"?v:v+"T00:00");
+				function normalizeDate(v){var m=/^(\d{4})[-./](\d{1,2})[-./](\d{1,2})$/.exec(v.trim());if(!m)return "";var y=+m[1],mo=+m[2],day=+m[3];if(y<1000||mo<1||mo>12||day<1||day>31)return "";var t=new Date(y,mo-1,day);return t.getFullYear()===y&&t.getMonth()===mo-1&&t.getDate()===day?y+"-"+pad(mo)+"-"+pad(day):""}
+				function calc(d){var v;if(d.c.t==="h"){var date=normalizeDate($("dt-date").value),clock=$("dt-time").value;if(!date){$("out").innerHTML='<p class="small" role="status">날짜를 YYYY-MM-DD 형식으로 입력하거나 달력에서 선택해 주세요.</p>';return}if(!clock){$("out").innerHTML='<p class="small" role="status">열이 내린 시간을 입력해 주세요.</p>';return}v=date+"T"+clock}else{v=$("dt").value;if(!v)return}var t=new Date(d.c.t==="h"?v:v+"T00:00");
 				if(d.c.t==="h")t=new Date(t.getTime()+d.c.v*36e5);else t.setDate(t.getDate()+d.c.v);
 				var end=fmt(t,d.c.t==="h");var pass=t<=new Date();
 				out(d,pass?"go":"wait",end)}
@@ -500,10 +525,23 @@ html.big{font-size:29px}html.big body{font-size:29px}html.big .small{font-size:.
 				var msg=k==="free"?"안녕하세요. 우리 아이가 "+d.n+" 증상이 있어 알려 드립니다. 몸 상태가 나아지지 않으면 진료를 받고 다시 연락드리겠습니다.":"안녕하세요. 우리 아이가 "+d.n+" 때문에 등교하지 못합니다. 등교중지 기준은 “"+d.r+"”입니다."+(k==="wait"&&e&&e!=="n"?" 예상 복귀 시점은 "+e+" 이후입니다.":"")+" 출석 인정을 위해 진단서나 소견서를 제출하겠습니다. 확인 부탁드립니다.";
 				$("out").innerHTML='<div class="res '+r[0]+'"><h2>'+r[1]+'</h2>'+r[2]+'</div><label class="f" for="msg">담임 선생님께 보낼 메시지</label><textarea id="msg" readonly>'+msg+'</textarea><button class="btn" id="cp">메시지 복사</button><span class="small" id="cm"></span>';
 				$("cp").onclick=function(){var t=$("msg");t.select();try{navigator.clipboard.writeText(t.value).then(function(){$("cm").textContent="복사했어요"},function(){$("cm").textContent="길게 눌러서 직접 복사하세요"})}catch(e){$("cm").textContent="길게 눌러서 직접 복사하세요"}}}
-				function list(q){var h="";D.filter(function(d){return !q||(d.n+d.s).indexOf(q)>-1}).forEach(function(d){h+="<details><summary>"+d.n+"</summary><p>"+(d.z?d.z+"<br>":"")+(d.s?"주요 증상: "+d.s+"<br>":"")+"등교중지 기준: "+d.r+(d.x?"<br>"+d.x:"")+"</p></details>"});$("dlist").innerHTML=h||"<p>찾는 질병이 없어요. 의사나 보건교사에게 물어보세요.</p>"}
+				function hangulParts(s){var a=["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"],v=["ㅏ","ㅐ","ㅑ","ㅒ","ㅓ","ㅔ","ㅕ","ㅖ","ㅗ","ㅘ","ㅙ","ㅚ","ㅛ","ㅜ","ㅝ","ㅞ","ㅟ","ㅠ","ㅡ","ㅢ","ㅣ"],f=["","ㄱ","ㄲ","ㄳ","ㄴ","ㄵ","ㄶ","ㄷ","ㄹ","ㄺ","ㄻ","ㄼ","ㄽ","ㄾ","ㄿ","ㅀ","ㅁ","ㅂ","ㅄ","ㅅ","ㅆ","ㅇ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];return Array.prototype.map.call(s,function(ch){var n=ch.charCodeAt(0)-44032;if(n<0||n>=11172)return ch;return a[Math.floor(n/588)]+v[Math.floor(n%588/28)]+f[n%28]}).join("")}
+				function hangulInitials(s){var a=["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];return Array.prototype.map.call(s,function(ch){var n=ch.charCodeAt(0)-44032;return n>=0&&n<11172?a[Math.floor(n/588)]:ch}).join("")}
+				function list(q){var term=q.toLowerCase(),parts=hangulParts(term),isInitial=/^[ㄱ-ㅎ]+$/.test(q),results=D.filter(function(d){var text=(d.n+d.s).toLowerCase();return !q||text.indexOf(term)>-1||hangulParts(text).indexOf(parts)>-1||(isInitial&&hangulInitials(text).indexOf(q)>-1)});if(q&&!results.length)results=D.filter(function(d){return d.id==="etc"});var h="";results.forEach(function(d){h+="<details><summary>"+d.n+"</summary><p>"+(d.z?d.z+"<br>":"")+(d.s?"주요 증상: "+d.s+"<br>":"")+"등교중지 기준: "+d.r+(d.x?"<br>"+d.x:"")+"</p></details>"});$("dlist").innerHTML=h||"<p>찾는 질병이 없어요. 의사나 보건교사에게 물어보세요.</p>"}
 				$("q").oninput=function(){list(this.value.trim())};list("");
 				function tab(t){Array.prototype.forEach.call(document.querySelectorAll(".tabs button"),function(b){b.setAttribute("aria-selected",b.dataset.t===t)});["judge","dict","attend","exam","log","prev","memo","src"].forEach(function(i){$(i).hidden=i!==t});window.scrollTo(0,0)}
 				Array.prototype.forEach.call(document.querySelectorAll(".tabs button"),function(b){b.onclick=function(){tab(b.dataset.t)}});
+				var tabs=document.querySelector(".tabs"),tabLeft=$("tab-left"),tabRight=$("tab-right");
+				function updateTabControls(){var max=tabs.scrollWidth-tabs.clientWidth;tabLeft.hidden=tabRight.hidden=max<=1;tabLeft.disabled=tabs.scrollLeft<=1;tabRight.disabled=tabs.scrollLeft>=max-1}
+				tabLeft.onclick=function(){tabs.scrollBy({left:-Math.max(120,tabs.clientWidth*.7),behavior:"smooth"})};
+				tabRight.onclick=function(){tabs.scrollBy({left:Math.max(120,tabs.clientWidth*.7),behavior:"smooth"})};
+				tabs.onscroll=updateTabControls;window.addEventListener("resize",updateTabControls);updateTabControls();
+				var dragX=null,dragScroll=0,draggedTabs=false,suppressTabClick=false;
+				tabs.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse"||e.button!==0)return;dragX=e.clientX;dragScroll=tabs.scrollLeft;draggedTabs=false});
+				window.addEventListener("pointermove",function(e){if(dragX===null)return;var dx=e.clientX-dragX;if(Math.abs(dx)>4){draggedTabs=true;tabs.classList.add("dragging")}if(draggedTabs)tabs.scrollLeft=dragScroll-dx});
+				function endTabDrag(){if(dragX===null)return;dragX=null;tabs.classList.remove("dragging");if(draggedTabs){suppressTabClick=true;window.setTimeout(function(){suppressTabClick=false},400)}draggedTabs=false}
+				window.addEventListener("pointerup",endTabDrag);window.addEventListener("pointercancel",endTabDrag);
+				tabs.addEventListener("click",function(e){if(suppressTabClick){e.preventDefault();e.stopImmediatePropagation();suppressTabClick=false}},true);
 				function checks(id,a,cb){$(id).innerHTML=a.map(function(x,n){return '<label><input type="checkbox" data-n="'+n+'"><span>'+x+'</span></label>'}).join("");if(cb)$(id).onchange=cb}
 				checks("chk",["진단서 또는 의견서(소견서, 진료확인서)","병명과 진료 기간이 적혀 있는지 확인","결석계(학교 양식)","2일 이내라면 학부모 의견서나 처방전","결석한 날부터 5일 이내 제출"]);
 				var P=["외출 후 비누로 손 씻기","식사 전 손 씻기","기침할 때 소매나 휴지로 가리기","쉬는 시간에 교실 환기하기","증상이 있으면 마스크 쓰기"];
