@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>감염병 등교 판단 도우미</title>
+<style>
+:root{--bg:#f2f7f6;--card:#fff;--ink:#14302d;--sub:#4b6360;--line:#d3e0dd;--acc:#0f766e;--accfg:#fff;--stop:#b42318;--stopbg:#fdecea;--wait:#9a5b00;--waitbg:#fff4de;--go:#17724a;--gobg:#e6f5ec;--info:#1d5f8a;--infobg:#e8f2fa;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1b1a;--card:#172625;--ink:#e6f1ef;--sub:#a3bab6;--line:#2c4240;--acc:#4fd1c5;--accfg:#06201d;--stop:#ff9b90;--stopbg:#3a1c19;--wait:#f5c26b;--waitbg:#3a2c10;--go:#7fddaa;--gobg:#143324;--info:#8cc7f0;--infobg:#142b3b}}
+:root[data-theme="dark"]{--bg:#0f1b1a;--card:#172625;--ink:#e6f1ef;--sub:#a3bab6;--line:#2c4240;--acc:#4fd1c5;--accfg:#06201d;--stop:#ff9b90;--stopbg:#3a1c19;--wait:#f5c26b;--waitbg:#3a2c10;--go:#7fddaa;--gobg:#143324;--info:#8cc7f0;--infobg:#142b3b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.65;font-size:16px}
+main{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.5rem;line-height:1.3;margin:4px 0 6px}h2{font-size:1.15rem;margin:0 0 10px}h3{font-size:1rem;margin:16px 0 6px}p{margin:0 0 10px}
+.lead{color:var(--sub)}.small{font-size:.85rem;color:var(--sub)}
+.notice{background:var(--infobg);color:var(--info);border-radius:10px;padding:10px 12px;font-size:.9rem;margin:12px 0 16px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:16px;padding-bottom:2px}
+.tabs button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px;border-radius:999px;font:inherit;font-size:.92rem;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--acc);color:var(--accfg);border-color:var(--acc);font-weight:700}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:12px;border-radius:12px;font:inherit;cursor:pointer}
+.opt:hover,.opt[aria-pressed="true"]{border-color:var(--acc)}.opt[aria-pressed="true"]{background:var(--infobg)}
+.res{border-radius:12px;padding:16px;border-left:8px solid;margin-top:14px}
+.res.stop{background:var(--stopbg);border-color:var(--stop)}.res.wait{background:var(--waitbg);border-color:var(--wait)}.res.go{background:var(--gobg);border-color:var(--go)}.res.ask{background:var(--infobg);border-color:var(--info)}
+.res h2{font-size:1.2rem;margin-bottom:6px}.stop h2{color:var(--stop)}.wait h2{color:var(--wait)}.go h2{color:var(--go)}.ask h2{color:var(--info)}
+.rule{background:var(--bg);border-radius:10px;padding:12px;margin:12px 0}.rule b{display:block;margin-bottom:2px}
+label.f{display:block;font-weight:700;margin:12px 0 4px}
+input[type=date],input[type=datetime-local],input[type=search],textarea{width:100%;font:inherit;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+textarea{min-height:110px}
+ul{padding-left:20px;margin:6px 0 10px}li{margin-bottom:4px}
+.btn{border:1.5px solid var(--acc);background:var(--acc);color:var(--accfg);padding:10px 14px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;margin:10px 8px 0 0}.btn.ghost{background:transparent;color:var(--acc)}
+.steps{list-style:none;padding:0;counter-reset:s}.steps li{counter-increment:s;position:relative;padding:0 0 14px 40px;margin:0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--accfg);display:grid;place-items:center;font-weight:700;font-size:.9rem}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}.chk input{width:20px;height:20px;margin-top:3px;accent-color:var(--acc)}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{font-weight:700;cursor:pointer}
+a{color:var(--acc);word-break:break-all}.src li{margin-bottom:10px}[hidden]{display:none!important}
+input[type=text],input[type=number],select{width:100%;font:inherit;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+html.big{font-size:19px}html.big body{font-size:19px}html.big .small{font-size:.9rem}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.tools .btn{margin:0}
+.log{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;border-bottom:1px solid var(--line);padding:8px 0}.log button{border:0;background:none;color:var(--stop);font:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<h1>감염병 등교 판단 도우미</h1>
+<p class="lead">아플 때 언제 등교할 수 있는지, 출석 인정은 어떻게 받는지 공식 기준으로 알려 드려요.</p>
+<div class="notice">진단이나 치료를 대신하지 않는 안내예요. 입력한 내용은 저장되지 않아요. 등교 가능 여부는 원칙적으로 의사나 보건소가 판단하고, 학교 안내가 다르면 학교 안내를 먼저 따르세요.</div>
+<div class="tools"><button class="btn ghost" id="big" aria-pressed="false">큰 글씨</button><button class="btn ghost" id="dk">밝은 화면과 어두운 화면 바꾸기</button></div>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-t="judge">등교 판단</button>
+<button role="tab" aria-selected="false" data-t="dict">질병 사전</button>
+<button role="tab" aria-selected="false" data-t="attend">출석 인정</button>
+<button role="tab" aria-selected="false" data-t="exam">시험·평가</button>
+<button role="tab" aria-selected="false" data-t="log">증상 기록장</button>
+<button role="tab" aria-selected="false" data-t="prev">예방 실천</button>
+<button role="tab" aria-selected="false" data-t="memo">내 메모</button>
+<button role="tab" aria-selected="false" data-t="src">출처</button>
+</div>
+
+<section id="judge" class="panel">
+<h2>어떤 병이 의심되거나 진단받았나요?</h2>
+<div class="grid" id="dgrid"></div>
+<div id="dview" aria-live="polite"></div>
+</section>
+
+<section id="dict" class="panel" hidden>
+<h2>질병 사전</h2>
+<input type="search" id="q" placeholder="질병 이름이나 증상으로 찾기" aria-label="질병 검색">
+<div id="dlist" style="margin-top:8px"></div>
+<p class="small">증상이 비슷해도 병을 스스로 구분하기는 어려워요. 의심되면 진료를 받으세요.</p>
+</section>
+
+<section id="attend" class="panel" hidden>
+<h2>출석 인정 안내</h2>
+<h3>등교중지 대상 감염병일 때</h3>
+<ul>
+<li>확진되면 전염력이 사라질 때까지 등교를 중지하고, 의심될 때는 확진 여부가 가려질 때까지 중지해요.</li>
+<li>감염병으로 등교를 중지한 기간은 출석으로 처리돼요. 진료 결과 감염병이 아니어도 결과를 확인하는 기간은 출석으로 인정돼요.</li>
+<li>등교 재개는 원칙적으로 의사나 보건소 판단에 따라요. 격리 기간보다 일찍 등교하려면 감염성이 사라졌다는 의사의 진료확인서나 소견서가 필요해요.</li>
+</ul>
+<h3>일반 질병으로 결석할 때</h3>
+<ol class="steps">
+<li><b>병원에서 서류 받기</b><br>진단서나 의견서(소견서, 진료확인서)에 병명과 진료 기간이 적혀 있어야 해요.</li>
+<li><b>5일 이내에 결석계 내기</b><br>결석한 날부터 5일 이내에 증빙을 붙여 내고 학교장 승인을 받아요.</li>
+<li><b>2일 이내로 짧게 쉬었다면</b><br>상습적이지 않다면 학부모 의견서, 처방전, 담임교사 확인서로도 가능해요.</li>
+</ol>
+<h3>챙길 것 체크</h3>
+<div class="chk" id="chk"></div>
+<h3>결석계 문장 만들기</h3>
+<p class="small">입력한 내용은 저장되지 않아요.</p>
+<label class="f" for="an">학년 반 번호, 이름</label><input type="text" id="an" placeholder="예: 2학년 3반 12번 홍길동">
+<label class="f" for="as">결석 시작일</label><input type="date" id="as">
+<label class="f" for="ae">결석 종료일</label><input type="date" id="ae">
+<label class="f" for="ar">질병</label><select id="ar"></select>
+<label class="f" for="ad">첨부 서류</label><select id="ad"><option>진단서</option><option>의견서(소견서)</option><option>진료확인서</option><option>처방전과 학부모 의견서</option></select>
+<div id="aout"></div>
+<p class="small" style="margin-top:12px">세부 절차와 기한은 학교와 시·도교육청마다 다를 수 있어요. 담임 선생님이나 보건실에 확인하세요.</p>
+</section>
+
+<section id="exam" class="panel" hidden>
+<h2>시험·수행평가가 걱정될 때</h2>
+<details open><summary>감염병으로 등교하지 못하면 시험은 어떻게 되나요?</summary><p>감염병 확진이나 의심으로 평가 기간에 등교를 중지하는 경우는 학교 자체 학업성적관리규정에 따르라고 안내돼 있어요. 규정은 학교마다 달라서 시험 전에 미리 확인하세요.</p></details>
+<details><summary>등교중지 기간은 결석으로 처리되나요?</summary><p>감염병으로 인한 등교중지는 관련 법령에 따라 출석으로 처리돼요.</p></details>
+<details><summary>진료 결과 감염병이 아니었다면요?</summary><p>결과를 확인할 때까지의 기간은 출석으로 인정돼요. 그 뒤에 쉰 날은 일반 질병 결석 절차(5일 이내 결석계)를 따라요.</p></details>
+<details><summary>격리 기간보다 일찍 등교하고 싶다면요?</summary><p>감염성이 사라졌다는 의사의 진료확인서나 소견서가 있으면 등교할 수 있어요. 아픈 몸으로 무리해서 시험을 보러 가기 전에 의사와 학교에 먼저 상담하세요.</p></details>
+<h3>보건교사나 담임 선생님께 미리 물어볼 것</h3>
+<div class="chk" id="qchk"></div>
+<p class="small" style="margin-top:10px">위 내용은 경기도교육청 안내(교육부 매뉴얼 근거)를 바탕으로 했어요. 대전 학교의 규정은 직접 확인하세요.</p>
+</section>
+
+<section id="log" class="panel" hidden>
+<h2>증상 기록장</h2>
+<p class="small">이 기기의 브라우저에만 저장돼요. 기기를 바꾸거나 기록을 지우면 사라져요. 병원이나 학교에 설명할 때 쓰세요.</p>
+<label class="f" for="lt">체온(℃)</label><input type="number" id="lt" step="0.1" min="34" max="43" placeholder="예: 37.8">
+<label class="f" for="ls">증상</label><input type="text" id="ls" placeholder="예: 기침, 두통">
+<div class="chk"><label><input type="checkbox" id="lmd"><span>해열제를 먹었어요</span></label></div>
+<button class="btn" id="lsv">기록 저장</button>
+<h3>최근 기록</h3><div id="llist"></div>
+<button class="btn ghost" id="lcp">병원에 보여 줄 요약 복사</button><button class="btn ghost" id="lcl">전체 삭제</button> <span class="small" id="lm"></span>
+</section>
+
+<section id="memo" class="panel" hidden>
+<h2>내 메모</h2>
+<p class="small">이 기기에만 저장되고 다른 곳으로 전송되지 않아요.</p>
+<label class="f" for="m1">학교 보건실 전화번호</label><input type="text" id="m1" inputmode="tel" placeholder="숫자만 입력해도 돼요">
+<p id="mcall"></p>
+<label class="f" for="m2">담임 선생님께 연락하는 방법</label><input type="text" id="m2" placeholder="예: 학교 앱 메시지">
+<label class="f" for="m3">우리 학교 규정 메모</label><textarea id="m3" placeholder="등교중지, 시험, 결석계 안내 등"></textarea>
+<button class="btn" id="msv">저장</button><button class="btn ghost" id="mcl">지우기</button> <span class="small" id="mm"></span>
+</section>
+
+<section id="prev" class="panel" hidden>
+<h2>손 씻기 6단계</h2>
+<ol class="steps"><li>손바닥과 손바닥을 마주 대고 문질러요.</li><li>손등과 손바닥을 마주 대고 문질러요.</li><li>손바닥을 마주 대고 손깍지를 끼고 문질러요.</li><li>손가락을 마주 잡고 문질러요.</li><li>엄지손가락을 다른 손바닥으로 돌리며 문질러요.</li><li>손가락을 반대편 손바닥에 놓고 손톱 밑을 깨끗이 해요.</li></ol>
+<h3>예방접종 확인</h3>
+<p>질병관리청장은 개학 전에 국가예방접종 내역을 확인하고, 접종하지 않았다면 접종해 달라고 당부했어요. 접종 내역 조회와 접종 가능한 의료기관 찾기는 <a href="https://nip.kdca.go.kr" target="_blank" rel="noopener">질병관리청 예방접종도우미</a>에서 할 수 있어요. 본인 인증이 필요해요.</p>
+<h3>오늘 실천 체크</h3>
+<div class="chk" id="pchk"></div>
+<p class="small" id="pmsg" style="margin-top:10px"></p>
+</section>
+
+<section id="src" class="panel" hidden>
+<h2>기준의 출처</h2>
+<p class="small">최종 확인일: 2026년 11월 17일. 일부 출처는 2차 자료라서 학교 확인이 필요해요.</p>
+<ul class="src">
+<li>등교중지 원칙, 수두, 수족구병, 볼거리, 성홍열, 출석 처리: <a href="https://www.goe.go.kr/resource/old/BBSMSTR_000000030166/BBS_202310131025321600.pdf" target="_blank" rel="noopener">경기도교육청 안내(교육부 매뉴얼 근거)</a></li>
+<li>인플루엔자와 질병 결석 처리: <a href="https://star.moe.go.kr/web/contents/m30103.do?id=34811&amp;schM=view" target="_blank" rel="noopener">학교생활기록부 종합지원포털</a>, <a href="https://news.seoul.go.kr/welfare/archives/547624" target="_blank" rel="noopener">서울시 누리집(질병관리청 Q&amp;A)</a></li>
+<li>홍역, 수두, 볼거리: <a href="https://www.bsbukgu.go.kr/council/board/view.bsbukgu?boardId=BBS_0000087&amp;menuCd=DOM_000000505002000000&amp;paging=ok&amp;startPage=5&amp;dataSid=435405" target="_blank" rel="noopener">질병관리본부 보도자료(부산북구청 게시)</a>, <a href="https://v.daum.net/v/20260321150016907" target="_blank" rel="noopener">부산일보 2026.3</a></li>
+<li>노로바이러스: <a href="https://www.sungshin.ac.kr/health/13724/subview.do" target="_blank" rel="noopener">성신여대 안내(교육부 2016 매뉴얼 인용)</a></li>
+<li>코로나19: <a href="https://www.imaeil.com/page/view/2023052912384877796" target="_blank" rel="noopener">매일신문 2023.5.29</a> 지침 기준이라 현재와 다를 수 있어요.</li>
+<li>눈병과 비법정 감염성 질환: <a href="https://www.law.go.kr/LSW/lsLawLinkInfo.do?lsJoLnkSeq=900724933&amp;chrClsCd=010202" target="_blank" rel="noopener">학교보건법 제8조</a>, <a href="https://www.goe.go.kr/resource/old/BBSMSTR_000000030166/BBS_202401310240429250.pdf" target="_blank" rel="noopener">경기도교육청 Q&amp;A</a>, <a href="https://school.cbe.go.kr/chungbuk-m/M010302/view/1604083?s_idx=66" target="_blank" rel="noopener">충북여자중학교 가정통신문</a>. 학교마다 기간 기준이 달라요.</li>
+<li>감기 등교중지 대상 여부: <a href="https://www.seoil.ac.kr/bbs/seoil/77/152207/download.do" target="_blank" rel="noopener">교육부 매뉴얼 표(서일대 게시본)</a></li>
+<li>예방접종 확인 당부: <a href="https://www.hangyo.com/news/article.html?no=106838" target="_blank" rel="noopener">한국교육신문 보도</a>, 조회 방법: <a href="https://nip.kdca.go.kr" target="_blank" rel="noopener">예방접종도우미</a></li>
+<li>유행 현황: <a href="https://dportal.kdca.go.kr/pot/index.do" target="_blank" rel="noopener">질병관리청 감염병 포털</a></li>
+</ul>
+<p class="small">대전시교육청의 별도 지침은 확인 중이에요.</p>
+</section>
+<p class="small" style="margin-top:20px">탐구 프로젝트로 만든 시제품이에요. 의학적 판단은 의료진과 상담하세요.</p>
+</main>
+<script>
+(function(){
+var D=[
+{id:"flu",n:"인플루엔자(독감)",s:"발열, 두통, 근육통, 인후통, 기침",r:"해열제 없이 열이 내린 뒤 24시간이 지날 때까지",c:{t:"h",v:24,l:"해열제 없이 열이 내린 시각"},x:"소아는 열이 내린 뒤에도 감염력이 남을 수 있어요. 마스크와 손 씻기를 지키세요."},
+{id:"var",n:"수두",s:"피부 발진, 수포, 발열, 피로감",r:"모든 수포에 딱지(가피)가 앉을 때까지",c:{t:"a",l:"모든 물집에 딱지가 앉았나요?"},x:"보통 발진이 생긴 뒤 최소 5일 정도 걸려요."},
+{id:"mumps",n:"유행성이하선염(볼거리)",s:"귀밑 침샘 부종, 발열, 두통, 근육통",r:"증상이 생긴 뒤 5일까지",c:{t:"d",v:5,l:"증상이 시작된 날"},x:"증상이 생기기 3일 전부터 전염이 가능해요."},
+{id:"hfm",n:"수족구병",s:"발열, 손발바닥과 입안의 수포·궤양",r:"수포 발생 후 6일간 또는 딱지가 앉을 때까지",c:{t:"d",v:6,l:"수포가 처음 생긴 날"},x:"딱지가 먼저 앉았다면 의사나 학교에 확인하세요."},
+{id:"scar",n:"성홍열",s:"",r:"항생제 치료를 시작한 뒤 24시간까지",c:{t:"h",v:24,l:"항생제를 먹기 시작한 시각"},x:""},
+{id:"noro",n:"노로바이러스 장염",s:"메스꺼움, 구토, 설사, 복통, 발열",r:"증상이 없어진 뒤 48시간까지",c:{t:"h",v:48,l:"증상이 모두 없어진 시각"},x:"교육부 2016 매뉴얼을 인용한 자료라서 학교 확인이 필요해요."},
+{id:"meas",n:"홍역",s:"발진, 발열, 기침, 콧물, 코플릭 반점",r:"발진이 생긴 뒤 4일까지(질병관리청 안내)",c:{t:"d",v:4,l:"발진이 시작된 날"},x:"의심되면 바로 의료기관에 가고, 보건소 안내를 따르세요. 학교 매뉴얼은 기간을 다르게 안내하기도 해요."},
+{id:"covid",n:"코로나19",s:"",r:"2023년 교육부 지침: 확진 시 5일 등교중지 권고, 출석 인정",c:null,x:"지침이 바뀌었을 수 있어서 학교에 현재 기준을 꼭 확인하세요."},
+{id:"eye",n:"눈병(유행성각결막염)",s:"눈곱, 눈물, 눈부심, 안통",z:"법정 등교중지 감염병은 아니지만 전염성이 강해서 쉬도록 권고되는 경우예요.",r:"의사 소견서에 적힌 기간까지, 의사가 전염력이 없다고 할 때까지",c:null,x:"소견서에 기간이 없으면 학교장이 등교중지 여부를 판단해요. 일부 학교는 주요 증상이 사라진 뒤 2일이 지날 때까지로 정하기도 해서 학교 안내를 꼭 확인하세요. 학교 안내에 따라 의사 소견서를 내면 출석으로 인정돼요."},
+{id:"cold",n:"감기",s:"",z:"등교중지 대상은 아니지만, 증상이 있을 때 조심하라고 권고돼요.",r:"등교중지 대상이 아니에요(교육부 매뉴얼)",k:"free",c:null,x:"독감과 증상이 겹칠 수 있어서 열이 나면 진료로 확인하는 것이 안전해요."},
+{id:"nonlaw",n:"그 밖의 비법정 감염성 질환(구내염 등)",s:"",z:"법정 감염병이 아니어도 의사 진단에 따라 등교를 쉬도록 권고될 수 있어요.",r:"의사 소견서에 적힌 기간(학교장이 판단)",c:null,x:"학교보건법에 따라 학교장은 의사의 진단 결과 감염병이 의심되거나 감염될 우려가 있는 학생의 등교를 중지시킬 수 있어요. 기간이 소견서에 없으면 학교와 의사에게 확인하세요."},
+{id:"etc",n:"그 밖의 감염병",s:"",r:"등교중지 대상이면 전염력이 사라질 때까지, 해제는 의사나 보건소 판단",c:null,x:"결핵, 백일해, A형간염 등은 의사 소견서와 보건소 안내를 따르세요."}
+];
+var $=function(i){return document.getElementById(i)};
+function fmt(d,h){return d.toLocaleString("ko-KR",h?{month:"long",day:"numeric",hour:"numeric",minute:"2-digit"}:{month:"long",day:"numeric"})}
+function pad(n){return n<10?"0"+n:n}
+function now(h){var d=new Date();var s=d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());return h?s+"T"+pad(d.getHours())+":"+pad(d.getMinutes()):s}
+var g=$("dgrid");
+D.forEach(function(d){var b=document.createElement("button");b.className="opt";b.textContent=d.n;b.setAttribute("aria-pressed","false");b.onclick=function(){show(d,b)};g.appendChild(b)});
+function show(d,b){
+Array.prototype.forEach.call(g.children,function(x){x.setAttribute("aria-pressed",x===b)});
+var h=(d.z?'<p class="notice">'+d.z+'</p>':'')+'<div class="rule"><b>등교중지 기준</b>'+d.r+'</div>'+(d.s?'<p class="small">주요 증상: '+d.s+'</p>':'')+(d.x?'<p>'+d.x+'</p>':'');
+var c=d.c;
+if(c&&c.t==="a"){h+='<label class="f">'+c.l+'</label><div class="grid"><button class="opt" data-a="y">네, 모두 앉았어요</button><button class="opt" data-a="n">아직이에요</button></div>'}
+else if(c){h+='<label class="f" for="dt">'+c.l+'</label><input id="dt" type="'+(c.t==="h"?"datetime-local":"date")+'" value="'+now(c.t==="h")+'">'}
+h+='<div id="out"></div>';
+$("dview").innerHTML=h;
+if(c&&c.t==="a"){Array.prototype.forEach.call($("dview").querySelectorAll("[data-a]"),function(x){x.onclick=function(){out(d,x.dataset.a==="y"?null:"wait",x.dataset.a)}})}
+else if(c){$("dt").onchange=function(){calc(d)};calc(d)}
+else out(d,d.k||"ask")}
+function calc(d){var v=$("dt").value;if(!v)return;var t=new Date(d.c.t==="h"?v:v+"T00:00");
+if(d.c.t==="h")t=new Date(t.getTime()+d.c.v*36e5);else t.setDate(t.getDate()+d.c.v);
+var end=fmt(t,d.c.t==="h");var pass=t<=new Date();
+out(d,pass?"go":"wait",end)}
+function out(d,k,e){
+var m={go:["go","기준 기간이 지났어요","<p>계산한 시점은 <b>"+(e||"")+"</b>이에요. 기준상 등교할 수 있지만, 의사나 학교 안내를 먼저 확인하세요.</p>"],
+wait:["wait","아직 등교하지 마세요",e&&e!=="n"?"<p>등교중지 기간은 <b>"+e+"</b>까지로 계산돼요(넉넉하게 센 날짜예요). 그다음부터 등교를 확인해 보세요.</p>":"<p>모든 물집에 딱지가 앉을 때까지는 집에서 쉬세요.</p>"],
+free:["go","등교중지 대상은 아니에요","<p>그래도 열이 있거나 몸이 많이 안 좋으면 쉬고 진료받으세요. 증상이 있으면 마스크를 쓰고 손 씻기와 기침 예절을 지켜요.</p>"],
+ask:["ask","학교와 의사에게 확인하세요","<p>이 병은 날짜로 계산하지 않고 의사나 보건소, 학교 안내를 따라요.</p>"]};
+if(k===null){m.n=["go","기준을 채웠어요","<p>모든 수포에 딱지가 앉았다면 기준상 등교할 수 있어요. 학교와 의사에게 확인하세요.</p>"];k="n"}
+var r=m[k];
+var msg=k==="free"?"안녕하세요. 우리 아이가 "+d.n+" 증상이 있어 알려 드립니다. 몸 상태가 나아지지 않으면 진료를 받고 다시 연락드리겠습니다.":"안녕하세요. 우리 아이가 "+d.n+" 때문에 등교하지 못합니다. 등교중지 기준은 “"+d.r+"”입니다."+(k==="wait"&&e&&e!=="n"?" 예상 복귀 시점은 "+e+" 이후입니다.":"")+" 출석 인정을 위해 진단서나 소견서를 제출하겠습니다. 확인 부탁드립니다.";
+$("out").innerHTML='<div class="res '+r[0]+'"><h2>'+r[1]+'</h2>'+r[2]+'</div><label class="f" for="msg">담임 선생님께 보낼 메시지</label><textarea id="msg" readonly>'+msg+'</textarea><button class="btn" id="cp">메시지 복사</button><span class="small" id="cm"></span>';
+$("cp").onclick=function(){var t=$("msg");t.select();try{navigator.clipboard.writeText(t.value).then(function(){$("cm").textContent="복사했어요"},function(){$("cm").textContent="길게 눌러서 직접 복사하세요"})}catch(e){$("cm").textContent="길게 눌러서 직접 복사하세요"}}}
+function list(q){var h="";D.filter(function(d){return !q||(d.n+d.s).indexOf(q)>-1}).forEach(function(d){h+="<details><summary>"+d.n+"</summary><p>"+(d.z?d.z+"<br>":"")+(d.s?"주요 증상: "+d.s+"<br>":"")+"등교중지 기준: "+d.r+(d.x?"<br>"+d.x:"")+"</p></details>"});$("dlist").innerHTML=h||"<p>찾는 질병이 없어요. 의사나 보건교사에게 물어보세요.</p>"}
+$("q").oninput=function(){list(this.value.trim())};list("");
+function tab(t){Array.prototype.forEach.call(document.querySelectorAll(".tabs button"),function(b){b.setAttribute("aria-selected",b.dataset.t===t)});["judge","dict","attend","exam","log","prev","memo","src"].forEach(function(i){$(i).hidden=i!==t});window.scrollTo(0,0)}
+Array.prototype.forEach.call(document.querySelectorAll(".tabs button"),function(b){b.onclick=function(){tab(b.dataset.t)}});
+function checks(id,a,cb){$(id).innerHTML=a.map(function(x,n){return '<label><input type="checkbox" data-n="'+n+'"><span>'+x+'</span></label>'}).join("");if(cb)$(id).onchange=cb}
+checks("chk",["진단서 또는 의견서(소견서, 진료확인서)","병명과 진료 기간이 적혀 있는지 확인","결석계(학교 양식)","2일 이내라면 학부모 의견서나 처방전","결석한 날부터 5일 이내 제출"]);
+var P=["외출 후 비누로 손 씻기","식사 전 손 씻기","기침할 때 소매나 휴지로 가리기","쉬는 시간에 교실 환기하기","증상이 있으면 마스크 쓰기"];
+checks("pchk",P,function(){var n=$("pchk").querySelectorAll("input:checked").length;$("pmsg").textContent=n===P.length?"오늘 실천을 모두 했어요.":n+"개 했어요. 남은 "+(P.length-n)+"개도 해 보세요."});
+var ls=null;try{ls=window.localStorage;ls.setItem("t","1");ls.removeItem("t")}catch(e){ls=null}
+function sg(k,d){try{var v=ls&&ls.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function ss(k,v){try{if(ls){ls.setItem(k,JSON.stringify(v));return true}}catch(e){}return false}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
+function cp(el,msg){el.select();try{navigator.clipboard.writeText(el.value).then(function(){msg.textContent="복사했어요"},function(){msg.textContent="길게 눌러서 직접 복사하세요"})}catch(e){msg.textContent="길게 눌러서 직접 복사하세요"}}
+var rt=document.documentElement;
+if(sg("big",false)){rt.classList.add("big");$("big").setAttribute("aria-pressed","true")}
+var th=sg("theme",null);if(th)rt.setAttribute("data-theme",th);
+$("big").onclick=function(){var on=rt.classList.toggle("big");this.setAttribute("aria-pressed",on);ss("big",on)};
+$("dk").onclick=function(){var a=rt.getAttribute("data-theme");var dark=a?a==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;var n=dark?"light":"dark";rt.setAttribute("data-theme",n);ss("theme",n)};
+checks("qchk",["감염병으로 시험을 못 보면 어떻게 평가하나요?","수행평가 제출 기한을 늘려 주나요?","등교중지 기간에 필요한 서류는 무엇인가요?","결석계 양식은 어디서 받나요?","복귀 전에 의사 소견서가 필요한가요?"]);
+var ar=$("ar");D.filter(function(d){return d.id!=="etc"}).forEach(function(d){var o=document.createElement("option");o.textContent=d.n;ar.appendChild(o)});var o2=document.createElement("option");o2.textContent="그 밖의 질병";ar.appendChild(o2);
+function ab(){var s=$("as").value,e=$("ae").value||s,out=$("aout");
+if(!s){out.innerHTML='<p class="small">결석 시작일을 고르면 문장이 만들어져요.</p>';return}
+var a=new Date(s+"T00:00"),b=new Date(e+"T00:00");
+if(b<a){out.innerHTML='<p class="small">종료일이 시작일보다 빨라요. 날짜를 다시 확인하세요.</p>';return}
+var n=Math.round((b-a)/864e5)+1,dl=new Date(a);dl.setDate(dl.getDate()+5);
+var t="결석계\n"+($("an").value||"(학년 반 번호, 이름)")+"\n결석 기간: "+fmt(a)+"부터 "+fmt(b)+"까지("+n+"일)\n결석 사유: "+$("ar").value+"\n첨부 서류: "+$("ad").value+"\n위와 같이 질병으로 결석하였기에 결석계를 제출하오니 승인 부탁드립니다.";
+out.innerHTML='<label class="f" for="at">결석계에 옮겨 적을 문장</label><textarea id="at" readonly>'+esc(t)+'</textarea><button class="btn" id="acp">문장 복사</button><span class="small" id="am"></span><p class="small">제출 기한은 결석한 날부터 5일 이내예요(대략 '+fmt(dl)+'까지, 학교 확인 필요).'+(n<=2?" 상습적이지 않은 2일 이내 결석은 학부모 의견서, 처방전, 담임교사 확인서로도 가능해요.":"")+'</p>';
+$("acp").onclick=function(){cp($("at"),$("am"))}}
+["an","as","ae","ar","ad"].forEach(function(i){$(i).oninput=ab;$(i).onchange=ab});ab();
+var LG=sg("log",[]),lm=$("lm");
+if(!ls)lm.textContent="이 브라우저는 저장을 막고 있어요. 화면을 닫으면 기록이 사라져요.";
+function lt(x){return new Date(x.t).toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"numeric",minute:"2-digit"})+" "+(x.c?x.c+"℃ ":"")+x.s+(x.m?" (해열제 복용)":"")}
+function lrender(){var h="";LG.slice(-10).reverse().forEach(function(x,i){h+='<div class="log"><span>'+esc(lt(x))+'</span><button data-i="'+(LG.length-1-i)+'" aria-label="기록 삭제">삭제</button></div>'});$("llist").innerHTML=h||'<p class="small">아직 기록이 없어요.</p>'}
+$("lsv").onclick=function(){var c=parseFloat($("lt").value),s=$("ls").value.trim();
+if(isNaN(c)&&!s){lm.textContent="체온이나 증상을 적어 주세요.";return}
+if(!isNaN(c)&&(c<34||c>43)){lm.textContent="체온은 34~43℃ 사이로 적어 주세요.";return}
+LG.push({t:new Date().toISOString(),c:isNaN(c)?"":c,s:s,m:$("lmd").checked});LG=LG.slice(-100);
+lm.textContent=(ss("log",LG)||!ls)?"기록했어요":"저장하지 못했어요";$("lt").value="";$("ls").value="";$("lmd").checked=false;lrender()};
+$("llist").onclick=function(e){var b=e.target.closest?e.target.closest("button[data-i]"):null;if(!b)return;LG.splice(+b.dataset.i,1);ss("log",LG);lrender()};
+$("lcl").onclick=function(){LG=[];ss("log",LG);lrender();lm.textContent="모두 지웠어요"};
+$("lcp").onclick=function(){if(!LG.length){lm.textContent="복사할 기록이 없어요";return}var ta=document.createElement("textarea");ta.value=LG.map(lt).join("\n");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);cp(ta,lm);setTimeout(function(){document.body.removeChild(ta)},500)};
+lrender();
+var MM=sg("memo",{a:"",b:"",c:""});$("m1").value=MM.a;$("m2").value=MM.b;$("m3").value=MM.c;
+function mcall(){var t=$("m1").value.replace(/[^0-9+]/g,"");$("mcall").innerHTML=t?'<a href="tel:'+t+'">보건실에 전화 걸기</a>':""}
+$("msv").onclick=function(){MM={a:$("m1").value,b:$("m2").value,c:$("m3").value};$("mm").textContent=ss("memo",MM)?"저장했어요":"저장하지 못했어요. 이 화면을 닫으면 사라져요.";mcall()};
+$("mcl").onclick=function(){MM={a:"",b:"",c:""};["m1","m2","m3"].forEach(function(i){$(i).value=""});ss("memo",MM);mcall();$("mm").textContent="지웠어요"};
+mcall();
+})();
+</script>
+</body>
+</html>
