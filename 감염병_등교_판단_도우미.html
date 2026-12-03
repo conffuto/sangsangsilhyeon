@@ -6,57 +6,7 @@
 		<title>
 			감염병 등교 판단 도우미
 		</title>
-		<style>
-			:root{--bg:#f2f7f6;--card:#fff;--ink:#14302d;--sub:#4b6360;--line:#d3e0dd;--acc:#0f766e;--accfg:#fff;--stop:#b42318;--stopbg:#fdecea;--wait:#9a5b00;--waitbg:#fff4de;--go:#17724a;--gobg:#e6f5ec;--info:#1d5f8a;--infobg:#e8f2fa;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1b1a;--card:#172625;--ink:#e6f1ef;--sub:#a3bab6;--line:#2c4240;--acc:#4fd1c5;--accfg:#06201d;--stop:#ff9b90;--stopbg:#3a1c19;--wait:#f5c26b;--waitbg:#3a2c10;--go:#7fddaa;--gobg:#143324;--info:#8cc7f0;--infobg:#142b3b}}
-:root[data-theme="dark"]{--bg:#0f1b1a;--card:#172625;--ink:#e6f1ef;--sub:#a3bab6;--line:#2c4240;--acc:#4fd1c5;--accfg:#06201d;--stop:#ff9b90;--stopbg:#3a1c19;--wait:#f5c26b;--waitbg:#3a2c10;--go:#7fddaa;--gobg:#143324;--info:#8cc7f0;--infobg:#142b3b}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.65;font-size:16px}
-main{width:95%;margin:0 auto;padding:20px 16px 40px}
-h1{font-size:1.5rem;line-height:1.3;margin:4px 0 6px}h2{font-size:1.15rem;margin:0 0 10px}h3{font-size:1rem;margin:16px 0 6px}p{margin:0 0 10px}
-.lead{color:var(--sub)}.small{font-size:.85rem;color:var(--sub)}
-.notice{background:var(--infobg);color:var(--info);border-radius:10px;padding:10px 12px;font-size:.9rem;margin:12px 0 16px}
-.tab-nav{display:flex;align-items:center;gap:6px;margin-bottom:16px}
-.tabs{display:flex;flex:1;min-width:0;gap:6px;overflow-x:auto;padding:4px 2px;scrollbar-width:none;cursor:grab}
-.tabs::-webkit-scrollbar{display:none}
-.tabs.dragging{cursor:grabbing;user-select:none}
-.tab-shift{flex:0 0 34px;width:34px;height:34px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink);font:inherit;font-size:1.2rem;line-height:1;cursor:pointer}
-.tab-shift:disabled{opacity:.35;cursor:default}
-.tabs button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px;border-radius:999px;font:inherit;font-size:.92rem;cursor:pointer;white-space:nowrap}
-.tabs button[aria-selected="true"]{background:var(--acc);color:var(--accfg);border-color:var(--acc);font-weight:700}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:12px;border-radius:12px;font:inherit;cursor:pointer}
-.opt:hover,.opt[aria-pressed="true"]{border-color:var(--acc)}.opt[aria-pressed="true"]{background:var(--infobg)}
-.res{border-radius:12px;padding:16px;border-left:8px solid;margin-top:14px}
-.res.stop{background:var(--stopbg);border-color:var(--stop)}.res.wait{background:var(--waitbg);border-color:var(--wait)}.res.go{background:var(--gobg);border-color:var(--go)}.res.ask{background:var(--infobg);border-color:var(--info)}
-.res h2{font-size:1.2rem;margin-bottom:6px}.stop h2{color:var(--stop)}.wait h2{color:var(--wait)}.go h2{color:var(--go)}.ask h2{color:var(--info)}
-.rule{background:var(--bg);border-radius:10px;padding:12px;margin:12px 0}.rule b{display:block;margin-bottom:2px}
-label.f{display:block;font-weight:700;margin:12px 0 4px}
-input[type=date],input[type=datetime-local],input[type=time],input[type=search],textarea{width:100%;font:inherit;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
-textarea{min-height:110px}
-label.small{display:block;margin:6px 0 4px}
-.date-entry{position:relative;display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
-.date-entry:focus-within{outline:3px solid var(--acc);outline-offset:2px}
-.date-entry input[type=text]{width:100%;min-width:0;border:0;background:transparent}
-.date-entry input[type=text]:focus{outline:0}
-.date-entry button{flex:0 0 42px;align-self:stretch;border:0;border-left:1px solid var(--line);border-radius:0 8px 8px 0;background:transparent;color:var(--sub);cursor:pointer}
-.date-entry button:hover{color:var(--acc);background:var(--infobg)}
-.date-entry button svg{width:20px;height:20px;vertical-align:middle}
-.date-entry input[type=date]{position:absolute;top:50%;right:0;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none;transform:translateY(-50%)}
-ul{padding-left:20px;margin:6px 0 10px}li{margin-bottom:4px}
-.btn{border:1.5px solid var(--acc);background:var(--acc);color:var(--accfg);padding:10px 14px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;margin:10px 8px 0 0}.btn.ghost{background:transparent;color:var(--acc)}
-.steps{list-style:none;padding:0;counter-reset:s}.steps li{counter-increment:s;position:relative;padding:0 0 14px 40px;margin:0}
-.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--accfg);display:grid;place-items:center;font-weight:700;font-size:.9rem}
-.chk label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}.chk input{width:20px;height:20px;margin-top:3px;accent-color:var(--acc)}
-details{border-bottom:1px solid var(--line);padding:10px 0}summary{font-weight:700;cursor:pointer}
-a{color:var(--acc);word-break:break-all}.src li{margin-bottom:10px}[hidden]{display:none!important}
-input[type=text],input[type=number],select{width:100%;font:inherit;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
-html.big{font-size:29px}html.big body{font-size:29px}html.big .small{font-size:.9rem}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.tools .btn{margin:0}
-.log{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;border-bottom:1px solid var(--line);padding:8px 0}.log button{border:0;background:none;color:var(--stop);font:inherit;cursor:pointer}
-		</style>
+		<link rel="stylesheet" href="style.css">
 	</head>
 	<body>
 		<main>
@@ -80,6 +30,9 @@ html.big{font-size:29px}html.big body{font-size:29px}html.big .small{font-size:.
 			<div class="tab-nav">
 				<button class="tab-shift" id="tab-left" type="button" aria-label="탭을 왼쪽으로 이동">‹</button>
 				<div class="tabs" role="tablist">
+					<button aria-selected="false" data-t="board" role="tab">
+						감염병 현황
+					</button>
 					<button aria-selected="true" data-t="judge" role="tab">
 						등교 판단
 					</button>
@@ -107,6 +60,11 @@ html.big{font-size:29px}html.big body{font-size:29px}html.big .small{font-size:.
 				</div>
 				<button class="tab-shift" id="tab-right" type="button" aria-label="탭을 오른쪽으로 이동">›</button>
 			</div>
+			<section class="panel" hidden id="board">
+				<h2>인플루엔자 주간 현황</h2>
+				<p class="small">질병관리청 주간소식지의 전국 의사환자분율입니다. 실제 확진자 수가 아닙니다.</p>
+				<div aria-live="polite" id="board-flu">주간 자료를 불러오는 중입니다.</div>
+			</section>
 			<section class="panel" id="judge">
 				<h2>
 					어떤 병이 의심되거나 진단받았나요?
@@ -529,7 +487,57 @@ html.big{font-size:29px}html.big body{font-size:29px}html.big .small{font-size:.
 				function hangulInitials(s){var a=["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];return Array.prototype.map.call(s,function(ch){var n=ch.charCodeAt(0)-44032;return n>=0&&n<11172?a[Math.floor(n/588)]:ch}).join("")}
 				function list(q){var term=q.toLowerCase(),parts=hangulParts(term),isInitial=/^[ㄱ-ㅎ]+$/.test(q),results=D.filter(function(d){var text=(d.n+d.s).toLowerCase();return !q||text.indexOf(term)>-1||hangulParts(text).indexOf(parts)>-1||(isInitial&&hangulInitials(text).indexOf(q)>-1)});if(q&&!results.length)results=D.filter(function(d){return d.id==="etc"});var h="";results.forEach(function(d){h+="<details><summary>"+d.n+"</summary><p>"+(d.z?d.z+"<br>":"")+(d.s?"주요 증상: "+d.s+"<br>":"")+"등교중지 기준: "+d.r+(d.x?"<br>"+d.x:"")+"</p></details>"});$("dlist").innerHTML=h||"<p>찾는 질병이 없어요. 의사나 보건교사에게 물어보세요.</p>"}
 				$("q").oninput=function(){list(this.value.trim())};list("");
-				function tab(t){Array.prototype.forEach.call(document.querySelectorAll(".tabs button"),function(b){b.setAttribute("aria-selected",b.dataset.t===t)});["judge","dict","attend","exam","log","prev","memo","src"].forEach(function(i){$(i).hidden=i!==t});window.scrollTo(0,0)}
+
+				// 현황판은 최신 주간 수치와 최근 8주 추이를 표시합니다.
+				(function(){
+					var root=$("board-flu");
+					if(!root)return;
+					function safe(value){return String(value).replace(/[&<>"]/g,function(character){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[character]})}
+					function trendChart(history){
+						var points=history.slice(0,8).reverse();
+						if(!points.length)return "";
+						var width=640,height=250,left=48,right=14,top=18,bottom=42;
+						var plotWidth=width-left-right,plotHeight=height-top-bottom;
+						var maximum=Math.max.apply(null,points.map(function(point){return Number(point.ili)}));
+						var upper=Math.max(10,Math.ceil(maximum/10)*10);
+						var coordinates=points.map(function(point,index){
+							return {x:left+(points.length===1?plotWidth/2:index*plotWidth/(points.length-1)),y:top+plotHeight-(Number(point.ili)/upper*plotHeight),point:point};
+						});
+						var grid="";
+						for(var tick=0;tick<=2;tick++){
+							var value=upper*tick/2,y=top+plotHeight-(value/upper*plotHeight);
+							grid+='<line class="trend-grid" x1="'+left+'" y1="'+y+'" x2="'+(width-right)+'" y2="'+y+'"></line><text class="trend-y-label" x="'+(left-8)+'" y="'+(y+4)+'">'+value+'</text>';
+						}
+						var line=coordinates.map(function(point){return point.x+","+point.y}).join(" ");
+						var marks=coordinates.map(function(point){
+							var label=point.point.year+"년 "+point.point.week+"주차: "+Number(point.point.ili).toLocaleString("ko-KR")+"명";
+							return '<circle class="trend-point" cx="'+point.x+'" cy="'+point.y+'" r="4"><title>'+safe(label)+'</title></circle><text class="trend-x-label" x="'+point.x+'" y="'+(height-12)+'">'+safe(point.point.week)+'주</text>';
+						}).join("");
+						return '<div class="board-card board-trend-card"><h3>최근 8주 추이</h3><div class="trend-chart-wrap"><svg class="trend-chart" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="최근 '+points.length+'주간 인플루엔자 의사환자분율 그래프">'+grid+'<polyline class="trend-line" points="'+line+'"></polyline>'+marks+'</svg></div><p class="small">단위: 외래환자 1,000명당 의사환자분율</p></div>';
+					}
+					function loadBoard(){
+						fetch("/api/weekly-ili",{cache:"no-store"}).then(function(response){
+							if(!response.ok)throw new Error("API 요청에 실패했습니다.");
+							return response.json();
+						}).then(function(data){
+							var latest=data.latest;
+							if(!latest){
+								root.textContent="아직 저장된 주간 자료가 없습니다. 서버의 수집 상태를 확인해 주세요.";
+								window.setTimeout(loadBoard,30000);
+								return;
+							}
+							var collected=new Date(latest.collected_at);
+							var collectedLabel=isNaN(collected.getTime())?"":collected.toLocaleDateString("ko-KR");
+							root.innerHTML='<div class="board-card"><span class="board-chip">'+safe(latest.year)+'년 '+safe(latest.week)+'주차</span><p class="board-metric-label">외래환자 1,000명당 인플루엔자 의사환자분율</p><div class="board-big">'+Number(latest.ili).toLocaleString("ko-KR")+'명</div><p class="small">자료 수집일: '+safe(collectedLabel)+' · <a href="'+safe(latest.source_url)+'" target="_blank" rel="noopener">질병관리청 주간소식지</a></p></div>'+trendChart(data.history||[]);
+						}).catch(function(){
+							root.textContent="자동 갱신 자료를 불러올 수 없습니다. 먼저 로컬 서버를 실행해 주세요.";
+							window.setTimeout(loadBoard,30000);
+						});
+					}
+					loadBoard();
+				})();
+
+				function tab(t){Array.prototype.forEach.call(document.querySelectorAll(".tabs button"),function(b){b.setAttribute("aria-selected",b.dataset.t===t)});["board","judge","dict","attend","exam","log","prev","memo","src"].forEach(function(i){$(i).hidden=i!==t});window.scrollTo(0,0)}
 				Array.prototype.forEach.call(document.querySelectorAll(".tabs button"),function(b){b.onclick=function(){tab(b.dataset.t)}});
 				var tabs=document.querySelector(".tabs"),tabLeft=$("tab-left"),tabRight=$("tab-right");
 				function updateTabControls(){var max=tabs.scrollWidth-tabs.clientWidth;tabLeft.hidden=tabRight.hidden=max<=1;tabLeft.disabled=tabs.scrollLeft<=1;tabRight.disabled=tabs.scrollLeft>=max-1}
