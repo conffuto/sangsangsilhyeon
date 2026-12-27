@@ -45,7 +45,7 @@ body.admin-mode .sidebar{border-color:var(--primary);box-shadow:0 0 0 2px var(--
 <body>
 <div class="app" id="app" data-theme="light">
 <header class="topbar">
-  <div class="brand"><span class="brand-mark">S</span>SCHOOL CARE</div>
+  <div class="brand"><span class="brand-mark">H</span>Healthcool</div>
   <div class="top-actions">
     <select class="school-select" id="schoolSelect" aria-label="학교 선택">
       <option value="">승인된 학교 없음</option>
@@ -63,8 +63,6 @@ body.admin-mode .sidebar{border-color:var(--primary);box-shadow:0 0 0 2px var(--
   <button class="nav-btn" data-page="diseases"><span class="nav-icon">◉</span>감염병 정보</button>
   <button class="nav-btn" data-page="events"><span class="nav-icon">▦</span>학교 일정</button>
   <button class="nav-btn" data-page="attendance"><span class="nav-icon">▤</span>출결·평가 안내</button>
-  <div class="nav-label">INFORMATION</div>
-  <button class="nav-btn" data-page="about"><span class="nav-icon">ⓘ</span>서비스 안내</button>
   <div class="nav-label admin-nav-label hidden">ADMINISTRATION</div>
   <button class="nav-btn admin-nav hidden" data-page="admin-home"><span class="nav-icon">▦</span>관리자 대시보드</button>
   <button class="nav-btn admin-nav hidden" data-page="admin-diseases"><span class="nav-icon">◉</span>감염병 자료 관리</button>
@@ -99,26 +97,19 @@ body.admin-mode .sidebar{border-color:var(--primary);box-shadow:0 0 0 2px var(--
     <button class="quick" data-go="attendance"><div class="qicon">📋</div><strong>출결·평가 안내</strong><span>결석 처리와 제출 서류 안내</span></button>
   </div>
 
-  <div class="section-head"><div><h2>나의 학교 정보</h2><p>학년과 반을 선택하면 관련 일정 필터에 활용됩니다.</p></div></div>
+  <div class="section-head"><div><h2>나의 학교 정보</h2></div></div>
   <div class="panel">
     <div class="form-grid">
       <div class="form-group"><label for="gradeSelect">학년</label><select id="gradeSelect"><option value="">학년 선택</option><option>1학년</option><option>2학년</option><option>3학년</option></select></div>
       <div class="form-group"><label for="classSelect">반</label><select id="classSelect"><option value="">반 선택</option><option>1반</option><option>2반</option><option>3반</option><option>4반</option><option>5반</option><option>6반</option><option>7반</option><option>8반</option><option>9반</option><option>10반</option></select></div>
     </div>
-    <p class="muted small" style="margin:10px 0 0">선택한 학년·반은 이 브라우저 화면의 일정 필터에만 사용되며, 로그인이나 접근 권한을 의미하지 않습니다.</p>
   </div>
 
-  <div class="section-head"><div><h2>주요 감염병 10종</h2><p>자료가 승인되면 상세 내용을 확인할 수 있습니다.</p></div><button class="text-link" data-go="diseases">전체 보기 →</button></div>
+  <div class="section-head"><div><h2>주요 감염병 10종</h2></div><button class="text-link" data-go="diseases">전체 보기 →</button></div>
   <div class="panel"><div class="disease-grid" id="homeDiseaseList"></div></div>
 
-  <div class="section-head"><div><h2>학교 일정</h2><p>학교에서 승인한 일정만 표시합니다.</p></div><button class="text-link" data-go="events">일정 보기 →</button></div>
+  <div class="section-head"><div><h2>학교 일정</h2></div><button class="text-link" data-go="events">일정 보기 →</button></div>
   <div class="panel"><div class="empty"><div class="empty-icon">🗓️</div><strong>공개 승인된 일정이 없습니다.</strong><br>학교 일정이 검수·승인되면 이곳에 표시됩니다.</div></div>
-
-  <div class="section-head"><div><h2>정보 공개 원칙</h2></div></div>
-  <div class="grid-2">
-    <div class="panel"><h3>✓ 승인된 정보만 공개</h3><p class="muted small">작성 중이거나 검수 중인 자료는 관리자에게만 보이며, 학생 화면에는 최종 승인된 자료만 공개합니다.</p></div>
-    <div class="panel"><h3>⌕ 출처와 확인일 표시</h3><p class="muted small">공식 기관의 기준과 학교 자체 지침을 구분하고, 확인되지 않은 학교 기준은 별도로 안내합니다.</p></div>
-  </div>
 </section>
 
 <section class="page" id="page-judgment">
@@ -142,7 +133,6 @@ body.admin-mode .sidebar{border-color:var(--primary);box-shadow:0 0 0 2px var(--
   <div class="toolbar"><input class="field" id="diseaseSearch" type="search" placeholder="감염병 이름 검색" aria-label="감염병 검색"></div>
   <div class="panel"><div class="disease-grid" id="allDiseaseList"></div></div>
   <div class="panel" id="diseaseDetail" style="margin-top:14px"><div class="empty">감염병을 선택하면 승인된 자료가 이곳에 표시됩니다.</div></div>
-  <div class="notice">공식 기관의 일반적인 안내와 학교가 별도로 승인한 지침은 서로 구분해 표시합니다. 학교 기준이 등록되지 않았다면 학교에 확인해야 합니다.</div>
 </section>
 
 <section class="page" id="page-events">
@@ -152,7 +142,6 @@ body.admin-mode .sidebar{border-color:var(--primary);box-shadow:0 0 0 2px var(--
     <div class="event-filter" id="eventFilters"><button class="active" data-filter="all">전체</button><button data-filter="exam">시험</button><button data-filter="assessment">수행평가</button><button data-filter="academic">학사 일정</button><button data-filter="school_event">학교 행사</button><button data-filter="field_trip">체험 활동</button><button data-filter="other">기타</button></div>
     <div class="empty" style="margin-top:15px"><div class="empty-icon">📆</div><strong>공개 승인된 일정이 없습니다.</strong><br>일정은 담당 교사의 승인을 거친 후 공개됩니다.</div>
   </div>
-  <div class="notice">학교 전체 일정은 기본으로 표시하고, 학년·반별 일정은 학생이 선택한 학년·반에 맞춰 추가 표시하는 방식으로 설계되어 있습니다. 학년·반 선택은 접근 권한 인증이 아닙니다.</div>
 </section>
 
 <section class="page" id="page-attendance">
@@ -162,23 +151,6 @@ body.admin-mode .sidebar{border-color:var(--primary);box-shadow:0 0 0 2px var(--
     <div class="panel"><h3>시험·수행평가 처리</h3><div class="empty">학교에서 승인한 평가 관련 안내가 등록되면 이곳에 표시됩니다.</div></div>
   </div>
   <div class="notice warn"><strong>유의사항</strong><br>출결 인정 여부와 필요한 서류는 학교 규정 및 개별 상황에 따라 달라질 수 있습니다. 담임교사 또는 학교 담당 부서에 확인하세요.</div>
-</section>
-
-<section class="page" id="page-about">
-  <div class="eyebrow">ABOUT SCHOOL CARE</div><h1 class="page-title">서비스 안내</h1><p class="lead">학생이 학교생활에 필요한 감염병·출결·일정 정보를 쉽게 확인하도록 돕는 정보 플랫폼입니다.</p>
-  <div class="panel"><h3>서비스 목적</h3><p class="muted small">아침에 몸이 좋지 않을 때 등교 여부, 감염병별 등교·복귀 기준, 출결 인정 서류, 시험·수행평가 처리 정보를 한곳에서 확인할 수 있도록 돕습니다.</p></div>
-  <div class="section-head"><div><h2>정보 공개 정책</h2></div></div>
-  <div class="panel">
-    <div class="data-row"><strong>학생에게 공개되는 정보</strong><span class="pill blue">승인 자료만</span></div>
-    <div class="data-row"><strong>검수 중인 자료</strong><span class="pill">관리자 전용</span></div>
-    <div class="data-row"><strong>학교 자체 기준 미확인</strong><span class="pill amber">학교 확인 필요</span></div>
-    <div class="data-row"><strong>자료 변경</strong><span class="muted">새 버전 검수·승인</span></div>
-    <div class="data-row"><strong>일정 취소</strong><span class="muted">이력 보존 후 승인 공개</span></div>
-  </div>
-  <div class="section-head"><div><h2>개인정보 보호</h2></div></div>
-  <div class="panel"><h3>등교 판단 입력값</h3><p class="muted small">증상 및 진단 관련 선택값은 화면에서 임시 처리하며 저장하지 않는 것을 원칙으로 합니다. 본 프로토타입은 입력값을 외부 서버로 전송하지 않습니다.</p><h3 style="margin-top:18px">관리자 보안</h3><p class="muted small">실제 운영 버전에서는 초대받은 관리자만 가입할 수 있으며, 모든 관리자에게 2단계 인증을 요구하도록 설계합니다.</p></div>
-  <div class="section-head"><div><h2>자료 출처</h2></div></div>
-  <div class="panel"><div class="empty">실제 공개 자료가 등록되면 기관명, 자료 제목, 원문 링크, 발행일 및 확인일을 함께 표시합니다.</div></div>
 </section>
 
 <section class="page" id="page-admin-home">
@@ -292,7 +264,7 @@ body.admin-mode .sidebar{border-color:var(--primary);box-shadow:0 0 0 2px var(--
 
 </main>
 </div>
-<footer class="footer"><strong>SCHOOL CARE</strong><br>학생을 위한 학교 감염병 및 학교생활 정보 플랫폼<br>본 서비스는 의료 진단이나 등교 허가를 제공하지 않습니다.<br>이 파일은 프런트엔드 프로토타입이며 실제 학교 데이터·로그인·승인·데이터베이스 기능은 연결되어 있지 않습니다.</footer>
+<footer class="footer"><strong>Healthcool</strong><br>학생을 위한 학교 감염병 및 학교생활 정보 플랫폼<br>본 서비스는 의료 진단이나 등교 허가를 제공하지 않습니다.<br>이 파일은 프런트엔드 프로토타입이며 실제 학교 데이터·로그인·승인·데이터베이스 기능은 연결되어 있지 않습니다.</br><a href="service_guide.html" style="color:black">정보 공개 정책</a></footer>
 </div>
 
 <script>

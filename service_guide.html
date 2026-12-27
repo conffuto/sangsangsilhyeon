@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7fb">
+  <title>서비스 안내 | Healthcool</title>
+  <style>
+    :root{color-scheme:light;--bg:#f4f7fb;--surface:#fff;--text:#182235;--muted:#68758b;--line:#e5eaf2;--primary:#315fe8;--primary2:#eaf0ff}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;line-height:1.6}
+    .page{max-width:900px;margin:0 auto;padding:36px 22px 60px}
+    .back{display:inline-block;margin-bottom:24px;color:var(--primary);font-size:14px;font-weight:750;text-decoration:none}
+    .back:hover{text-decoration:underline}
+    .eyebrow{color:var(--primary);font-size:12px;font-weight:800;letter-spacing:.08em}
+    h1{margin:7px 0 9px;font-size:30px;letter-spacing:-1px}
+    .lead{margin:0 0 24px;color:var(--muted);font-size:14px}
+    section{margin-top:16px;padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:18px}
+    h2{margin:0 0 12px;font-size:17px}
+    h3{margin:0 0 8px;font-size:14px}
+    p{margin:0;color:var(--muted);font-size:13px}
+    .row{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}
+    .row:last-child{border-bottom:0}
+    .tag{flex:none;padding:3px 9px;border-radius:99px;background:var(--primary2);color:var(--primary);font-size:11px;font-weight:750}
+    .tag.muted{background:#f1f3f7;color:var(--muted)}
+    .tag.warn{background:#fff4df;color:#94600b}
+    .subsection+.subsection{margin-top:18px}
+    @media(max-width:600px){.page{padding:24px 16px 40px}.row{align-items:flex-start;flex-direction:column;gap:4px}}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <a class="back" href="SCHOOL_CARE_FINAL.html">← Healthcool로 돌아가기</a>
+    <div class="eyebrow">ABOUT HEALTHCOOL</div>
+    <h1>서비스 안내</h1>
+    <p class="lead">학생이 학교생활에 필요한 감염병·출결·일정 정보를 쉽게 확인하도록 돕는 정보 플랫폼입니다.</p>
+
+    <section>
+      <h2>서비스 목적</h2>
+      <p>아침에 몸이 좋지 않을 때 등교 여부, 감염병별 등교·복귀 기준, 출결 인정 서류, 시험·수행평가 처리 정보를 한곳에서 확인할 수 있도록 돕습니다.</p>
+    </section>
+
+    <section>
+      <h2>정보 공개 정책</h2>
+      <div class="row"><strong>학생에게 공개되는 정보</strong><span class="tag">승인 자료만</span></div>
+      <div class="row"><strong>검수 중인 자료</strong><span class="tag muted">관리자 전용</span></div>
+      <div class="row"><strong>학교 자체 기준 미확인</strong><span class="tag warn">학교 확인 필요</span></div>
+      <div class="row"><strong>자료 변경</strong><span>새 버전 검수·승인</span></div>
+      <div class="row"><strong>일정 취소</strong><span>이력 보존 후 승인 공개</span></div>
+    </section>
+
+    <section>
+      <h2>개인정보 보호</h2>
+      <div class="subsection">
+        <h3>등교 판단 입력값</h3>
+        <p>증상 및 진단 관련 선택값은 화면에서 임시 처리하며 저장하지 않는 것을 원칙으로 합니다. 본 프로토타입은 입력값을 외부 서버로 전송하지 않습니다.</p>
+      </div>
+      <div class="subsection">
+        <h3>관리자 보안</h3>
+        <p>실제 운영 버전에서는 초대받은 관리자만 가입할 수 있으며, 모든 관리자에게 2단계 인증을 요구하도록 설계합니다.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>자료 출처</h2>
+      <p>실제 공개 자료가 등록되면 기관명, 자료 제목, 원문 링크, 발행일 및 확인일을 함께 표시합니다.</p>
+    </section>
+  </main>
+</body>
+</html>
