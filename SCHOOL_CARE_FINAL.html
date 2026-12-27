@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f7fb">
+<title>SCHOOL CARE | 학생을 위한 학교생활 정보</title>
+<style>
+:root{--bg:#f4f7fb;--surface:#fff;--surface2:#f8faff;--text:#182235;--muted:#68758b;--line:#e5eaf2;--primary:#315fe8;--primary2:#eaf0ff;--green:#168568;--amber:#a86a08;--red:#bd4141;--shadow:0 12px 35px rgba(25,45,85,.07);--radius:18px}
+[data-theme="dark"]{--bg:#101827;--surface:#192438;--surface2:#202e45;--text:#edf2fb;--muted:#a8b4c8;--line:#304058;--primary:#89a8ff;--primary2:#293b61;--green:#5ac4a3;--amber:#efbd66;--red:#ff8585;--shadow:0 12px 35px rgba(0,0,0,.18)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;line-height:1.55}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh}.topbar{height:72px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100% - 1240px)/2));position:sticky;top:0;z-index:20}.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:-.7px;font-size:20px;color:var(--primary)}.brand-mark{width:35px;height:35px;border-radius:11px;background:var(--primary);color:white;display:grid;place-items:center;font-size:18px}.top-actions{display:flex;align-items:center;gap:9px}.school-select,.icon-btn,.btn,.field{border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--text);padding:10px 13px}.icon-btn{width:42px;height:42px;padding:0}.layout{max-width:1240px;margin:0 auto;padding:26px 22px 60px;display:grid;grid-template-columns:235px minmax(0,1fr);gap:25px}.sidebar{align-self:start;position:sticky;top:96px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:13px;box-shadow:var(--shadow)}.nav-label{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:.08em;padding:12px 11px 7px}.nav-btn{width:100%;border:0;background:transparent;color:var(--muted);padding:11px 12px;border-radius:11px;text-align:left;display:flex;gap:11px;align-items:center;font-weight:650;margin:2px 0}.nav-btn:hover,.nav-btn.active{background:var(--primary2);color:var(--primary)}.nav-icon{width:22px;text-align:center;font-size:17px}.sidebar-note{margin:16px 5px 4px;padding:12px;background:var(--surface2);border-radius:12px;font-size:11px;color:var(--muted)}main{min-width:0}.page{display:none}.page.active{display:block}.eyebrow{color:var(--primary);font-size:12px;font-weight:800;letter-spacing:.08em}.page-title{font-size:29px;letter-spacing:-1.1px;line-height:1.25;margin:7px 0 9px}.lead{color:var(--muted);margin:0 0 23px;font-size:14px}.hero{background:linear-gradient(120deg,var(--surface),var(--primary2));border:1px solid var(--line);border-radius:22px;padding:27px 29px;margin-bottom:20px;position:relative;overflow:hidden}.hero h1{font-size:29px;letter-spacing:-1.2px;line-height:1.35;margin:7px 0 9px;max-width:600px}.hero p{color:var(--muted);font-size:14px;max-width:620px;margin:0}.hero-tag{display:inline-flex;background:var(--surface);border:1px solid var(--line);padding:5px 10px;border-radius:99px;font-size:11px;font-weight:750;color:var(--primary)}.school-banner{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);padding:16px 18px;border-radius:15px;margin-bottom:25px}.school-symbol{width:43px;height:43px;display:grid;place-items:center;border-radius:13px;background:var(--primary2);font-size:21px}.school-banner strong{display:block;font-size:14px}.school-banner small{color:var(--muted)}.status{margin-left:auto;white-space:nowrap;font-size:11px;font-weight:750;padding:5px 9px;border-radius:99px;background:#fff4df;color:#94600b}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:27px 0 13px}.section-head h2{font-size:17px;margin:0;letter-spacing:-.3px}.section-head p{font-size:12px;color:var(--muted);margin:3px 0 0}.text-link{border:0;background:transparent;color:var(--primary);font-weight:750;font-size:12px;padding:5px}.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.quick{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:17px;text-align:left;color:var(--text);box-shadow:var(--shadow);transition:.18s;min-height:139px}.quick:hover{transform:translateY(-3px);border-color:var(--primary)}.quick .qicon{font-size:23px;margin-bottom:13px}.quick strong{display:block;font-size:14px;margin-bottom:5px}.quick span{font-size:11px;color:var(--muted)}.grid-2{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:19px;box-shadow:var(--shadow);min-width:0}.panel h3{margin:0 0 13px;font-size:15px}.muted{color:var(--muted)}.small{font-size:12px}.empty{border:1px dashed var(--line);border-radius:13px;padding:25px 15px;text-align:center;color:var(--muted);font-size:12px;line-height:1.8;background:var(--surface2)}.empty .empty-icon{font-size:25px;margin-bottom:5px}.disease-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.disease-item{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:12px;padding:12px;text-align:left;display:flex;align-items:center;gap:10px}.disease-item:hover{border-color:var(--primary);background:var(--surface2)}.disease-dot{width:8px;height:8px;background:var(--primary);border-radius:50%;flex:none}.disease-item strong{font-size:12px;display:block}.disease-item small{font-size:10px;color:var(--muted)}.notice{padding:14px 16px;border-radius:13px;background:var(--primary2);color:var(--text);font-size:12px;line-height:1.75;margin:14px 0}.notice strong{color:var(--primary)}.notice.warn{background:#fff5e6;color:#77500e}.data-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}.data-row:last-child{border-bottom:0}.pill{display:inline-block;padding:4px 8px;border-radius:99px;background:var(--surface2);color:var(--muted);font-size:10px;font-weight:750}.pill.blue{background:var(--primary2);color:var(--primary)}.pill.amber{background:#fff4df;color:#94600b}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.field{min-width:0}.toolbar .field{flex:1;min-width:170px}.btn{font-weight:700;font-size:12px}.btn.primary{background:var(--primary);border-color:var(--primary);color:white}.btn.ghost{background:var(--surface2)}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.form-group{display:flex;flex-direction:column;gap:6px}.form-group label{font-size:12px;font-weight:750}.form-group select,.form-group input,.form-group textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:var(--surface);color:var(--text)}.form-group textarea{min-height:80px;resize:vertical}.result-box{display:none;border:1px solid var(--line);background:var(--surface2);padding:16px;border-radius:13px;margin-top:14px;font-size:13px}.result-box.show{display:block}.result-box h3{margin:0 0 7px}.event-filter{display:flex;gap:8px;flex-wrap:wrap}.event-filter button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:99px;padding:7px 12px;font-size:11px}.event-filter button.active{background:var(--primary2);color:var(--primary);border-color:var(--primary2)}.footer{border-top:1px solid var(--line);padding:23px 20px 35px;text-align:center;color:var(--muted);font-size:11px;line-height:1.8}.footer strong{color:var(--primary)}.mobile-menu{display:none}.detail-back{margin-bottom:14px}.hidden{display:none!important}
+@media(max-width:900px){.layout{grid-template-columns:1fr;gap:15px;padding-top:17px}.sidebar{position:static;display:flex;overflow:auto;gap:4px;padding:7px}.nav-label,.sidebar-note{display:none}.nav-btn{white-space:nowrap;width:auto;padding:9px 11px;font-size:12px}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar{padding:0 16px}.grid-2{grid-template-columns:1fr}}
+@media(max-width:520px){.brand{font-size:17px}.brand-mark{width:31px;height:31px}.school-select{max-width:125px;font-size:11px;padding:9px}.page-title{font-size:25px}.hero{padding:21px}.hero h1{font-size:24px}.quick{padding:14px;min-height:130px}.form-grid{grid-template-columns:1fr}.disease-grid{grid-template-columns:1fr}.layout{padding-left:13px;padding-right:13px}.status{font-size:9px}}
+
+.admin-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.admin-welcome{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(115deg,var(--surface),var(--primary2));margin-bottom:15px;overflow:hidden}
+.admin-welcome h2{font-size:22px;letter-spacing:-.7px;margin:9px 0 4px}
+.admin-welcome p{font-size:12px;color:var(--muted);margin:0}
+.admin-welcome-mark{width:86px;height:86px;border-radius:25px;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:26px;font-weight:900;transform:rotate(8deg);opacity:.92}
+.admin-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:15px}
+.admin-stat{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:16px;box-shadow:var(--shadow)}
+.admin-stat span,.admin-stat small{display:block;color:var(--muted);font-size:11px}
+.admin-stat strong{display:block;font-size:28px;letter-spacing:-1px;margin:5px 0}
+.admin-two-col{display:grid;grid-template-columns:1.25fr .75fr;gap:14px}
+.admin-request{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.admin-request:last-child{border-bottom:0}
+.admin-request b,.admin-request strong{display:block;font-size:12px}
+.admin-request small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.admin-quick{width:100%;display:flex;align-items:center;gap:12px;padding:12px 0;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--text);text-align:left}
+.admin-quick:last-child{border-bottom:0}
+.admin-quick>span{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--primary2);color:var(--primary);font-size:18px}
+.admin-quick b,.admin-quick small{display:block}.admin-quick b{font-size:12px}.admin-quick small{font-size:10px;color:var(--muted);margin-top:2px}
+.admin-policy{margin-top:14px}.admin-policy-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.admin-policy-grid>div{padding:12px;background:var(--surface2);border-radius:12px}.admin-policy-grid b,.admin-policy-grid small{display:block}.admin-policy-grid b{font-size:11px}.admin-policy-grid small{font-size:10px;color:var(--muted);margin-top:5px}
+.prototype-note{font-size:10px;color:var(--muted);margin:12px 2px}
+.table-wrap{overflow:auto}.admin-table{width:100%;border-collapse:collapse;font-size:12px;min-width:500px}.admin-table th,.admin-table td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}.admin-table th{color:var(--muted);font-size:10px;font-weight:700}.admin-table td small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.admin-editor{margin-top:14px}.approval-item{padding:16px 0;border-bottom:1px solid var(--line)}.approval-item:last-child{border-bottom:0}.approval-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.approval-top b{font-size:13px}.approval-top small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.approval-item p{font-size:11px;color:var(--muted);margin:10px 0}.approval-actions{display:flex;gap:7px;flex-wrap:wrap}
+body.admin-mode .sidebar{border-color:var(--primary);box-shadow:0 0 0 2px var(--primary2),var(--shadow)}
+#adminModeToggle{white-space:nowrap}
+@media(max-width:900px){.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-two-col{grid-template-columns:1fr}}
+@media(max-width:520px){.admin-policy-grid{grid-template-columns:1fr}.admin-welcome-mark{width:60px;height:60px;border-radius:18px}.admin-title-row{display:block}.admin-title-row>.pill{display:inline-block;margin-bottom:12px}}
+
+</style>
+</head>
+<body>
+<div class="app" id="app" data-theme="light">
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">S</span>SCHOOL CARE</div>
+  <div class="top-actions">
+    <select class="school-select" id="schoolSelect" aria-label="학교 선택">
+      <option value="">승인된 학교 없음</option>
+    </select>
+    <button class="btn ghost" id="adminModeToggle" type="button">관리자 화면 미리보기</button>
+    <button class="icon-btn" id="themeToggle" aria-label="테마 전환" title="테마 전환">☾</button>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="sidebar" aria-label="주 메뉴">
+  <div class="nav-label">STUDENT</div>
+  <button class="nav-btn active" data-page="home"><span class="nav-icon">⌂</span>대시보드</button>
+  <button class="nav-btn" data-page="judgment"><span class="nav-icon">✚</span>등교 판단 도우미</button>
+  <button class="nav-btn" data-page="diseases"><span class="nav-icon">◉</span>감염병 정보</button>
+  <button class="nav-btn" data-page="events"><span class="nav-icon">▦</span>학교 일정</button>
+  <button class="nav-btn" data-page="attendance"><span class="nav-icon">▤</span>출결·평가 안내</button>
+  <div class="nav-label">INFORMATION</div>
+  <button class="nav-btn" data-page="about"><span class="nav-icon">ⓘ</span>서비스 안내</button>
+  <div class="nav-label admin-nav-label hidden">ADMINISTRATION</div>
+  <button class="nav-btn admin-nav hidden" data-page="admin-home"><span class="nav-icon">▦</span>관리자 대시보드</button>
+  <button class="nav-btn admin-nav hidden" data-page="admin-diseases"><span class="nav-icon">◉</span>감염병 자료 관리</button>
+  <button class="nav-btn admin-nav hidden" data-page="admin-guidelines"><span class="nav-icon">▤</span>학교 지침 관리</button>
+  <button class="nav-btn admin-nav hidden" data-page="admin-attendance"><span class="nav-icon">✓</span>출결·평가 관리</button>
+  <button class="nav-btn admin-nav hidden" data-page="admin-events"><span class="nav-icon">▦</span>학교 일정 관리</button>
+  <button class="nav-btn admin-nav hidden" data-page="admin-approvals"><span class="nav-icon">☑</span>검수 및 승인</button>
+  <button class="nav-btn admin-nav hidden" data-page="admin-users"><span class="nav-icon">♙</span>관리자 관리</button>
+  <button class="nav-btn admin-nav hidden" data-page="admin-audit"><span class="nav-icon">◷</span>변경 이력</button>
+  <button class="nav-btn admin-nav hidden" data-page="admin-security"><span class="nav-icon">⌑</span>보안 설정</button>
+  <div class="sidebar-note" id="sidebarNote">승인된 자료만 학생에게 공개합니다. 학교별 기준이 확인되지 않은 경우 학교에 직접 문의하세요.</div>
+</nav>
+
+<main>
+<section class="page active" id="page-home">
+  <div class="hero">
+    <span class="hero-tag">STUDENT SCHOOL GUIDE</span>
+    <h1>오늘의 학교생활,<br>더 안전하고 편리하게.</h1>
+    <p>아플 때의 등교 판단부터 감염병 정보, 학교 일정과 출결 안내까지 필요한 정보를 한곳에서 확인하세요.</p>
+  </div>
+  <div class="school-banner">
+    <div class="school-symbol">🏫</div>
+    <div><strong id="selectedSchoolName">학교 정보</strong><small id="selectedSchoolDesc">현재 공개 승인된 학교가 없습니다.</small></div>
+    <span class="status">학교 승인 대기</span>
+  </div>
+
+  <div class="section-head"><div><h2>빠른 서비스</h2><p>필요한 정보를 빠르게 확인하세요.</p></div></div>
+  <div class="quick-grid">
+    <button class="quick" data-go="judgment"><div class="qicon">🩺</div><strong>등교 판단 도우미</strong><span>상황에 맞는 공식 안내 확인</span></button>
+    <button class="quick" data-go="diseases"><div class="qicon">🦠</div><strong>감염병 정보</strong><span>감염병별 전파·예방 정보</span></button>
+    <button class="quick" data-go="events"><div class="qicon">📅</div><strong>학교 일정</strong><span>시험·수행평가·학교 행사</span></button>
+    <button class="quick" data-go="attendance"><div class="qicon">📋</div><strong>출결·평가 안내</strong><span>결석 처리와 제출 서류 안내</span></button>
+  </div>
+
+  <div class="section-head"><div><h2>나의 학교 정보</h2><p>학년과 반을 선택하면 관련 일정 필터에 활용됩니다.</p></div></div>
+  <div class="panel">
+    <div class="form-grid">
+      <div class="form-group"><label for="gradeSelect">학년</label><select id="gradeSelect"><option value="">학년 선택</option><option>1학년</option><option>2학년</option><option>3학년</option></select></div>
+      <div class="form-group"><label for="classSelect">반</label><select id="classSelect"><option value="">반 선택</option><option>1반</option><option>2반</option><option>3반</option><option>4반</option><option>5반</option><option>6반</option><option>7반</option><option>8반</option><option>9반</option><option>10반</option></select></div>
+    </div>
+    <p class="muted small" style="margin:10px 0 0">선택한 학년·반은 이 브라우저 화면의 일정 필터에만 사용되며, 로그인이나 접근 권한을 의미하지 않습니다.</p>
+  </div>
+
+  <div class="section-head"><div><h2>주요 감염병 10종</h2><p>자료가 승인되면 상세 내용을 확인할 수 있습니다.</p></div><button class="text-link" data-go="diseases">전체 보기 →</button></div>
+  <div class="panel"><div class="disease-grid" id="homeDiseaseList"></div></div>
+
+  <div class="section-head"><div><h2>학교 일정</h2><p>학교에서 승인한 일정만 표시합니다.</p></div><button class="text-link" data-go="events">일정 보기 →</button></div>
+  <div class="panel"><div class="empty"><div class="empty-icon">🗓️</div><strong>공개 승인된 일정이 없습니다.</strong><br>학교 일정이 검수·승인되면 이곳에 표시됩니다.</div></div>
+
+  <div class="section-head"><div><h2>정보 공개 원칙</h2></div></div>
+  <div class="grid-2">
+    <div class="panel"><h3>✓ 승인된 정보만 공개</h3><p class="muted small">작성 중이거나 검수 중인 자료는 관리자에게만 보이며, 학생 화면에는 최종 승인된 자료만 공개합니다.</p></div>
+    <div class="panel"><h3>⌕ 출처와 확인일 표시</h3><p class="muted small">공식 기관의 기준과 학교 자체 지침을 구분하고, 확인되지 않은 학교 기준은 별도로 안내합니다.</p></div>
+  </div>
+</section>
+
+<section class="page" id="page-judgment">
+  <div class="eyebrow">STUDENT GUIDE</div><h1 class="page-title">등교 판단 도우미</h1><p class="lead">현재 상황을 바탕으로 관련 안내를 확인할 수 있도록 돕는 기능입니다.</p>
+  <div class="notice warn"><strong>중요 안내</strong><br>이 기능은 의료 진단이나 등교 허가를 대신하지 않습니다. 증상이 있거나 감염병이 의심되면 보호자와 상의하고 의료기관 및 학교에 문의하세요.</div>
+  <div class="panel">
+    <h3>상황 선택</h3>
+    <p class="muted small">아래 입력은 현재 브라우저에서만 임시 처리됩니다. 서버나 데이터베이스로 전송·저장하지 않습니다.</p>
+    <div class="form-grid">
+      <div class="form-group"><label for="symptom">현재 상태</label><select id="symptom"><option value="">선택해 주세요</option><option value="symptoms">발열 또는 호흡기 증상이 있음</option><option value="digestive">구토 또는 설사 등 소화기 증상이 있음</option><option value="diagnosed">의료기관에서 감염병 진단을 받음</option><option value="contact">감염병 환자와 접촉했거나 노출이 걱정됨</option><option value="other">그 밖의 몸 상태 이상</option></select></div>
+      <div class="form-group"><label for="diagnosis">진단 여부</label><select id="diagnosis"><option value="">선택해 주세요</option><option>진단받지 않음</option><option>진단받음</option><option>검사 또는 진료 예정</option><option>잘 모르겠음</option></select></div>
+    </div>
+    <div style="display:flex;gap:9px;margin-top:15px;flex-wrap:wrap"><button class="btn primary" id="checkJudgment">관련 안내 확인</button><button class="btn ghost" id="clearJudgment">입력 초기화</button></div>
+    <div class="result-box" id="judgmentResult" aria-live="polite"></div>
+  </div>
+  <div class="panel" style="margin-top:14px"><h3>학교 기준 확인</h3><div class="empty">현재 선택된 학교의 승인된 등교·복귀 지침이 없습니다.<br><strong>학교 확인 필요</strong></div></div>
+</section>
+
+<section class="page" id="page-diseases">
+  <div class="eyebrow">HEALTH INFORMATION</div><h1 class="page-title">감염병 정보</h1><p class="lead">주요 감염병의 전파 경로, 예방 정보 및 등교 관련 기준을 확인합니다.</p>
+  <div class="toolbar"><input class="field" id="diseaseSearch" type="search" placeholder="감염병 이름 검색" aria-label="감염병 검색"></div>
+  <div class="panel"><div class="disease-grid" id="allDiseaseList"></div></div>
+  <div class="panel" id="diseaseDetail" style="margin-top:14px"><div class="empty">감염병을 선택하면 승인된 자료가 이곳에 표시됩니다.</div></div>
+  <div class="notice">공식 기관의 일반적인 안내와 학교가 별도로 승인한 지침은 서로 구분해 표시합니다. 학교 기준이 등록되지 않았다면 학교에 확인해야 합니다.</div>
+</section>
+
+<section class="page" id="page-events">
+  <div class="eyebrow">SCHOOL CALENDAR</div><h1 class="page-title">학교 일정</h1><p class="lead">시험, 수행평가, 학사 일정 및 학교 행사를 확인합니다.</p>
+  <div class="panel">
+    <div class="section-head" style="margin-top:0"><div><h2>일정 공개 현황</h2><p>학교 승인 자료만 표시됩니다.</p></div></div>
+    <div class="event-filter" id="eventFilters"><button class="active" data-filter="all">전체</button><button data-filter="exam">시험</button><button data-filter="assessment">수행평가</button><button data-filter="academic">학사 일정</button><button data-filter="school_event">학교 행사</button><button data-filter="field_trip">체험 활동</button><button data-filter="other">기타</button></div>
+    <div class="empty" style="margin-top:15px"><div class="empty-icon">📆</div><strong>공개 승인된 일정이 없습니다.</strong><br>일정은 담당 교사의 승인을 거친 후 공개됩니다.</div>
+  </div>
+  <div class="notice">학교 전체 일정은 기본으로 표시하고, 학년·반별 일정은 학생이 선택한 학년·반에 맞춰 추가 표시하는 방식으로 설계되어 있습니다. 학년·반 선택은 접근 권한 인증이 아닙니다.</div>
+</section>
+
+<section class="page" id="page-attendance">
+  <div class="eyebrow">ATTENDANCE & ASSESSMENT</div><h1 class="page-title">출결·평가 안내</h1><p class="lead">감염병으로 결석하거나 평가에 참여하기 어려운 경우 필요한 학교 안내를 확인합니다.</p>
+  <div class="grid-2">
+    <div class="panel"><h3>출결 인정 및 제출 서류</h3><div class="empty">학교별 승인 규정이 아직 등록되지 않았습니다.<br><strong>학교 확인 필요</strong></div></div>
+    <div class="panel"><h3>시험·수행평가 처리</h3><div class="empty">학교에서 승인한 평가 관련 안내가 등록되면 이곳에 표시됩니다.</div></div>
+  </div>
+  <div class="notice warn"><strong>유의사항</strong><br>출결 인정 여부와 필요한 서류는 학교 규정 및 개별 상황에 따라 달라질 수 있습니다. 담임교사 또는 학교 담당 부서에 확인하세요.</div>
+</section>
+
+<section class="page" id="page-about">
+  <div class="eyebrow">ABOUT SCHOOL CARE</div><h1 class="page-title">서비스 안내</h1><p class="lead">학생이 학교생활에 필요한 감염병·출결·일정 정보를 쉽게 확인하도록 돕는 정보 플랫폼입니다.</p>
+  <div class="panel"><h3>서비스 목적</h3><p class="muted small">아침에 몸이 좋지 않을 때 등교 여부, 감염병별 등교·복귀 기준, 출결 인정 서류, 시험·수행평가 처리 정보를 한곳에서 확인할 수 있도록 돕습니다.</p></div>
+  <div class="section-head"><div><h2>정보 공개 정책</h2></div></div>
+  <div class="panel">
+    <div class="data-row"><strong>학생에게 공개되는 정보</strong><span class="pill blue">승인 자료만</span></div>
+    <div class="data-row"><strong>검수 중인 자료</strong><span class="pill">관리자 전용</span></div>
+    <div class="data-row"><strong>학교 자체 기준 미확인</strong><span class="pill amber">학교 확인 필요</span></div>
+    <div class="data-row"><strong>자료 변경</strong><span class="muted">새 버전 검수·승인</span></div>
+    <div class="data-row"><strong>일정 취소</strong><span class="muted">이력 보존 후 승인 공개</span></div>
+  </div>
+  <div class="section-head"><div><h2>개인정보 보호</h2></div></div>
+  <div class="panel"><h3>등교 판단 입력값</h3><p class="muted small">증상 및 진단 관련 선택값은 화면에서 임시 처리하며 저장하지 않는 것을 원칙으로 합니다. 본 프로토타입은 입력값을 외부 서버로 전송하지 않습니다.</p><h3 style="margin-top:18px">관리자 보안</h3><p class="muted small">실제 운영 버전에서는 초대받은 관리자만 가입할 수 있으며, 모든 관리자에게 2단계 인증을 요구하도록 설계합니다.</p></div>
+  <div class="section-head"><div><h2>자료 출처</h2></div></div>
+  <div class="panel"><div class="empty">실제 공개 자료가 등록되면 기관명, 자료 제목, 원문 링크, 발행일 및 확인일을 함께 표시합니다.</div></div>
+</section>
+
+<section class="page" id="page-admin-home">
+  <div class="eyebrow">SCHOOL CARE ADMINISTRATION</div>
+  <div class="admin-title-row">
+    <div><h1 class="page-title">관리자 대시보드</h1><p class="lead">학교 자료와 학생 공개 정보를 한곳에서 관리합니다.</p></div>
+    <span class="pill blue">관리자 미리보기</span>
+  </div>
+  <div class="admin-welcome panel">
+    <div><span class="hero-tag">ADMIN WORKSPACE</span><h2>안녕하세요, 관리자님.</h2><p>검수 대기 자료를 확인하고 최신 학교 정보를 관리하세요.</p></div>
+    <div class="admin-welcome-mark">SC</div>
+  </div>
+  <div class="admin-stats">
+    <div class="admin-stat"><span>검수 대기 자료</span><strong>4</strong><small>교사 승인 필요</small></div>
+    <div class="admin-stat"><span>공개 중인 자료</span><strong>12</strong><small>승인 완료 버전</small></div>
+    <div class="admin-stat"><span>일정 검수 대기</span><strong>2</strong><small>일정 변경 포함</small></div>
+    <div class="admin-stat"><span>관리자 계정</span><strong>3</strong><small>초대 기반 등록</small></div>
+  </div>
+  <div class="admin-two-col">
+    <div class="panel"><div class="section-head" style="margin-top:0"><div><h2>최근 검수 요청</h2><p>승인 또는 반려가 필요한 자료</p></div><button class="text-link" data-go="admin-approvals">전체 보기 →</button></div>
+      <div class="admin-request"><div><strong>인플루엔자 등교·복귀 안내</strong><small>감염병 자료 · 모둠원 A · 12월 24일</small></div><span class="pill amber">검수 대기</span></div>
+      <div class="admin-request"><div><strong>1월 학사 일정 수정</strong><small>학교 일정 · 모둠원 B · 12월 24일</small></div><span class="pill amber">검수 대기</span></div>
+      <div class="admin-request"><div><strong>결석 시 제출 서류 안내</strong><small>출결·평가 · 담당 교사 · 12월 23일</small></div><span class="pill blue">수정 버전</span></div>
+    </div>
+    <div class="panel"><h3>빠른 작업</h3>
+      <button class="admin-quick" data-go="admin-diseases"><span>＋</span><div><b>감염병 자료 작성</b><small>공식 출처와 기준 등록</small></div></button>
+      <button class="admin-quick" data-go="admin-events"><span>▦</span><div><b>학교 일정 등록</b><small>시험·수행평가·행사 관리</small></div></button>
+      <button class="admin-quick" data-go="admin-approvals"><span>✓</span><div><b>검수 요청 확인</b><small>승인 대기 항목 검토</small></div></button>
+    </div>
+  </div>
+  <div class="panel admin-policy"><h3>운영 원칙</h3><div class="admin-policy-grid"><div><b>승인된 정보만 공개</b><small>초안과 검수 중 자료는 관리자에게만 표시</small></div><div><b>버전 이력 보존</b><small>수정 시 새 버전을 만들고 기존 공개본 유지</small></div><div><b>관리자 공동 열람</b><small>같은 학교의 모든 관리자가 자료 열람 가능</small></div></div></div>
+  <p class="prototype-note">화면에 표시된 숫자와 요청 자료는 기능 시연용 예시 데이터입니다. 실제 학교 데이터가 아닙니다.</p>
+</section>
+
+<section class="page" id="page-admin-diseases">
+  <div class="eyebrow">CONTENT MANAGEMENT</div><h1 class="page-title">감염병 자료 관리</h1><p class="lead">공식 자료를 바탕으로 감염병별 정보를 작성하고 검수를 요청합니다.</p>
+  <div class="panel">
+    <div class="section-head" style="margin-top:0"><div><h2>감염병 자료 목록</h2><p>초안·검수 중·승인 상태를 구분합니다.</p></div><button class="btn primary" id="newDiseaseBtn">＋ 새 자료 작성</button></div>
+    <div class="toolbar"><input class="field" id="adminDiseaseSearch" placeholder="감염병 이름 검색"><select class="field" id="adminDiseaseStatus"><option value="all">전체 상태</option><option>승인</option><option>검수 대기</option><option>초안</option></select></div>
+    <div class="table-wrap"><table class="admin-table"><thead><tr><th>자료명</th><th>상태</th><th>최근 수정</th><th>관리</th></tr></thead><tbody id="adminDiseaseRows">
+      <tr><td><b>인플루엔자</b><small>전파 경로·등교 및 복귀 기준</small></td><td><span class="pill amber">검수 대기</span></td><td>12.24</td><td><button class="text-link admin-edit">열기</button></td></tr>
+      <tr><td><b>코로나19</b><small>예방 및 학교생활 안내</small></td><td><span class="pill">초안</span></td><td>12.23</td><td><button class="text-link admin-edit">열기</button></td></tr>
+      <tr><td><b>수두</b><small>학교 내 전파 예방 안내</small></td><td><span class="pill blue">승인</span></td><td>12.20</td><td><button class="text-link admin-edit">열기</button></td></tr>
+    </tbody></table></div>
+  </div>
+  <div class="panel admin-editor hidden" id="diseaseEditor"><h3>감염병 자료 작성</h3><div class="form-grid">
+    <div class="form-group"><label>감염병명</label><select id="newDiseaseName"><option>인플루엔자</option><option>코로나19</option><option>노로바이러스 감염증</option><option>수두</option><option>홍역</option><option>유행성이하선염</option><option>수족구병</option><option>성홍열</option><option>백일해</option><option>유행성각결막염</option></select></div>
+    <div class="form-group"><label>자료 구분</label><select><option>공식 기준</option><option>학교 자체 지침</option></select></div>
+    <div class="form-group"><label>출처 기관</label><input placeholder="예: 질병관리청"></div>
+    <div class="form-group"><label>원문 링크</label><input placeholder="https://"></div>
+    <div class="form-group"><label>발행일</label><input type="date"></div>
+    <div class="form-group"><label>확인일</label><input type="date"></div>
+  </div><div class="form-group" style="margin-top:12px"><label>핵심 안내 내용</label><textarea placeholder="확인된 공식 기준과 학교 안내 내용을 구분해 작성하세요."></textarea></div>
+  <div class="toolbar"><button class="btn primary" id="saveDiseaseDraft">초안 저장</button><button class="btn ghost" id="submitDiseaseReview">검수 요청</button><button class="btn ghost" id="closeDiseaseEditor">닫기</button></div><p class="small muted">현재는 화면 시연용입니다. 저장·검수 요청은 서버에 전송되지 않습니다.</p></div>
+</section>
+
+<section class="page" id="page-admin-guidelines">
+  <div class="eyebrow">SCHOOL GUIDELINES</div><h1 class="page-title">학교 지침 관리</h1><p class="lead">공식 기관의 일반 기준과 학교가 확인한 자체 기준을 분리해 관리합니다.</p>
+  <div class="notice"><b>중요:</b> 학교의 공식 확인 및 승인이 완료되지 않은 지침은 학생에게 공개하지 않습니다.</div>
+  <div class="panel"><h3>학교별 지침 현황</h3><div class="admin-request"><div><b>등교·복귀 기준</b><small>학교 자체 기준 · 등록된 승인 자료 없음</small></div><span class="pill amber">등록 필요</span></div><div class="admin-request"><div><b>감염병 의심 시 조치</b><small>학교 자체 기준 · 등록된 승인 자료 없음</small></div><span class="pill amber">등록 필요</span></div><div class="admin-request"><div><b>학교 연락 및 확인 절차</b><small>담당 부서·연락처 정보</small></div><span class="pill">미등록</span></div><button class="btn primary" id="guidelineDraftBtn" style="margin-top:14px">＋ 학교 지침 작성</button><div id="guidelineDraftArea" class="hidden" style="margin-top:14px"><div class="form-grid"><div class="form-group"><label>지침 제목</label><input placeholder="예: 감염병 등교·복귀 기준"></div><div class="form-group"><label>적용 대상</label><select><option>학교 전체</option><option>특정 학년</option></select></div></div><div class="form-group" style="margin-top:12px"><label>학교 확인 내용</label><textarea placeholder="담당 교사에게 확인한 내용만 작성하세요."></textarea></div><button class="btn primary" id="guidelineSubmit">검수 요청</button></div></div>
+</section>
+
+<section class="page" id="page-admin-attendance">
+  <div class="eyebrow">ATTENDANCE & ASSESSMENT</div><h1 class="page-title">출결·평가 관리</h1><p class="lead">출결 인정 서류와 시험·수행평가 처리에 관한 학교 안내를 관리합니다.</p>
+  <div class="grid-2"><div class="panel"><h3>출결 인정 및 제출 서류</h3><div class="empty">학교 승인 규정 미등록</div><button class="btn primary" style="margin-top:12px" data-demo-action="출결 안내 작성 화면을 준비했습니다.">안내 작성</button></div><div class="panel"><h3>시험·수행평가 처리</h3><div class="empty">학교 승인 규정 미등록</div><button class="btn primary" style="margin-top:12px" data-demo-action="평가 안내 작성 화면을 준비했습니다.">안내 작성</button></div></div>
+  <div class="notice warn">학교 규정과 담당 교사의 확인을 거친 내용만 공개해야 합니다. 임의로 출결 인정 여부를 확정하지 않습니다.</div>
+</section>
+
+<section class="page" id="page-admin-events">
+  <div class="eyebrow">SCHOOL CALENDAR MANAGEMENT</div><h1 class="page-title">학교 일정 관리</h1><p class="lead">시험·수행평가·학사 일정·학교 행사를 등록하고 승인 요청합니다.</p>
+  <div class="panel"><div class="section-head" style="margin-top:0"><div><h2>일정 관리</h2><p>공개 일정 변경은 새 버전으로 검수합니다.</p></div><button class="btn primary" id="newEventBtn">＋ 일정 등록</button></div>
+    <div class="admin-request"><div><b>1학기 중간고사</b><small>시험 · 학교 전체 · 승인 공개본</small></div><span class="pill blue">공개 중</span></div>
+    <div class="admin-request"><div><b>2학년 수행평가 안내</b><small>수행평가 · 2학년 · 수정 검수 대기</small></div><span class="pill amber">검수 대기</span></div>
+    <div id="eventEditor" class="hidden" style="margin-top:16px"><div class="form-grid"><div class="form-group"><label>일정 제목</label><input id="eventTitle" placeholder="일정 제목"></div><div class="form-group"><label>분류</label><select><option>시험</option><option>수행평가</option><option>학사 일정</option><option>학교 행사</option><option>체험 활동</option><option>기타</option></select></div><div class="form-group"><label>시작 일시</label><input type="datetime-local"></div><div class="form-group"><label>종료 일시</label><input type="datetime-local"></div><div class="form-group"><label>공개 범위</label><select><option>학교 전체</option><option>학년별</option><option>반별</option></select></div><div class="form-group"><label>장소</label><input placeholder="장소"></div></div><div class="form-group" style="margin-top:12px"><label>설명</label><textarea placeholder="일정 설명"></textarea></div><button class="btn primary" id="saveEventDemo" style="margin-top:12px">검수 요청</button></div>
+  </div>
+  <p class="prototype-note">표시된 일정은 화면 기능을 설명하기 위한 예시이며 실제 학교 일정이 아닙니다.</p>
+</section>
+
+<section class="page" id="page-admin-approvals">
+  <div class="eyebrow">REVIEW & APPROVAL</div><h1 class="page-title">검수 및 승인</h1><p class="lead">담당 교사는 자료의 정확성·출처·적용 기간을 확인한 뒤 승인할 수 있습니다.</p>
+  <div class="notice">모둠원은 같은 학교의 모든 관리자 자료를 열람할 수 있습니다. 최종 승인과 반려 권한은 담당 교사에게만 있습니다.</div>
+  <div class="panel"><div class="section-head" style="margin-top:0"><div><h2>검수 대기 목록</h2><p>예시 자료 · 실제 데이터 미연결</p></div><span class="pill amber">3건 대기</span></div>
+    <div class="approval-item" data-approval><div class="approval-top"><div><b>인플루엔자 등교·복귀 안내</b><small>감염병 자료 · 작성자: 모둠원 A · 버전 2</small></div><span class="pill amber">검수 대기</span></div><p>출처, 발행일, 확인일 및 학교 기준과 공식 기준의 구분을 확인하세요.</p><div class="approval-actions"><button class="btn primary approve-btn">승인</button><button class="btn ghost reject-btn">반려</button><button class="btn ghost" data-demo-action="자료 상세 검토 화면입니다.">상세 보기</button></div></div>
+    <div class="approval-item" data-approval><div class="approval-top"><div><b>1월 학사 일정 수정</b><small>학교 일정 · 작성자: 모둠원 B · 새 버전</small></div><span class="pill amber">검수 대기</span></div><p>기존 공개 일정은 새 버전 승인 전까지 유지됩니다.</p><div class="approval-actions"><button class="btn primary approve-btn">승인</button><button class="btn ghost reject-btn">반려</button><button class="btn ghost" data-demo-action="일정 변경 상세 화면입니다.">상세 보기</button></div></div>
+    <div class="approval-item" data-approval><div class="approval-top"><div><b>결석 시 제출 서류 안내</b><small>출결·평가 · 담당 교사 작성 · 수정본</small></div><span class="pill amber">검수 대기</span></div><p>학교 규정 및 담당 부서 확인 여부를 점검하세요.</p><div class="approval-actions"><button class="btn primary approve-btn">승인</button><button class="btn ghost reject-btn">반려</button><button class="btn ghost" data-demo-action="출결 안내 상세 화면입니다.">상세 보기</button></div></div>
+  </div>
+</section>
+
+<section class="page" id="page-admin-users">
+  <div class="eyebrow">ADMINISTRATORS</div><h1 class="page-title">관리자 관리</h1><p class="lead">초대받은 사람만 관리자로 가입할 수 있습니다.</p>
+  <div class="panel"><div class="section-head" style="margin-top:0"><div><h2>관리자 계정</h2><p>같은 학교의 관리자는 서로의 자료를 열람할 수 있습니다.</p></div><button class="btn primary" id="inviteAdminBtn">＋ 관리자 초대</button></div>
+    <div class="admin-request"><div><b>담당 교사</b><small>teacher · 최종 승인 및 권한 관리</small></div><span class="pill blue">교사 권한</span></div>
+    <div class="admin-request"><div><b>모둠원 A</b><small>editor · 자료 작성 및 검수 요청</small></div><span class="pill">모둠원</span></div>
+    <div class="admin-request"><div><b>모둠원 B</b><small>editor · 자료 작성 및 검수 요청</small></div><span class="pill">모둠원</span></div>
+    <div id="inviteArea" class="hidden" style="margin-top:15px"><div class="form-grid"><div class="form-group"><label>초대할 이메일</label><input type="email" placeholder="name@example.com"></div><div class="form-group"><label>역할</label><select><option>모둠원(editor)</option><option>담당 교사(teacher)</option></select></div></div><button class="btn primary" id="sendInviteDemo" style="margin-top:12px">초대 요청 시연</button><p class="small muted">실제 초대 메일은 발송되지 않습니다.</p></div>
+  </div>
+  <div class="notice warn">실제 운영에서는 교사 권한 계정만 초대·역할 변경이 가능하며, 초대 토큰은 서버에서 검증해야 합니다.</div>
+</section>
+
+<section class="page" id="page-admin-audit">
+  <div class="eyebrow">AUDIT LOG</div><h1 class="page-title">변경 이력</h1><p class="lead">자료 수정·검수·승인·취소 기록을 보존합니다.</p>
+  <div class="panel"><div class="data-row"><b>인플루엔자 안내</b><span class="muted">12.24 · 버전 2 검수 요청</span></div><div class="data-row"><b>1월 학사 일정</b><span class="muted">12.24 · 수정본 제출</span></div><div class="data-row"><b>학교 지침</b><span class="muted">12.23 · 신규 초안 생성</span></div><div class="data-row"><b>관리자 권한</b><span class="muted">12.20 · editor 초대</span></div></div>
+  <p class="prototype-note">변경 이력은 예시이며, 실제 감사 로그는 서버 데이터베이스에 기록되어야 합니다.</p>
+</section>
+
+<section class="page" id="page-admin-security">
+  <div class="eyebrow">SECURITY CENTER</div><h1 class="page-title">보안 설정</h1><p class="lead">관리자 계정의 접근 보안과 2단계 인증 상태를 확인합니다.</p>
+  <div class="panel"><h3>관리자 2단계 인증</h3><div class="data-row"><b>필수 적용 대상</b><span class="pill blue">모든 관리자</span></div><div class="data-row"><b>인증 방식</b><span class="muted">TOTP 인증 앱</span></div><div class="data-row"><b>서버 검증</b><span class="muted">AAL2 확인 필요</span></div><div class="data-row"><b>복구 절차</b><span class="muted">담당 교사 확인</span></div></div>
+  <div class="notice warn">이 HTML은 보안 설정 화면의 시각적 시연입니다. 실제 로그인·2단계 인증·접근 제어는 서버와 인증 시스템을 연결해야 효력이 있습니다.</div>
+</section>
+
+</main>
+</div>
+<footer class="footer"><strong>SCHOOL CARE</strong><br>학생을 위한 학교 감염병 및 학교생활 정보 플랫폼<br>본 서비스는 의료 진단이나 등교 허가를 제공하지 않습니다.<br>이 파일은 프런트엔드 프로토타입이며 실제 학교 데이터·로그인·승인·데이터베이스 기능은 연결되어 있지 않습니다.</footer>
+</div>
+
+<script>
+const diseases=[
+ {name:"인플루엔자",slug:"influenza"},{name:"코로나19",slug:"covid-19"},
+ {name:"노로바이러스 감염증",slug:"norovirus"},{name:"수두",slug:"varicella"},
+ {name:"홍역",slug:"measles"},{name:"유행성이하선염",slug:"mumps"},
+ {name:"수족구병",slug:"hand-foot-mouth"},{name:"성홍열",slug:"scarlet-fever"},
+ {name:"백일해",slug:"pertussis"},{name:"유행성각결막염",slug:"epidemic-keratoconjunctivitis"}
+];
+const $=s=>document.querySelector(s);
+const $$=s=>document.querySelectorAll(s);
+function renderDiseases(filter=""){
+ const list=diseases.filter(d=>d.name.includes(filter));
+ const html=list.map((d)=>`<button class="disease-item" data-disease="${d.slug}"><span class="disease-dot"></span><span><strong>${d.name}</strong><small>승인 자료 확인 필요</small></span></button>`).join("")||'<div class="empty">검색 결과가 없습니다.</div>';
+ $("#homeDiseaseList").innerHTML=diseases.slice(0,6).map(d=>`<button class="disease-item" data-disease="${d.slug}"><span class="disease-dot"></span><span><strong>${d.name}</strong><small>승인 자료 확인 필요</small></span></button>`).join("");
+ $("#allDiseaseList").innerHTML=html;
+ $$("[data-disease]").forEach(b=>b.addEventListener("click",()=>showDisease(b.dataset.disease)));
+}
+function showDisease(slug){
+ const d=diseases.find(x=>x.slug===slug);if(!d)return;
+ $("#diseaseDetail").innerHTML=`<h3>${d.name}</h3><div class="notice"><strong>공개 승인 자료가 아직 등록되지 않았습니다.</strong><br>검증된 공식 자료와 학교별 지침을 확인하고 검수·승인한 후 공개할 예정입니다.</div><div class="data-row"><strong>공식 기준</strong><span class="pill amber">자료 등록 필요</span></div><div class="data-row"><strong>학교 기준</strong><span class="pill amber">학교 확인 필요</span></div><div class="data-row"><strong>출처·확인일</strong><span class="muted">자료 미등록</span></div>`;
+ $("#diseaseDetail").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function navigate(name){
+ $$(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+name));
+ $$(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+$$("[data-page]").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.page)));
+$$("[data-go]").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.go)));
+$("#themeToggle").addEventListener("click",()=>{
+ const app=$("#app");const next=app.dataset.theme==="dark"?"light":"dark";app.dataset.theme=next;
+ $("#themeToggle").textContent=next==="dark"?"☀":"☾";
+ try{localStorage.setItem("sc-theme",next)}catch(e){}
+});
+try{const saved=localStorage.getItem("sc-theme");if(saved){$("#app").dataset.theme=saved;$("#themeToggle").textContent=saved==="dark"?"☀":"☾"}}catch(e){}
+$("#diseaseSearch").addEventListener("input",e=>renderDiseases(e.target.value.trim()));
+$("#checkJudgment").addEventListener("click",()=>{
+ const symptom=$("#symptom").value,diagnosis=$("#diagnosis").value,result=$("#judgmentResult");
+ if(!symptom||!diagnosis){result.innerHTML="<strong>두 항목을 모두 선택해 주세요.</strong>";result.classList.add("show");return}
+ result.innerHTML="<h3>학교 및 의료기관 확인이 필요합니다.</h3><p>선택한 상황만으로 등교 가능 여부를 확정할 수 없습니다. 보호자와 상의하고, 증상이 있거나 감염병이 의심되면 의료기관에 문의하세요. 학교의 승인된 지침이 현재 등록되어 있지 않으므로 담임교사 또는 학교 담당 부서에도 확인해야 합니다.</p><p class='muted small'>입력값은 이 화면에서만 처리되며 저장되지 않습니다.</p>";
+ result.classList.add("show");
+});
+$("#clearJudgment").addEventListener("click",()=>{
+ $("#symptom").value="";$("#diagnosis").value="";$("#judgmentResult").innerHTML="";$("#judgmentResult").classList.remove("show");
+});
+$("#eventFilters").addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ $$("#eventFilters button").forEach(x=>x.classList.toggle("active",x===b));
+});
+renderDiseases();
+
+// 관리자 화면 미리보기: 실제 인증이나 서버 권한을 부여하지 않는 프런트엔드 시연 모드
+let adminPreview = false;
+let demoRole = "teacher";
+function setAdminPreview(enabled){
+  adminPreview = enabled;
+  document.body.classList.toggle("admin-mode", enabled);
+  document.querySelectorAll(".admin-nav,.admin-nav-label").forEach(el=>el.classList.toggle("hidden",!enabled));
+  $("#adminModeToggle").textContent = enabled ? "학생 화면으로 돌아가기" : "관리자 화면 미리보기";
+  $("#sidebarNote").textContent = enabled
+    ? "관리자 화면 시연 모드입니다. 실제 계정 인증·권한 검증은 연결되어 있지 않습니다."
+    : "승인된 자료만 학생에게 공개합니다. 학교별 기준이 확인되지 않은 경우 학교에 직접 문의하세요.";
+  if(enabled) navigate("admin-home"); else navigate("home");
+}
+$("#adminModeToggle").addEventListener("click",()=>setAdminPreview(!adminPreview));
+$("#newDiseaseBtn").addEventListener("click",()=>$("#diseaseEditor").classList.remove("hidden"));
+$("#closeDiseaseEditor").addEventListener("click",()=>$("#diseaseEditor").classList.add("hidden"));
+$("#saveDiseaseDraft").addEventListener("click",()=>alert("초안 저장 시연입니다. 실제 데이터베이스에는 저장되지 않았습니다."));
+$("#submitDiseaseReview").addEventListener("click",()=>alert("검수 요청 시연입니다. 실제 담당 교사에게 전송되지 않았습니다."));
+$("#guidelineDraftBtn").addEventListener("click",()=>$("#guidelineDraftArea").classList.toggle("hidden"));
+$("#guidelineSubmit").addEventListener("click",()=>alert("학교 지침 검수 요청 시연입니다. 실제 서버에는 전송되지 않았습니다."));
+$("#newEventBtn").addEventListener("click",()=>$("#eventEditor").classList.toggle("hidden"));
+$("#saveEventDemo").addEventListener("click",()=>alert("일정 검수 요청 시연입니다. 실제 일정은 등록되지 않았습니다."));
+$("#inviteAdminBtn").addEventListener("click",()=>$("#inviteArea").classList.toggle("hidden"));
+$("#sendInviteDemo").addEventListener("click",()=>alert("초대 기능 시연입니다. 실제 초대 메일은 발송되지 않았습니다."));
+document.querySelectorAll(".approve-btn").forEach(btn=>btn.addEventListener("click",()=>{
+  if(demoRole!=="teacher"){alert("담당 교사 권한에서만 최종 승인할 수 있습니다.");return;}
+  const item=btn.closest("[data-approval]");
+  item.querySelector(".pill").textContent="승인 시연 완료";
+  item.querySelector(".pill").className="pill blue";
+  item.querySelector(".approval-actions").innerHTML="<span class='small muted'>화면 시연 상태이며 실제 공개 데이터는 변경되지 않았습니다.</span>";
+}));
+document.querySelectorAll(".reject-btn").forEach(btn=>btn.addEventListener("click",()=>{
+  if(demoRole!=="teacher"){alert("담당 교사 권한에서만 반려할 수 있습니다.");return;}
+  const item=btn.closest("[data-approval]");
+  item.querySelector(".pill").textContent="반려 시연 완료";
+  item.querySelector(".pill").className="pill";
+  item.querySelector(".approval-actions").innerHTML="<span class='small muted'>화면 시연 상태이며 실제 자료에는 반영되지 않았습니다.</span>";
+}));
+document.querySelectorAll("[data-demo-action]").forEach(btn=>btn.addEventListener("click",()=>alert(btn.dataset.demoAction+" 실제 저장 기능은 아직 연결되지 않았습니다.")));
+document.querySelectorAll(".admin-edit").forEach(btn=>btn.addEventListener("click",()=>alert("자료 상세 편집 화면 시연입니다. 실제 자료 변경은 저장되지 않습니다.")));
+if(new URLSearchParams(location.search).get("preview")==="admin") setAdminPreview(true);
+
+</script>
+</body>
+</html>
