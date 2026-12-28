@@ -1,365 +1,899 @@
-<!doctype html>
-<html lang="ko">
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f5f7fb">
-<title>SCHOOL CARE | 학생을 위한 학교생활 정보</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f7fa">
+<title>대전고등학교 | Healthcool</title>
 <style>
-:root{--bg:#f4f7fb;--surface:#fff;--surface2:#f8faff;--text:#182235;--muted:#68758b;--line:#e5eaf2;--primary:#315fe8;--primary2:#eaf0ff;--green:#168568;--amber:#a86a08;--red:#bd4141;--shadow:0 12px 35px rgba(25,45,85,.07);--radius:18px}
-[data-theme="dark"]{--bg:#101827;--surface:#192438;--surface2:#202e45;--text:#edf2fb;--muted:#a8b4c8;--line:#304058;--primary:#89a8ff;--primary2:#293b61;--green:#5ac4a3;--amber:#efbd66;--red:#ff8585;--shadow:0 12px 35px rgba(0,0,0,.18)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;line-height:1.55}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh}.topbar{height:72px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100% - 1240px)/2));position:sticky;top:0;z-index:20}.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:-.7px;font-size:20px;color:var(--primary)}.brand-mark{width:35px;height:35px;border-radius:11px;background:var(--primary);color:white;display:grid;place-items:center;font-size:18px}.top-actions{display:flex;align-items:center;gap:9px}.school-select,.icon-btn,.btn,.field{border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--text);padding:10px 13px}.icon-btn{width:42px;height:42px;padding:0}.layout{max-width:1240px;margin:0 auto;padding:26px 22px 60px;display:grid;grid-template-columns:235px minmax(0,1fr);gap:25px}.sidebar{align-self:start;position:sticky;top:96px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:13px;box-shadow:var(--shadow)}.nav-label{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:.08em;padding:12px 11px 7px}.nav-btn{width:100%;border:0;background:transparent;color:var(--muted);padding:11px 12px;border-radius:11px;text-align:left;display:flex;gap:11px;align-items:center;font-weight:650;margin:2px 0}.nav-btn:hover,.nav-btn.active{background:var(--primary2);color:var(--primary)}.nav-icon{width:22px;text-align:center;font-size:17px}.sidebar-note{margin:16px 5px 4px;padding:12px;background:var(--surface2);border-radius:12px;font-size:11px;color:var(--muted)}main{min-width:0}.page{display:none}.page.active{display:block}.eyebrow{color:var(--primary);font-size:12px;font-weight:800;letter-spacing:.08em}.page-title{font-size:29px;letter-spacing:-1.1px;line-height:1.25;margin:7px 0 9px}.lead{color:var(--muted);margin:0 0 23px;font-size:14px}.hero{background:linear-gradient(120deg,var(--surface),var(--primary2));border:1px solid var(--line);border-radius:22px;padding:27px 29px;margin-bottom:20px;position:relative;overflow:hidden}.hero h1{font-size:29px;letter-spacing:-1.2px;line-height:1.35;margin:7px 0 9px;max-width:600px}.hero p{color:var(--muted);font-size:14px;max-width:620px;margin:0}.hero-tag{display:inline-flex;background:var(--surface);border:1px solid var(--line);padding:5px 10px;border-radius:99px;font-size:11px;font-weight:750;color:var(--primary)}.school-banner{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);padding:16px 18px;border-radius:15px;margin-bottom:25px}.school-symbol{width:43px;height:43px;display:grid;place-items:center;border-radius:13px;background:var(--primary2);font-size:21px}.school-banner strong{display:block;font-size:14px}.school-banner small{color:var(--muted)}.status{margin-left:auto;white-space:nowrap;font-size:11px;font-weight:750;padding:5px 9px;border-radius:99px;background:#fff4df;color:#94600b}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:27px 0 13px}.section-head h2{font-size:17px;margin:0;letter-spacing:-.3px}.section-head p{font-size:12px;color:var(--muted);margin:3px 0 0}.text-link{border:0;background:transparent;color:var(--primary);font-weight:750;font-size:12px;padding:5px}.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.quick{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:17px;text-align:left;color:var(--text);box-shadow:var(--shadow);transition:.18s;min-height:139px}.quick:hover{transform:translateY(-3px);border-color:var(--primary)}.quick .qicon{font-size:23px;margin-bottom:13px}.quick strong{display:block;font-size:14px;margin-bottom:5px}.quick span{font-size:11px;color:var(--muted)}.grid-2{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:19px;box-shadow:var(--shadow);min-width:0}.panel h3{margin:0 0 13px;font-size:15px}.muted{color:var(--muted)}.small{font-size:12px}.empty{border:1px dashed var(--line);border-radius:13px;padding:25px 15px;text-align:center;color:var(--muted);font-size:12px;line-height:1.8;background:var(--surface2)}.empty .empty-icon{font-size:25px;margin-bottom:5px}.disease-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.disease-item{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:12px;padding:12px;text-align:left;display:flex;align-items:center;gap:10px}.disease-item:hover{border-color:var(--primary);background:var(--surface2)}.disease-dot{width:8px;height:8px;background:var(--primary);border-radius:50%;flex:none}.disease-item strong{font-size:12px;display:block}.disease-item small{font-size:10px;color:var(--muted)}.notice{padding:14px 16px;border-radius:13px;background:var(--primary2);color:var(--text);font-size:12px;line-height:1.75;margin:14px 0}.notice strong{color:var(--primary)}.notice.warn{background:#fff5e6;color:#77500e}.data-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}.data-row:last-child{border-bottom:0}.pill{display:inline-block;padding:4px 8px;border-radius:99px;background:var(--surface2);color:var(--muted);font-size:10px;font-weight:750}.pill.blue{background:var(--primary2);color:var(--primary)}.pill.amber{background:#fff4df;color:#94600b}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.field{min-width:0}.toolbar .field{flex:1;min-width:170px}.btn{font-weight:700;font-size:12px}.btn.primary{background:var(--primary);border-color:var(--primary);color:white}.btn.ghost{background:var(--surface2)}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.form-group{display:flex;flex-direction:column;gap:6px}.form-group label{font-size:12px;font-weight:750}.form-group select,.form-group input,.form-group textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:var(--surface);color:var(--text)}.form-group textarea{min-height:80px;resize:vertical}.result-box{display:none;border:1px solid var(--line);background:var(--surface2);padding:16px;border-radius:13px;margin-top:14px;font-size:13px}.result-box.show{display:block}.result-box h3{margin:0 0 7px}.event-filter{display:flex;gap:8px;flex-wrap:wrap}.event-filter button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:99px;padding:7px 12px;font-size:11px}.event-filter button.active{background:var(--primary2);color:var(--primary);border-color:var(--primary2)}.footer{border-top:1px solid var(--line);padding:23px 20px 35px;text-align:center;color:var(--muted);font-size:11px;line-height:1.8}.footer strong{color:var(--primary)}.mobile-menu{display:none}.detail-back{margin-bottom:14px}.hidden{display:none!important}
-@media(max-width:900px){.layout{grid-template-columns:1fr;gap:15px;padding-top:17px}.sidebar{position:static;display:flex;overflow:auto;gap:4px;padding:7px}.nav-label,.sidebar-note{display:none}.nav-btn{white-space:nowrap;width:auto;padding:9px 11px;font-size:12px}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar{padding:0 16px}.grid-2{grid-template-columns:1fr}}
-@media(max-width:520px){.brand{font-size:17px}.brand-mark{width:31px;height:31px}.school-select{max-width:125px;font-size:11px;padding:9px}.page-title{font-size:25px}.hero{padding:21px}.hero h1{font-size:24px}.quick{padding:14px;min-height:130px}.form-grid{grid-template-columns:1fr}.disease-grid{grid-template-columns:1fr}.layout{padding-left:13px;padding-right:13px}.status{font-size:9px}}
+:root{color-scheme:light;--bg:#f4f7fa;--paper:#fff;--soft:#f0f5f7;--text:#182c39;--sub:#536773;--line:#dce5e9;--brand:#087c72;--brand2:#0c655e;--tint:#e2f3ef;--onbrand:#fff;--warn:#895400;--warn-bg:#fff3d8;--danger:#a23839;--danger-bg:#fae8e7;--shadow:0 3px 22px #183b4b0b;--focus:#0c8176}
+html[data-theme=dark]{color-scheme:dark;--bg:#101a23;--paper:#1b2934;--soft:#233440;--text:#eaf1f3;--sub:#b0c0c7;--line:#344652;--brand:#5ed7c2;--brand2:#a2ecdf;--tint:#234741;--onbrand:#123b35;--warn:#f5d17e;--warn-bg:#45381e;--danger:#ffb1a9;--danger-bg:#4b2d30;--shadow:none;--focus:#74e5d1}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Noto Sans KR","Malgun Gothic",sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-size:15px}
+h1,h2,h3,h4,p{margin:0} h1,h2,h3{line-height:1.32;letter-spacing:-.6px}
+button,input,select,textarea{font:inherit;color:inherit}button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}button{cursor:pointer}
+a{color:var(--brand2);text-underline-offset:3px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+[hidden]{display:none!important}.skip{position:absolute;left:12px;top:-100px;z-index:100;padding:12px;background:var(--paper)}.skip:focus{top:10px}
+.top{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--line)}
+.top-inner{max-width:1260px;margin:auto;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:23px;font-weight:900;letter-spacing:-.9px;color:var(--text)}.logo-icon{width:36px;height:36px;display:grid;place-items:center;background:var(--brand);color:var(--onbrand);border-radius:12px;font-weight:900;font-size:24px}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn,.select,.input{border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:11px 14px;min-height:44px}
+.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:700;font-size:14px;white-space:normal;line-height:1.3;color:var(--text)}
+.btn:hover{border-color:var(--brand);background:var(--tint)}.btn.primary{background:var(--brand);color:var(--onbrand);border-color:var(--brand)}.btn.primary:hover{filter:brightness(.95)}
+.btn.danger{color:var(--danger);border-color:var(--danger)}.btn.icon{width:44px;padding:0;font-size:19px}.btn.small{font-size:13px;min-height:36px;padding:8px 11px}.btn:disabled{opacity:.48;cursor:not-allowed}
+.brand-note{font-size:12px;font-weight:700;color:var(--sub);padding:4px 9px;border:1px solid var(--line);border-radius:30px}
+.shell{max-width:1260px;margin:auto;display:grid;grid-template-columns:228px minmax(0,1fr);gap:28px;padding:26px 24px 52px}
+.sidebar{position:sticky;top:98px;align-self:start;min-width:0}.side-label{font-size:11px;text-transform:uppercase;letter-spacing:.13em;color:var(--sub);font-weight:800;padding:12px 12px 9px}
+.nav{display:flex;flex-direction:column;gap:5px}.nav a{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--sub);padding:13px 12px;border-radius:11px;min-height:44px;font-weight:650;font-size:14px}
+.nav a:hover,.nav a[aria-current=page]{background:var(--tint);color:var(--brand2);font-weight:800}.nav-icon{width:24px;height:24px;display:inline-grid;place-items:center;font-size:18px;flex-shrink:0}
+.side-info{margin-top:26px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--sub);font-size:12px}.side-info strong{display:block;color:var(--text);margin-bottom:5px}
+main{min-width:0}.demo{display:flex;gap:10px;align-items:flex-start;background:var(--warn-bg);color:var(--warn);border-radius:12px;padding:11px 15px;font-size:13px;margin-bottom:16px}.demo strong{white-space:nowrap}
+.context{margin-bottom:18px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 15px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.context-title{font-size:14px;font-weight:800}.context small{color:var(--sub)}.context-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.context-controls label{display:grid;gap:4px;font-size:11px;color:var(--sub);font-weight:700}.context-controls select{font-size:13px;padding:8px 10px;min-height:40px;max-width:240px}
+.header{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin:18px 0 23px;flex-wrap:wrap}.header h1{font-size:clamp(25px,3vw,34px);margin:0 0 7px}.header p{color:var(--sub);font-size:14px}
+.hero{position:relative;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:23px;padding:clamp(23px,4vw,38px);display:grid;grid-template-columns:minmax(0,1fr) 209px;gap:22px;box-shadow:var(--shadow);margin-bottom:24px}.hero h1{font-size:clamp(28px,4vw,42px);line-height:1.25;letter-spacing:-1.4px;margin:9px 0 14px}.hero h1 em{font-style:normal;color:var(--brand2)}.hero p{max-width:560px;color:var(--sub);margin-bottom:23px}.hero-mark{border:1px solid var(--line);background:var(--tint);border-radius:18px;align-self:stretch;padding:20px;display:flex;flex-direction:column;justify-content:center;gap:11px}.hero-mark strong{font-size:14px;color:var(--brand2)}.hero-mark-item{display:flex;gap:10px;align-items:center;font-size:13px;font-weight:700;background:var(--paper);border-radius:9px;padding:11px}.hero-mark-item span:first-child{color:var(--brand2);font-size:18px}
+.kicker{font-size:12px;font-weight:800;color:var(--brand2);letter-spacing:.08em}.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:25px 0 12px}.section-title h2{font-size:20px}.section-title a{font-size:13px;font-weight:700}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);min-width:0}.card h2{font-size:19px;margin-bottom:12px}.card h3{font-size:16px;margin:0 0 8px}.card p{font-size:14px;color:var(--sub)}
+.feature{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-decoration:none;color:var(--text);transition:border-color .15s}.feature:hover{border-color:var(--brand)}.feature .arrow{margin-top:auto;color:var(--brand2);font-weight:700}.feature-icon{background:var(--tint);color:var(--brand2);border-radius:10px;width:40px;height:40px;display:grid;place-items:center;font-size:20px}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;border-radius:30px;background:var(--tint);color:var(--brand2);padding:4px 9px;white-space:normal}.tag.neutral{background:var(--soft);color:var(--sub)}.tag.warn{background:var(--warn-bg);color:var(--warn)}.tag.danger{background:var(--danger-bg);color:var(--danger)}
+.muted{color:var(--sub)}.tiny{font-size:12px}.small-text{font-size:13px}.notice{font-size:14px;padding:14px 16px;background:var(--tint);border-radius:12px;margin:0 0 16px;color:var(--text)}.notice.warn{background:var(--warn-bg);color:var(--warn)}.notice strong{display:block;margin-bottom:4px}.stack{display:grid;gap:12px}.empty{border:1px dashed var(--line);border-radius:12px;background:var(--soft);padding:22px 15px;text-align:center;color:var(--sub);font-size:13px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.form-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.form-group{display:grid;gap:6px;min-width:0}.form-group label{font-weight:750;font-size:13px}.form-group input,.form-group select,.form-group textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);min-width:0;min-height:44px}.form-group textarea{min-height:120px;resize:vertical}.full{grid-column:1/-1}.help{font-size:12px;color:var(--sub)}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:15px}.toolbar{display:flex;align-items:end;gap:9px;flex-wrap:wrap;margin-bottom:16px}.toolbar label{flex:1;min-width:130px}.toolbar .wide{flex:2}.count{font-size:12px;color:var(--sub);align-self:center}
+.record{border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}.record-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px;margin-bottom:8px}.record h3{font-size:15px;margin:0}.record-body{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;margin:7px 0;color:var(--text)}.meta{border-top:1px solid var(--line);padding-top:9px;margin-top:10px;color:var(--sub);font-size:12px;overflow-wrap:anywhere}.meta a{font-weight:700}.rowline{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.rowline:last-child{border-bottom:0}.rowline h3{font-size:14px;margin:0 0 4px}.event-date{min-width:58px;text-align:center;color:var(--brand2);font-size:13px;font-weight:800;background:var(--tint);border-radius:10px;padding:8px}.event-date b{display:block;font-size:23px;line-height:1.1}.event-item{display:flex;align-items:flex-start;gap:12px;border:1px solid var(--line);padding:13px;border-radius:12px}.event-item>div:nth-child(2){flex:1;min-width:0}.event-item h3{font-size:15px;margin:0 0 5px}.event-item p{font-size:13px}.event-item .tag{margin-bottom:5px}.record-title{overflow-wrap:anywhere}.metric strong{display:block;font-size:32px;font-weight:850;margin-top:4px}.metric p{font-size:13px}.metric .tag{margin-top:6px}
+.checklist{list-style:none;padding:0;margin:0;display:grid;gap:10px}.checklist li{display:flex;align-items:flex-start;gap:10px;font-size:14px}.checklist label{cursor:pointer}.checklist input{width:19px;height:19px;accent-color:var(--brand);flex-shrink:0;margin:2px 0 0}
+.table-wrap{overflow:auto}.table{border-collapse:collapse;width:100%;min-width:640px;text-align:left;font-size:13px}.table th{font-size:12px;color:var(--sub);font-weight:800;background:var(--soft)}.table th,.table td{padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:top}.table td:first-child{min-width:185px}.table td small{display:block;color:var(--sub);margin-top:3px}.table td .actions{margin:0}.table tbody tr:hover{background:var(--soft)}
+.disease-grid{display:grid;gap:9px;grid-template-columns:repeat(3,minmax(0,1fr))}.disease-option{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--paper);text-align:left;min-height:67px}.disease-option:hover,.disease-option[aria-pressed=true]{border-color:var(--brand);background:var(--tint)}.disease-option strong{display:block;font-size:14px}.disease-option small{color:var(--sub);font-size:12px}
+.dialog-overlay{position:fixed;inset:0;background:#0c1f2b80;z-index:80;display:grid;place-items:center;padding:18px}.dialog{background:var(--paper);border:1px solid var(--line);border-radius:17px;width:min(720px,100%);max-height:90vh;overflow:auto;padding:24px;box-shadow:0 18px 80px #0003}.dialog-top{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:18px}.dialog-top h2{font-size:22px}.dialog-top button{flex-shrink:0}
+.status-live{position:fixed;bottom:20px;right:20px;z-index:100;max-width:min(440px,calc(100vw - 40px));background:var(--text);color:var(--paper);padding:13px 17px;border-radius:12px;box-shadow:0 4px 18px #0002;font-size:14px}
+footer{padding:25px 20px;border-top:1px solid var(--line);text-align:center;color:var(--sub);font-size:12px}footer a{margin-left:10px}
+@media(max-width:950px){.shell{grid-template-columns:1fr;gap:13px;padding:16px 20px 40px}.sidebar{position:static}.nav{flex-direction:row;overflow-x:auto;padding:3px 0;white-space:nowrap}.nav a{flex-shrink:0;padding:10px 12px}.side-label,.side-info{display:none}.top-inner{padding:10px 20px}.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}.hero-mark{display:none}}
+@media(max-width:580px){.top{position:static}.top-inner{gap:9px;padding:11px 13px}.logo{font-size:21px}.brand-note{display:none}.top-actions{width:100%}.top-actions>.btn:not(.icon){flex:1;font-size:13px}.shell{padding:12px 12px 35px}.nav a{font-size:13px;gap:6px}.nav-icon{font-size:16px;width:18px}.context{padding:12px;display:block}.context-controls{margin-top:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.context-controls label:first-child{grid-column:1/-1}.context-controls select{width:100%;max-width:none}.grid,.grid.three,.form-grid,.form-grid.three{grid-template-columns:1fr}.disease-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:16px}.demo{display:block}.header{margin:15px 0 18px}.header h1{font-size:27px}.hero{padding:22px;min-height:0}.hero h1{font-size:32px}.hero .actions .btn{width:100%}.dialog{padding:17px}.toolbar label{min-width:100%;}.event-item{gap:9px}.event-date{min-width:48px}.grid.four .card{padding:13px}.btn{min-height:44px}.btn.small{min-height:40px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+.fact{display:grid;gap:4px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;padding:12px 0;line-height:1.7}.fact+.fact{border-top:1px solid var(--line)}.fact b{color:var(--brand2);font-size:14px}#diseaseDetail{scroll-margin-top:145px}.record .meta a{font-weight:bold} :root{--bg:#fff;--soft:#f5f7fa;--line:#dfe5ec;--text:#182743;--sub:#576579;--brand:#2056bc;--brand2:#164ba5;--tint:#ecf3ff;--shadow:none;--focus:#346ada}
+body{letter-spacing:-.035em;word-break:keep-all;overflow-wrap:anywhere}
+.shell,.top-inner{max-width:1160px;display:block;padding:0 24px 50px}
+.top-inner{display:flex;padding-bottom:0}
+.logo{letter-spacing:-1.2px;gap:7px}
+.sidebar{position:static;align-self:center}
+.side-label,.side-info,.nav-icon{display:none}
+.nav{flex-direction:row;gap:22px;padding:0;white-space:nowrap;overflow:auto}
+.nav a,.nav a[aria-current=page],.nav a:hover{padding:0 2px;height:74px;border-radius:0;font-size:15px;background:none;border-bottom:3px solid transparent;padding-top:3px}
+.nav a[aria-current=page]{border-color:var(--brand)}
+.btn,.input,.select,.form-group :is(input,select,textarea){border-radius:6px}
+.top-actions button.btn{border:none;font-size:13px;padding:6px;color:var(--sub)}
+#themeButton{font-size:20px;width:32px}
+.demo{background:var(--soft);color:var(--sub);border-radius:0;padding:9px 14px;font-size:12px;margin:14px 0 0;display:flex}
+.demo strong{color:var(--brand2)}
+.context{border:0;padding:16px 0;margin:0;display:flex;background:none}
+.context-title{font-size:17px;display:inline;margin-right:14px}
+.context-controls{margin:0;display:flex}
+.context-controls select{min-height:36px;color:var(--text)}
+.hero{display:block;background:#e1f1ff;border:none;border-radius:12px;padding:52px 5%;margin:0}
+.copy{position:relative;z-index:1;pointer-events:none}
+.copy a{pointer-events:auto;background:#204fb2!important;color:white!important;border:0;min-height:48px;padding:0 21px;font-size:15px}
+.copy a:hover{background:#173e90!important}
+.hero h1{color:#142e57;font-size:clamp(27px,3.05vw,38px);letter-spacing:-.065em;margin:0 0 16px}
+.hero p{color:#385273;font-size:16px;line-height:1.7;margin-bottom:28px}
+.campus{position:absolute;width:53%;right:0;bottom:0}
+.overview{display:grid;grid-template-columns:1.65fr 1fr;gap:6%}
+.section-title{border-bottom:2px solid var(--text);padding-bottom:14px;margin:38px 0 0}
+.section-title a{color:var(--sub);text-decoration:none}
+.section-title h2{font-size:22px}
+.card,.notice,.dialog{border-radius:8px}
+.section-title+.card{border:0;padding:16px 0}
+.quick,.exam>summary{display:flex;align-items:center;gap:20px;padding:17px 8px;border-bottom:1px solid var(--line);text-decoration:none;font-size:16px;color:var(--text);font-weight:700;cursor:pointer}
+.quick svg,.exam b{color:var(--brand);flex-shrink:0}
+.quick:nth-child(3) svg{color:#29826f}.quick:nth-child(4) svg{color:#d57836}
+.quick small,.exam small{display:block;color:var(--sub);font-weight:400;font-size:13px;margin-top:2px}
+.quick:after,.exam>summary:after{content:'';width:7px;height:7px;border:solid var(--sub);border-width:1.6px 1.6px 0 0;transform:rotate(45deg);margin:0 6px 0 auto;flex:none}
+.exam>summary:after{transform:rotate(135deg)}.exam[open]>summary:after{transform:rotate(-45deg)}
+.exam>summary::-webkit-details-marker{display:none}
+.exam>summary:hover,.quick:hover{background:var(--soft)}
+.exam b{min-width:78px;font-size:17px}
+.fine{color:var(--sub);font-size:13px;margin-top:16px}
+@media(max-width:980px){
+.top-inner{gap:0;min-height:0;padding-top:6px}.sidebar{order:3;width:100%}.nav{justify-content:space-between;gap:14px}
+.nav a,.nav a[aria-current=page],.nav a:hover{height:48px;font-size:14px}
+.hero{padding:34px 4%}.overview{gap:4%}.context small{display:block}.campus{width:49%}
+}
+@media(max-width:740px){
+.shell,.top-inner{padding-inline:16px}.top{position:static}
+.overview{display:block}.top-actions{width:auto;gap:0}.context small{font-size:11px}.context-title{font-size:15px}.context{gap:5px;padding:12px 0}
+.demo{font-size:11px;gap:6px;padding:8px;margin-top:8px}
+.hero{padding:25px 21px 0}.hero h1{font-size:clamp(21px,6vw,29px);margin-bottom:10px}
+.hero p{font-size:14px;margin-bottom:16px}.hero .actions .btn{width:auto}
+.copy a{font-size:13px;padding:0 14px;min-height:42px}
+.campus{position:relative;display:block;width:85%;max-width:330px;margin:-18px -21px 0 auto}
+.section-title{margin-top:27px;padding-bottom:10px}.section-title h2{font-size:19px}
+.quick,.exam>summary{gap:10px;font-size:15px;padding:13px 4px}
+.nav a,.nav a[aria-current=page],.nav a:hover{font-size:13px;padding-inline:0}.nav{gap:12px}
+}
+main:focus{outline:none}.overview .empty{padding:36px 20px;border:0;border-radius:0;line-height:1.85;text-wrap:balance}
+#diseaseDetail{scroll-margin-top:140px;outline:none}
+.otherLink{margin:16px 0 0;display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;background:var(--tint);color:var(--brand2);width:100%;text-align:left;font-weight:700;padding:14px;border-radius:6px;font-size:14px}
+.otherLink span{font-size:13px;flex-shrink:0}.unlisted{grid-column:1/-1}
+.symptoms details{border-bottom:1px solid var(--line);padding:14px 0}.symptoms summary{cursor:pointer;font-weight:700}.symptoms details p{margin:10px 0 5px}.symptoms a{font-size:12px}
+.symptoms .urgent{color:var(--danger);margin-top:16px}.disease-option{border-radius:6px}.disease-option strong{overflow-wrap:anywhere;word-break:normal}
+@media(max-width:740px){#diseaseDetail{scroll-margin-top:12px}.otherLink{flex-wrap:wrap;gap:3px}.disease-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-.admin-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.admin-welcome{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(115deg,var(--surface),var(--primary2));margin-bottom:15px;overflow:hidden}
-.admin-welcome h2{font-size:22px;letter-spacing:-.7px;margin:9px 0 4px}
-.admin-welcome p{font-size:12px;color:var(--muted);margin:0}
-.admin-welcome-mark{width:86px;height:86px;border-radius:25px;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:26px;font-weight:900;transform:rotate(8deg);opacity:.92}
-.admin-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:15px}
-.admin-stat{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:16px;box-shadow:var(--shadow)}
-.admin-stat span,.admin-stat small{display:block;color:var(--muted);font-size:11px}
-.admin-stat strong{display:block;font-size:28px;letter-spacing:-1px;margin:5px 0}
-.admin-two-col{display:grid;grid-template-columns:1.25fr .75fr;gap:14px}
-.admin-request{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
-.admin-request:last-child{border-bottom:0}
-.admin-request b,.admin-request strong{display:block;font-size:12px}
-.admin-request small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
-.admin-quick{width:100%;display:flex;align-items:center;gap:12px;padding:12px 0;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--text);text-align:left}
-.admin-quick:last-child{border-bottom:0}
-.admin-quick>span{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--primary2);color:var(--primary);font-size:18px}
-.admin-quick b,.admin-quick small{display:block}.admin-quick b{font-size:12px}.admin-quick small{font-size:10px;color:var(--muted);margin-top:2px}
-.admin-policy{margin-top:14px}.admin-policy-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.admin-policy-grid>div{padding:12px;background:var(--surface2);border-radius:12px}.admin-policy-grid b,.admin-policy-grid small{display:block}.admin-policy-grid b{font-size:11px}.admin-policy-grid small{font-size:10px;color:var(--muted);margin-top:5px}
-.prototype-note{font-size:10px;color:var(--muted);margin:12px 2px}
-.table-wrap{overflow:auto}.admin-table{width:100%;border-collapse:collapse;font-size:12px;min-width:500px}.admin-table th,.admin-table td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}.admin-table th{color:var(--muted);font-size:10px;font-weight:700}.admin-table td small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
-.admin-editor{margin-top:14px}.approval-item{padding:16px 0;border-bottom:1px solid var(--line)}.approval-item:last-child{border-bottom:0}.approval-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.approval-top b{font-size:13px}.approval-top small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.approval-item p{font-size:11px;color:var(--muted);margin:10px 0}.approval-actions{display:flex;gap:7px;flex-wrap:wrap}
-body.admin-mode .sidebar{border-color:var(--primary);box-shadow:0 0 0 2px var(--primary2),var(--shadow)}
-#adminModeToggle{white-space:nowrap}
-@media(max-width:900px){.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-two-col{grid-template-columns:1fr}}
-@media(max-width:520px){.admin-policy-grid{grid-template-columns:1fr}.admin-welcome-mark{width:60px;height:60px;border-radius:18px}.admin-title-row{display:block}.admin-title-row>.pill{display:inline-block;margin-bottom:12px}}
+.page26{max-width:990px;margin:0 auto;line-height:1.72}
+.page26 .header{align-items:center;margin:16px 0 20px}
+.page26 .header h1{margin:0}
+.page26 .card{padding:24px}
+.page26 .form-grid{gap:20px 24px}
+.page26 .form-group label{font-size:14px}
+.page26 .form-group input,.page26 .form-group select{width:100%;background:var(--paper);min-height:48px}
+.year26{font-size:14px;color:var(--brand2);font-weight:700}
+.box26{border-top:2px solid var(--text);padding:20px 0 8px;margin:20px 0 26px}
+.box26>h2,.outcome26 h2{font-size:22px;margin-bottom:16px}
+.page26 h3,.return26 h3{font-size:17px}
+.page26 p,.return26 p{margin:8px 0 12px}
+.two26,.rates26,.steps26,.calc26{display:grid;gap:20px 30px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.two26 article:first-child{padding-right:24px;border-right:1px solid var(--line)}
+.cite26,.subjects26>div{display:flex;gap:5px 16px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.ref26{font-size:13px;color:var(--brand2);text-decoration:none;font-weight:600;display:inline-block}
+.ref26:hover,.ref26:focus{text-decoration:underline}
+.fold26{margin-top:14px;border-top:1px solid var(--line);padding:0 4px}
+.fold26>summary{font-weight:700;cursor:pointer;padding:14px 0;color:var(--brand2)}
+.fold26+.fold26{margin-top:0}.fold26[open]{padding-bottom:14px}
+.fold26 ol{padding-left:22px}
+.note26,.eq26,.rates26>div,.outcome26{background:var(--soft);padding:16px 20px;display:block;margin:14px 0;font-size:14px;border-radius:7px}
+.eq26,.outcome26,#out26{background:var(--tint);color:var(--brand2)}
+.eq26,#out26{font-weight:700}
+.rates26{gap:12px}.rates26>div{margin:0 0 10px}.rates26 strong{font-size:24px;display:block;color:var(--brand2)}.rates26 p{margin:4px 0 0}
+.calc26{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.calc26 label{font-size:13px;font-weight:650}.calc26 input{display:block;width:100%;margin-top:5px}
+.steps26{list-style:none;counter-reset:no;padding:0;gap:22px}
+.steps26 li{counter-increment:no;position:relative;padding-left:32px;font-size:14px}
+.steps26 li:before{content:counter(no,decimal-leading-zero);position:absolute;left:0;font-size:17px;font-weight:700;color:var(--brand)}
+.steps26 b{display:block;font-size:16px;margin-bottom:4px}
+.subjects26>div,.exam26{border-bottom:1px solid var(--line);padding:12px 0}
+.subjects26 b{margin-right:10px}
+.exam26{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:5px 12px;align-items:center}
+.exam26 .cite26{margin:0}.exam26 span{font-size:14px;color:var(--sub)}
+#guideResult{scroll-margin-top:130px;outline:none;margin:26px 0}
+.outcome26{padding:22px;color:var(--text);font-size:15px}
+.outcome26 h2{margin:7px 0}.outcome26 p:last-child{margin-bottom:0}
+.return26{padding:12px 0 0;border-top:1px solid var(--line)}.box26>.return26{border:0;padding:0}
+.page26 .checklist label{cursor:pointer}
+.page26 .checklist li:has(:checked) label{text-decoration:line-through;color:var(--sub)}
+.page26 .tiny{color:var(--sub)}
+.page26>.card,.page26 .box26>.card{margin-bottom:16px}
+@media(max-width:740px){
+ .two26,.rates26,.steps26,.calc26,.page26 .form-grid,.exam26{grid-template-columns:minmax(0,1fr);gap:12px}
+ .two26 article:first-child{border:0;border-bottom:1px solid var(--line);padding:0 0 14px}
+ .page26 .card,.outcome26,.note26,.eq26{padding:15px}
+ .page26 .header{gap:10px}.page26 .header h1{font-size:24px}
+ .box26>h2,.outcome26 h2{font-size:20px}
+ .page26 .form-group input,.page26 .form-group select{font-size:14px;padding:9px}
+ .page26 .form-group{min-width:0}
+ .exam26{gap:3px}.rates26>div{margin:0}
+ #guideResult{scroll-margin-top:12px}.fold26{padding-inline:0}
+ .subjects26>div{gap:5px 10px}
+}
 
+.status-live{pointer-events:none}
 </style>
 </head>
 <body>
-<div class="app" id="app" data-theme="light">
-<header class="topbar">
-  <div class="brand"><span class="brand-mark">H</span>Healthcool</div>
-  <div class="top-actions">
-    <select class="school-select" id="schoolSelect" aria-label="학교 선택">
-      <option value="">승인된 학교 없음</option>
-    </select>
-    <button class="btn ghost" id="adminModeToggle" type="button">관리자 화면 미리보기</button>
-    <button class="icon-btn" id="themeToggle" aria-label="테마 전환" title="테마 전환">☾</button>
-  </div>
-</header>
+<a class="skip" href="#main">본문 바로 가기</a>
+<header class="top"><div class="top-inner">
+<a class="logo" id="brandLink" href="#student/home"><svg width="33" height="34" viewBox="0 0 34 34" aria-hidden="true"><path fill="var(--brand)" d="M1 3Q9 2 16 7V32Q10 27 1 28ZM33 3Q24 2 18 7V32Q25 27 33 28Z"/><path stroke="var(--paper)" stroke-width="4" d="M9 16H25M17 8V24"/></svg>Healthcool</a>
+<aside class="sidebar" id="sidebar"></aside><div class="top-actions"><button type="button" class="btn" id="modeButton" data-action="toggle-mode">관리자</button><button type="button" class="btn icon" id="themeButton" data-action="theme" aria-label="다크 모드 전환">☾</button></div>
+</div></header>
+<div class="shell">
 
-<div class="layout">
-<nav class="sidebar" aria-label="주 메뉴">
-  <div class="nav-label">STUDENT</div>
-  <button class="nav-btn active" data-page="home"><span class="nav-icon">⌂</span>대시보드</button>
-  <button class="nav-btn" data-page="judgment"><span class="nav-icon">✚</span>등교 판단 도우미</button>
-  <button class="nav-btn" data-page="diseases"><span class="nav-icon">◉</span>감염병 정보</button>
-  <button class="nav-btn" data-page="events"><span class="nav-icon">▦</span>학교 일정</button>
-  <button class="nav-btn" data-page="attendance"><span class="nav-icon">▤</span>출결·평가 안내</button>
-  <div class="nav-label admin-nav-label hidden">ADMINISTRATION</div>
-  <button class="nav-btn admin-nav hidden" data-page="admin-home"><span class="nav-icon">▦</span>관리자 대시보드</button>
-  <button class="nav-btn admin-nav hidden" data-page="admin-diseases"><span class="nav-icon">◉</span>감염병 자료 관리</button>
-  <button class="nav-btn admin-nav hidden" data-page="admin-guidelines"><span class="nav-icon">▤</span>학교 지침 관리</button>
-  <button class="nav-btn admin-nav hidden" data-page="admin-attendance"><span class="nav-icon">✓</span>출결·평가 관리</button>
-  <button class="nav-btn admin-nav hidden" data-page="admin-events"><span class="nav-icon">▦</span>학교 일정 관리</button>
-  <button class="nav-btn admin-nav hidden" data-page="admin-approvals"><span class="nav-icon">☑</span>검수 및 승인</button>
-  <button class="nav-btn admin-nav hidden" data-page="admin-users"><span class="nav-icon">♙</span>관리자 관리</button>
-  <button class="nav-btn admin-nav hidden" data-page="admin-audit"><span class="nav-icon">◷</span>변경 이력</button>
-  <button class="nav-btn admin-nav hidden" data-page="admin-security"><span class="nav-icon">⌑</span>보안 설정</button>
-  <div class="sidebar-note" id="sidebarNote">승인된 자료만 학생에게 공개합니다. 학교별 기준이 확인되지 않은 경우 학교에 직접 문의하세요.</div>
-</nav>
+<main id="main" tabindex="-1">
 
-<main>
-<section class="page active" id="page-home">
-  <div class="hero">
-    <span class="hero-tag">STUDENT SCHOOL GUIDE</span>
-    <h1>오늘의 학교생활,<br>더 안전하고 편리하게.</h1>
-    <p>아플 때의 등교 판단부터 감염병 정보, 학교 일정과 출결 안내까지 필요한 정보를 한곳에서 확인하세요.</p>
-  </div>
-  <div class="school-banner">
-    <div class="school-symbol">🏫</div>
-    <div><strong id="selectedSchoolName">학교 정보</strong><small id="selectedSchoolDesc">현재 공개 승인된 학교가 없습니다.</small></div>
-    <span class="status">학교 승인 대기</span>
-  </div>
-
-  <div class="section-head"><div><h2>빠른 서비스</h2><p>필요한 정보를 빠르게 확인하세요.</p></div></div>
-  <div class="quick-grid">
-    <button class="quick" data-go="judgment"><div class="qicon">🩺</div><strong>등교 판단 도우미</strong><span>상황에 맞는 공식 안내 확인</span></button>
-    <button class="quick" data-go="diseases"><div class="qicon">🦠</div><strong>감염병 정보</strong><span>감염병별 전파·예방 정보</span></button>
-    <button class="quick" data-go="events"><div class="qicon">📅</div><strong>학교 일정</strong><span>시험·수행평가·학교 행사</span></button>
-    <button class="quick" data-go="attendance"><div class="qicon">📋</div><strong>출결·평가 안내</strong><span>결석 처리와 제출 서류 안내</span></button>
-  </div>
-
-  <div class="section-head"><div><h2>나의 학교 정보</h2></div></div>
-  <div class="panel">
-    <div class="form-grid">
-      <div class="form-group"><label for="gradeSelect">학년</label><select id="gradeSelect"><option value="">학년 선택</option><option>1학년</option><option>2학년</option><option>3학년</option></select></div>
-      <div class="form-group"><label for="classSelect">반</label><select id="classSelect"><option value="">반 선택</option><option>1반</option><option>2반</option><option>3반</option><option>4반</option><option>5반</option><option>6반</option><option>7반</option><option>8반</option><option>9반</option><option>10반</option></select></div>
-    </div>
-  </div>
-
-  <div class="section-head"><div><h2>주요 감염병 10종</h2></div><button class="text-link" data-go="diseases">전체 보기 →</button></div>
-  <div class="panel"><div class="disease-grid" id="homeDiseaseList"></div></div>
-
-  <div class="section-head"><div><h2>학교 일정</h2></div><button class="text-link" data-go="events">일정 보기 →</button></div>
-  <div class="panel"><div class="empty"><div class="empty-icon">🗓️</div><strong>공개 승인된 일정이 없습니다.</strong><br>학교 일정이 검수·승인되면 이곳에 표시됩니다.</div></div>
-</section>
-
-<section class="page" id="page-judgment">
-  <div class="eyebrow">STUDENT GUIDE</div><h1 class="page-title">등교 판단 도우미</h1><p class="lead">현재 상황을 바탕으로 관련 안내를 확인할 수 있도록 돕는 기능입니다.</p>
-  <div class="notice warn"><strong>중요 안내</strong><br>이 기능은 의료 진단이나 등교 허가를 대신하지 않습니다. 증상이 있거나 감염병이 의심되면 보호자와 상의하고 의료기관 및 학교에 문의하세요.</div>
-  <div class="panel">
-    <h3>상황 선택</h3>
-    <p class="muted small">아래 입력은 현재 브라우저에서만 임시 처리됩니다. 서버나 데이터베이스로 전송·저장하지 않습니다.</p>
-    <div class="form-grid">
-      <div class="form-group"><label for="symptom">현재 상태</label><select id="symptom"><option value="">선택해 주세요</option><option value="symptoms">발열 또는 호흡기 증상이 있음</option><option value="digestive">구토 또는 설사 등 소화기 증상이 있음</option><option value="diagnosed">의료기관에서 감염병 진단을 받음</option><option value="contact">감염병 환자와 접촉했거나 노출이 걱정됨</option><option value="other">그 밖의 몸 상태 이상</option></select></div>
-      <div class="form-group"><label for="diagnosis">진단 여부</label><select id="diagnosis"><option value="">선택해 주세요</option><option>진단받지 않음</option><option>진단받음</option><option>검사 또는 진료 예정</option><option>잘 모르겠음</option></select></div>
-    </div>
-    <div style="display:flex;gap:9px;margin-top:15px;flex-wrap:wrap"><button class="btn primary" id="checkJudgment">관련 안내 확인</button><button class="btn ghost" id="clearJudgment">입력 초기화</button></div>
-    <div class="result-box" id="judgmentResult" aria-live="polite"></div>
-  </div>
-  <div class="panel" style="margin-top:14px"><h3>학교 기준 확인</h3><div class="empty">현재 선택된 학교의 승인된 등교·복귀 지침이 없습니다.<br><strong>학교 확인 필요</strong></div></div>
-</section>
-
-<section class="page" id="page-diseases">
-  <div class="eyebrow">HEALTH INFORMATION</div><h1 class="page-title">감염병 정보</h1><p class="lead">주요 감염병의 전파 경로, 예방 정보 및 등교 관련 기준을 확인합니다.</p>
-  <div class="toolbar"><input class="field" id="diseaseSearch" type="search" placeholder="감염병 이름 검색" aria-label="감염병 검색"></div>
-  <div class="panel"><div class="disease-grid" id="allDiseaseList"></div></div>
-  <div class="panel" id="diseaseDetail" style="margin-top:14px"><div class="empty">감염병을 선택하면 승인된 자료가 이곳에 표시됩니다.</div></div>
-</section>
-
-<section class="page" id="page-events">
-  <div class="eyebrow">SCHOOL CALENDAR</div><h1 class="page-title">학교 일정</h1><p class="lead">시험, 수행평가, 학사 일정 및 학교 행사를 확인합니다.</p>
-  <div class="panel">
-    <div class="section-head" style="margin-top:0"><div><h2>일정 공개 현황</h2><p>학교 승인 자료만 표시됩니다.</p></div></div>
-    <div class="event-filter" id="eventFilters"><button class="active" data-filter="all">전체</button><button data-filter="exam">시험</button><button data-filter="assessment">수행평가</button><button data-filter="academic">학사 일정</button><button data-filter="school_event">학교 행사</button><button data-filter="field_trip">체험 활동</button><button data-filter="other">기타</button></div>
-    <div class="empty" style="margin-top:15px"><div class="empty-icon">📆</div><strong>공개 승인된 일정이 없습니다.</strong><br>일정은 담당 교사의 승인을 거친 후 공개됩니다.</div>
-  </div>
-</section>
-
-<section class="page" id="page-attendance">
-  <div class="eyebrow">ATTENDANCE & ASSESSMENT</div><h1 class="page-title">출결·평가 안내</h1><p class="lead">감염병으로 결석하거나 평가에 참여하기 어려운 경우 필요한 학교 안내를 확인합니다.</p>
-  <div class="grid-2">
-    <div class="panel"><h3>출결 인정 및 제출 서류</h3><div class="empty">학교별 승인 규정이 아직 등록되지 않았습니다.<br><strong>학교 확인 필요</strong></div></div>
-    <div class="panel"><h3>시험·수행평가 처리</h3><div class="empty">학교에서 승인한 평가 관련 안내가 등록되면 이곳에 표시됩니다.</div></div>
-  </div>
-  <div class="notice warn"><strong>유의사항</strong><br>출결 인정 여부와 필요한 서류는 학교 규정 및 개별 상황에 따라 달라질 수 있습니다. 담임교사 또는 학교 담당 부서에 확인하세요.</div>
-</section>
-
-<section class="page" id="page-admin-home">
-  <div class="eyebrow">SCHOOL CARE ADMINISTRATION</div>
-  <div class="admin-title-row">
-    <div><h1 class="page-title">관리자 대시보드</h1><p class="lead">학교 자료와 학생 공개 정보를 한곳에서 관리합니다.</p></div>
-    <span class="pill blue">관리자 미리보기</span>
-  </div>
-  <div class="admin-welcome panel">
-    <div><span class="hero-tag">ADMIN WORKSPACE</span><h2>안녕하세요, 관리자님.</h2><p>검수 대기 자료를 확인하고 최신 학교 정보를 관리하세요.</p></div>
-    <div class="admin-welcome-mark">SC</div>
-  </div>
-  <div class="admin-stats">
-    <div class="admin-stat"><span>검수 대기 자료</span><strong>4</strong><small>교사 승인 필요</small></div>
-    <div class="admin-stat"><span>공개 중인 자료</span><strong>12</strong><small>승인 완료 버전</small></div>
-    <div class="admin-stat"><span>일정 검수 대기</span><strong>2</strong><small>일정 변경 포함</small></div>
-    <div class="admin-stat"><span>관리자 계정</span><strong>3</strong><small>초대 기반 등록</small></div>
-  </div>
-  <div class="admin-two-col">
-    <div class="panel"><div class="section-head" style="margin-top:0"><div><h2>최근 검수 요청</h2><p>승인 또는 반려가 필요한 자료</p></div><button class="text-link" data-go="admin-approvals">전체 보기 →</button></div>
-      <div class="admin-request"><div><strong>인플루엔자 등교·복귀 안내</strong><small>감염병 자료 · 모둠원 A · 12월 24일</small></div><span class="pill amber">검수 대기</span></div>
-      <div class="admin-request"><div><strong>1월 학사 일정 수정</strong><small>학교 일정 · 모둠원 B · 12월 24일</small></div><span class="pill amber">검수 대기</span></div>
-      <div class="admin-request"><div><strong>결석 시 제출 서류 안내</strong><small>출결·평가 · 담당 교사 · 12월 23일</small></div><span class="pill blue">수정 버전</span></div>
-    </div>
-    <div class="panel"><h3>빠른 작업</h3>
-      <button class="admin-quick" data-go="admin-diseases"><span>＋</span><div><b>감염병 자료 작성</b><small>공식 출처와 기준 등록</small></div></button>
-      <button class="admin-quick" data-go="admin-events"><span>▦</span><div><b>학교 일정 등록</b><small>시험·수행평가·행사 관리</small></div></button>
-      <button class="admin-quick" data-go="admin-approvals"><span>✓</span><div><b>검수 요청 확인</b><small>승인 대기 항목 검토</small></div></button>
-    </div>
-  </div>
-  <div class="panel admin-policy"><h3>운영 원칙</h3><div class="admin-policy-grid"><div><b>승인된 정보만 공개</b><small>초안과 검수 중 자료는 관리자에게만 표시</small></div><div><b>버전 이력 보존</b><small>수정 시 새 버전을 만들고 기존 공개본 유지</small></div><div><b>관리자 공동 열람</b><small>같은 학교의 모든 관리자가 자료 열람 가능</small></div></div></div>
-  <p class="prototype-note">화면에 표시된 숫자와 요청 자료는 기능 시연용 예시 데이터입니다. 실제 학교 데이터가 아닙니다.</p>
-</section>
-
-<section class="page" id="page-admin-diseases">
-  <div class="eyebrow">CONTENT MANAGEMENT</div><h1 class="page-title">감염병 자료 관리</h1><p class="lead">공식 자료를 바탕으로 감염병별 정보를 작성하고 검수를 요청합니다.</p>
-  <div class="panel">
-    <div class="section-head" style="margin-top:0"><div><h2>감염병 자료 목록</h2><p>초안·검수 중·승인 상태를 구분합니다.</p></div><button class="btn primary" id="newDiseaseBtn">＋ 새 자료 작성</button></div>
-    <div class="toolbar"><input class="field" id="adminDiseaseSearch" placeholder="감염병 이름 검색"><select class="field" id="adminDiseaseStatus"><option value="all">전체 상태</option><option>승인</option><option>검수 대기</option><option>초안</option></select></div>
-    <div class="table-wrap"><table class="admin-table"><thead><tr><th>자료명</th><th>상태</th><th>최근 수정</th><th>관리</th></tr></thead><tbody id="adminDiseaseRows">
-      <tr><td><b>인플루엔자</b><small>전파 경로·등교 및 복귀 기준</small></td><td><span class="pill amber">검수 대기</span></td><td>12.24</td><td><button class="text-link admin-edit">열기</button></td></tr>
-      <tr><td><b>코로나19</b><small>예방 및 학교생활 안내</small></td><td><span class="pill">초안</span></td><td>12.23</td><td><button class="text-link admin-edit">열기</button></td></tr>
-      <tr><td><b>수두</b><small>학교 내 전파 예방 안내</small></td><td><span class="pill blue">승인</span></td><td>12.20</td><td><button class="text-link admin-edit">열기</button></td></tr>
-    </tbody></table></div>
-  </div>
-  <div class="panel admin-editor hidden" id="diseaseEditor"><h3>감염병 자료 작성</h3><div class="form-grid">
-    <div class="form-group"><label>감염병명</label><select id="newDiseaseName"><option>인플루엔자</option><option>코로나19</option><option>노로바이러스 감염증</option><option>수두</option><option>홍역</option><option>유행성이하선염</option><option>수족구병</option><option>성홍열</option><option>백일해</option><option>유행성각결막염</option></select></div>
-    <div class="form-group"><label>자료 구분</label><select><option>공식 기준</option><option>학교 자체 지침</option></select></div>
-    <div class="form-group"><label>출처 기관</label><input placeholder="예: 질병관리청"></div>
-    <div class="form-group"><label>원문 링크</label><input placeholder="https://"></div>
-    <div class="form-group"><label>발행일</label><input type="date"></div>
-    <div class="form-group"><label>확인일</label><input type="date"></div>
-  </div><div class="form-group" style="margin-top:12px"><label>핵심 안내 내용</label><textarea placeholder="확인된 공식 기준과 학교 안내 내용을 구분해 작성하세요."></textarea></div>
-  <div class="toolbar"><button class="btn primary" id="saveDiseaseDraft">초안 저장</button><button class="btn ghost" id="submitDiseaseReview">검수 요청</button><button class="btn ghost" id="closeDiseaseEditor">닫기</button></div><p class="small muted">현재는 화면 시연용입니다. 저장·검수 요청은 서버에 전송되지 않습니다.</p></div>
-</section>
-
-<section class="page" id="page-admin-guidelines">
-  <div class="eyebrow">SCHOOL GUIDELINES</div><h1 class="page-title">학교 지침 관리</h1><p class="lead">공식 기관의 일반 기준과 학교가 확인한 자체 기준을 분리해 관리합니다.</p>
-  <div class="notice"><b>중요:</b> 학교의 공식 확인 및 승인이 완료되지 않은 지침은 학생에게 공개하지 않습니다.</div>
-  <div class="panel"><h3>학교별 지침 현황</h3><div class="admin-request"><div><b>등교·복귀 기준</b><small>학교 자체 기준 · 등록된 승인 자료 없음</small></div><span class="pill amber">등록 필요</span></div><div class="admin-request"><div><b>감염병 의심 시 조치</b><small>학교 자체 기준 · 등록된 승인 자료 없음</small></div><span class="pill amber">등록 필요</span></div><div class="admin-request"><div><b>학교 연락 및 확인 절차</b><small>담당 부서·연락처 정보</small></div><span class="pill">미등록</span></div><button class="btn primary" id="guidelineDraftBtn" style="margin-top:14px">＋ 학교 지침 작성</button><div id="guidelineDraftArea" class="hidden" style="margin-top:14px"><div class="form-grid"><div class="form-group"><label>지침 제목</label><input placeholder="예: 감염병 등교·복귀 기준"></div><div class="form-group"><label>적용 대상</label><select><option>학교 전체</option><option>특정 학년</option></select></div></div><div class="form-group" style="margin-top:12px"><label>학교 확인 내용</label><textarea placeholder="담당 교사에게 확인한 내용만 작성하세요."></textarea></div><button class="btn primary" id="guidelineSubmit">검수 요청</button></div></div>
-</section>
-
-<section class="page" id="page-admin-attendance">
-  <div class="eyebrow">ATTENDANCE & ASSESSMENT</div><h1 class="page-title">출결·평가 관리</h1><p class="lead">출결 인정 서류와 시험·수행평가 처리에 관한 학교 안내를 관리합니다.</p>
-  <div class="grid-2"><div class="panel"><h3>출결 인정 및 제출 서류</h3><div class="empty">학교 승인 규정 미등록</div><button class="btn primary" style="margin-top:12px" data-demo-action="출결 안내 작성 화면을 준비했습니다.">안내 작성</button></div><div class="panel"><h3>시험·수행평가 처리</h3><div class="empty">학교 승인 규정 미등록</div><button class="btn primary" style="margin-top:12px" data-demo-action="평가 안내 작성 화면을 준비했습니다.">안내 작성</button></div></div>
-  <div class="notice warn">학교 규정과 담당 교사의 확인을 거친 내용만 공개해야 합니다. 임의로 출결 인정 여부를 확정하지 않습니다.</div>
-</section>
-
-<section class="page" id="page-admin-events">
-  <div class="eyebrow">SCHOOL CALENDAR MANAGEMENT</div><h1 class="page-title">학교 일정 관리</h1><p class="lead">시험·수행평가·학사 일정·학교 행사를 등록하고 승인 요청합니다.</p>
-  <div class="panel"><div class="section-head" style="margin-top:0"><div><h2>일정 관리</h2><p>공개 일정 변경은 새 버전으로 검수합니다.</p></div><button class="btn primary" id="newEventBtn">＋ 일정 등록</button></div>
-    <div class="admin-request"><div><b>1학기 중간고사</b><small>시험 · 학교 전체 · 승인 공개본</small></div><span class="pill blue">공개 중</span></div>
-    <div class="admin-request"><div><b>2학년 수행평가 안내</b><small>수행평가 · 2학년 · 수정 검수 대기</small></div><span class="pill amber">검수 대기</span></div>
-    <div id="eventEditor" class="hidden" style="margin-top:16px"><div class="form-grid"><div class="form-group"><label>일정 제목</label><input id="eventTitle" placeholder="일정 제목"></div><div class="form-group"><label>분류</label><select><option>시험</option><option>수행평가</option><option>학사 일정</option><option>학교 행사</option><option>체험 활동</option><option>기타</option></select></div><div class="form-group"><label>시작 일시</label><input type="datetime-local"></div><div class="form-group"><label>종료 일시</label><input type="datetime-local"></div><div class="form-group"><label>공개 범위</label><select><option>학교 전체</option><option>학년별</option><option>반별</option></select></div><div class="form-group"><label>장소</label><input placeholder="장소"></div></div><div class="form-group" style="margin-top:12px"><label>설명</label><textarea placeholder="일정 설명"></textarea></div><button class="btn primary" id="saveEventDemo" style="margin-top:12px">검수 요청</button></div>
-  </div>
-  <p class="prototype-note">표시된 일정은 화면 기능을 설명하기 위한 예시이며 실제 학교 일정이 아닙니다.</p>
-</section>
-
-<section class="page" id="page-admin-approvals">
-  <div class="eyebrow">REVIEW & APPROVAL</div><h1 class="page-title">검수 및 승인</h1><p class="lead">담당 교사는 자료의 정확성·출처·적용 기간을 확인한 뒤 승인할 수 있습니다.</p>
-  <div class="notice">모둠원은 같은 학교의 모든 관리자 자료를 열람할 수 있습니다. 최종 승인과 반려 권한은 담당 교사에게만 있습니다.</div>
-  <div class="panel"><div class="section-head" style="margin-top:0"><div><h2>검수 대기 목록</h2><p>예시 자료 · 실제 데이터 미연결</p></div><span class="pill amber">3건 대기</span></div>
-    <div class="approval-item" data-approval><div class="approval-top"><div><b>인플루엔자 등교·복귀 안내</b><small>감염병 자료 · 작성자: 모둠원 A · 버전 2</small></div><span class="pill amber">검수 대기</span></div><p>출처, 발행일, 확인일 및 학교 기준과 공식 기준의 구분을 확인하세요.</p><div class="approval-actions"><button class="btn primary approve-btn">승인</button><button class="btn ghost reject-btn">반려</button><button class="btn ghost" data-demo-action="자료 상세 검토 화면입니다.">상세 보기</button></div></div>
-    <div class="approval-item" data-approval><div class="approval-top"><div><b>1월 학사 일정 수정</b><small>학교 일정 · 작성자: 모둠원 B · 새 버전</small></div><span class="pill amber">검수 대기</span></div><p>기존 공개 일정은 새 버전 승인 전까지 유지됩니다.</p><div class="approval-actions"><button class="btn primary approve-btn">승인</button><button class="btn ghost reject-btn">반려</button><button class="btn ghost" data-demo-action="일정 변경 상세 화면입니다.">상세 보기</button></div></div>
-    <div class="approval-item" data-approval><div class="approval-top"><div><b>결석 시 제출 서류 안내</b><small>출결·평가 · 담당 교사 작성 · 수정본</small></div><span class="pill amber">검수 대기</span></div><p>학교 규정 및 담당 부서 확인 여부를 점검하세요.</p><div class="approval-actions"><button class="btn primary approve-btn">승인</button><button class="btn ghost reject-btn">반려</button><button class="btn ghost" data-demo-action="출결 안내 상세 화면입니다.">상세 보기</button></div></div>
-  </div>
-</section>
-
-<section class="page" id="page-admin-users">
-  <div class="eyebrow">ADMINISTRATORS</div><h1 class="page-title">관리자 관리</h1><p class="lead">초대받은 사람만 관리자로 가입할 수 있습니다.</p>
-  <div class="panel"><div class="section-head" style="margin-top:0"><div><h2>관리자 계정</h2><p>같은 학교의 관리자는 서로의 자료를 열람할 수 있습니다.</p></div><button class="btn primary" id="inviteAdminBtn">＋ 관리자 초대</button></div>
-    <div class="admin-request"><div><b>담당 교사</b><small>teacher · 최종 승인 및 권한 관리</small></div><span class="pill blue">교사 권한</span></div>
-    <div class="admin-request"><div><b>모둠원 A</b><small>editor · 자료 작성 및 검수 요청</small></div><span class="pill">모둠원</span></div>
-    <div class="admin-request"><div><b>모둠원 B</b><small>editor · 자료 작성 및 검수 요청</small></div><span class="pill">모둠원</span></div>
-    <div id="inviteArea" class="hidden" style="margin-top:15px"><div class="form-grid"><div class="form-group"><label>초대할 이메일</label><input type="email" placeholder="name@example.com"></div><div class="form-group"><label>역할</label><select><option>모둠원(editor)</option><option>담당 교사(teacher)</option></select></div></div><button class="btn primary" id="sendInviteDemo" style="margin-top:12px">초대 요청 시연</button><p class="small muted">실제 초대 메일은 발송되지 않습니다.</p></div>
-  </div>
-  <div class="notice warn">실제 운영에서는 교사 권한 계정만 초대·역할 변경이 가능하며, 초대 토큰은 서버에서 검증해야 합니다.</div>
-</section>
-
-<section class="page" id="page-admin-audit">
-  <div class="eyebrow">AUDIT LOG</div><h1 class="page-title">변경 이력</h1><p class="lead">자료 수정·검수·승인·취소 기록을 보존합니다.</p>
-  <div class="panel"><div class="data-row"><b>인플루엔자 안내</b><span class="muted">12.24 · 버전 2 검수 요청</span></div><div class="data-row"><b>1월 학사 일정</b><span class="muted">12.24 · 수정본 제출</span></div><div class="data-row"><b>학교 지침</b><span class="muted">12.23 · 신규 초안 생성</span></div><div class="data-row"><b>관리자 권한</b><span class="muted">12.20 · editor 초대</span></div></div>
-  <p class="prototype-note">변경 이력은 예시이며, 실제 감사 로그는 서버 데이터베이스에 기록되어야 합니다.</p>
-</section>
-
-<section class="page" id="page-admin-security">
-  <div class="eyebrow">SECURITY CENTER</div><h1 class="page-title">보안 설정</h1><p class="lead">관리자 계정의 접근 보안과 2단계 인증 상태를 확인합니다.</p>
-  <div class="panel"><h3>관리자 2단계 인증</h3><div class="data-row"><b>필수 적용 대상</b><span class="pill blue">모든 관리자</span></div><div class="data-row"><b>인증 방식</b><span class="muted">TOTP 인증 앱</span></div><div class="data-row"><b>서버 검증</b><span class="muted">AAL2 확인 필요</span></div><div class="data-row"><b>복구 절차</b><span class="muted">담당 교사 확인</span></div></div>
-  <div class="notice warn">이 HTML은 보안 설정 화면의 시각적 시연입니다. 실제 로그인·2단계 인증·접근 제어는 서버와 인증 시스템을 연결해야 효력이 있습니다.</div>
-</section>
-
+<div id="storageNotice" role="status" class="notice warn" hidden>브라우저 저장 기능을 사용할 수 없습니다. 이번 실행 중에만 변경사항이 유지됩니다.</div>
+<div id="context"></div><div id="view"></div>
 </main>
 </div>
-<footer class="footer"><strong>Healthcool</strong><br>학생을 위한 학교 감염병 및 학교생활 정보 플랫폼<br>본 서비스는 의료 진단이나 등교 허가를 제공하지 않습니다.<br>이 파일은 프런트엔드 프로토타입이며 실제 학교 데이터·로그인·승인·데이터베이스 기능은 연결되어 있지 않습니다.</br><a href="service_guide.html" style="color:black">정보 공개 정책</a></footer>
-</div>
+<footer><strong>Healthcool</strong> · 대전고등학교 <a href="#student/policy">개인정보 안내</a></footer>
+<div id="live" class="status-live" role="status" aria-live="polite" hidden></div>
+<div id="modalRoot"></div>
 
 <script>
-const diseases=[
- {name:"인플루엔자",slug:"influenza"},{name:"코로나19",slug:"covid-19"},
- {name:"노로바이러스 감염증",slug:"norovirus"},{name:"수두",slug:"varicella"},
- {name:"홍역",slug:"measles"},{name:"유행성이하선염",slug:"mumps"},
- {name:"수족구병",slug:"hand-foot-mouth"},{name:"성홍열",slug:"scarlet-fever"},
- {name:"백일해",slug:"pertussis"},{name:"유행성각결막염",slug:"epidemic-keratoconjunctivitis"}
+'use strict';
+// ── DATA & DOMAIN: network-independent, demo-only. Never store student health inputs. ──
+const STORAGE_KEY='healthcool_daejeon_v35';
+const THEME_KEY='healthcool_theme_v2';
+const DISEASES=[
+ {id:'flu',name:'인플루엔자',aliases:['독감','influenza']},
+ {id:'covid',name:'코로나19',aliases:['코로나','COVID','covid-19']},
+ {id:'norovirus',name:'노로바이러스 감염증',aliases:['노로','노로장염']},
+ {id:'varicella',name:'수두',aliases:['chickenpox']},
+ {id:'measles',name:'홍역',aliases:[]},
+ {id:'mumps',name:'유행성이하선염',aliases:['볼거리']},
+ {id:'hfmd',name:'수족구병',aliases:['수족구']},
+ {id:'scarlet',name:'성홍열',aliases:[]},
+ {id:'pertussis',name:'백일해',aliases:[]},
+ {id:'kerato',name:'유행성각결막염',aliases:['결막염','눈병']}
 ];
-const $=s=>document.querySelector(s);
-const $$=s=>document.querySelectorAll(s);
-function renderDiseases(filter=""){
- const list=diseases.filter(d=>d.name.includes(filter));
- const html=list.map((d)=>`<button class="disease-item" data-disease="${d.slug}"><span class="disease-dot"></span><span><strong>${d.name}</strong><small>승인 자료 확인 필요</small></span></button>`).join("")||'<div class="empty">검색 결과가 없습니다.</div>';
- $("#homeDiseaseList").innerHTML=diseases.slice(0,6).map(d=>`<button class="disease-item" data-disease="${d.slug}"><span class="disease-dot"></span><span><strong>${d.name}</strong><small>승인 자료 확인 필요</small></span></button>`).join("");
- $("#allDiseaseList").innerHTML=html;
- $$("[data-disease]").forEach(b=>b.addEventListener("click",()=>showDisease(b.dataset.disease)));
-}
-function showDisease(slug){
- const d=diseases.find(x=>x.slug===slug);if(!d)return;
- $("#diseaseDetail").innerHTML=`<h3>${d.name}</h3><div class="notice"><strong>공개 승인 자료가 아직 등록되지 않았습니다.</strong><br>검증된 공식 자료와 학교별 지침을 확인하고 검수·승인한 후 공개할 예정입니다.</div><div class="data-row"><strong>공식 기준</strong><span class="pill amber">자료 등록 필요</span></div><div class="data-row"><strong>학교 기준</strong><span class="pill amber">학교 확인 필요</span></div><div class="data-row"><strong>출처·확인일</strong><span class="muted">자료 미등록</span></div>`;
- $("#diseaseDetail").scrollIntoView({behavior:"smooth",block:"nearest"});
-}
-function navigate(name){
- $$(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+name));
- $$(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
- window.scrollTo({top:0,behavior:"smooth"});
-}
-$$("[data-page]").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.page)));
-$$("[data-go]").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.go)));
-$("#themeToggle").addEventListener("click",()=>{
- const app=$("#app");const next=app.dataset.theme==="dark"?"light":"dark";app.dataset.theme=next;
- $("#themeToggle").textContent=next==="dark"?"☀":"☾";
- try{localStorage.setItem("sc-theme",next)}catch(e){}
-});
-try{const saved=localStorage.getItem("sc-theme");if(saved){$("#app").dataset.theme=saved;$("#themeToggle").textContent=saved==="dark"?"☀":"☾"}}catch(e){}
-$("#diseaseSearch").addEventListener("input",e=>renderDiseases(e.target.value.trim()));
-$("#checkJudgment").addEventListener("click",()=>{
- const symptom=$("#symptom").value,diagnosis=$("#diagnosis").value,result=$("#judgmentResult");
- if(!symptom||!diagnosis){result.innerHTML="<strong>두 항목을 모두 선택해 주세요.</strong>";result.classList.add("show");return}
- result.innerHTML="<h3>학교 및 의료기관 확인이 필요합니다.</h3><p>선택한 상황만으로 등교 가능 여부를 확정할 수 없습니다. 보호자와 상의하고, 증상이 있거나 감염병이 의심되면 의료기관에 문의하세요. 학교의 승인된 지침이 현재 등록되어 있지 않으므로 담임교사 또는 학교 담당 부서에도 확인해야 합니다.</p><p class='muted small'>입력값은 이 화면에서만 처리되며 저장되지 않습니다.</p>";
- result.classList.add("show");
-});
-$("#clearJudgment").addEventListener("click",()=>{
- $("#symptom").value="";$("#diagnosis").value="";$("#judgmentResult").innerHTML="";$("#judgmentResult").classList.remove("show");
-});
-$("#eventFilters").addEventListener("click",e=>{
- const b=e.target.closest("button");if(!b)return;
- $$("#eventFilters button").forEach(x=>x.classList.toggle("active",x===b));
-});
-renderDiseases();
+const HEALTH=[{"alias": "독감", "body": "주요 증상｜갑자기 열이 나고 머리와 근육이 아프면서 기침이나 목 통증이 생길 수 있어요.\n전파 경로｜주로 기침이나 재채기 때 나온 침방울로 옮아요. 오염된 손으로 눈·코·입을 만져도 전파될 수 있어요.\n예방 수칙｜매년 예방접종을 확인하고 기침할 때는 옷소매로 입과 코를 가리세요.", "source": "질병관리청 · 2026–2027절기 인플루엔자 관리지침", "sourceUrl": "https://www.kdca.go.kr/bbs/kdca/55/310104/download.do#page=38"}, {"alias": "코로나바이러스감염증-19", "body": "주요 증상｜기침, 발열, 인후통, 피로가 나타나거나 냄새와 맛을 잘 느끼지 못할 수 있어요.\n전파 경로｜말하거나 숨 쉴 때 나온 바이러스 입자를 들이마시면 감염될 수 있어요. 환기가 부족한 실내에서 위험이 커져요.\n예방 수칙｜교실 창문을 자주 열어 환기하고 호흡기 증상이 있으면 마스크를 착용하세요.", "source": "질병관리청 · 국가건강정보포털 · 코로나바이러스감염증-19", "sourceUrl": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6677"}, {"alias": "노로바이러스", "body": "주요 증상｜갑자기 토하거나 물처럼 묽은 설사를 할 수 있어요. 배가 아프고 미열이 나기도 해요.\n전파 경로｜오염된 음식이나 물을 먹거나 구토물·대변에 오염된 물건을 만진 손을 입에 대면 옮을 수 있어요.\n예방 수칙｜화장실에 다녀온 뒤와 식사 전에는 흐르는 물에 비누로 30초 이상 손을 씻으세요. 음식은 충분히 익혀 드세요.", "source": "질병관리청 · 2026년도 수인성 및 식품매개감염병 관리지침", "sourceUrl": "https://www.kdca.go.kr/bbs/kdca/55/304362/download.do#page=144"}, {"alias": "수두", "body": "주요 증상｜미열과 피로감이 나타나고 가려운 붉은 반점이 물집으로 바뀌었다가 딱지가 생겨요.\n전파 경로｜호흡기 분비물이 공기 중으로 퍼지거나 물집 속 액체가 다른 사람에게 직접 닿으면 옮을 수 있어요.\n예방 수칙｜예방접종 기록을 확인하세요. 다른 사람의 물집에 직접 닿지 않도록 하고 손을 자주 씻으세요.", "source": "질병관리청 · 예방접종도우미 · 수두", "sourceUrl": "https://nip.kdca.go.kr/irhp/infm/goVcntInfo.do?menuCd=1108&menuLv=1"}, {"alias": "홍역", "body": "주요 증상｜고열, 기침, 콧물, 눈 충혈이 먼저 나타나고 얼굴에서 시작한 붉은 발진이 몸으로 번질 수 있어요.\n전파 경로｜바이러스가 공기 중으로 퍼져 같은 공간에 있는 사람에게도 쉽게 옮아요.\n예방 수칙｜MMR 예방접종 기록을 확인하세요. 홍역 환자와 접촉한 뒤 증상이 생겼다면 병원에 가기 전에 전화로 접촉 사실을 알리세요.", "source": "질병관리청 · 국가건강정보포털 · 홍역, 볼거리, 풍진", "sourceUrl": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5283"}, {"alias": "볼거리", "body": "주요 증상｜귀 아래 침샘이 부어 한쪽 또는 양쪽 볼이 붓고 씹을 때 아플 수 있어요. 열이나 두통이 생기기도 해요.\n전파 경로｜감염된 사람의 침이나 기침할 때 나오는 침방울을 통해 옮아요.\n예방 수칙｜MMR 예방접종 기록을 확인하고 물병이나 컵처럼 입에 닿는 물건은 따로 쓰세요.", "source": "질병관리청 · 예방접종도우미 · 유행성이하선염", "sourceUrl": "https://nip.kdca.go.kr/irhp/infm/goVcntInfo.do?menuCd=1121&menuLv=1"}, {"alias": "수족구", "body": "주요 증상｜열이 나고 입안에 물집이나 헌 곳이 생겨 음식을 삼키기 힘들 수 있어요. 손발에도 물집이 생길 수 있어요.\n전파 경로｜침, 콧물, 물집의 진물, 대변에 있던 바이러스가 손이나 물건을 통해 옮을 수 있어요.\n예방 수칙｜화장실 사용 후와 식사 전에는 비누로 손을 꼼꼼히 씻으세요. 컵과 수건은 따로 쓰세요.", "source": "질병관리청 · 2026년도 엔테로바이러스감염증·수족구병 관리지침", "sourceUrl": "https://www.kdca.go.kr/bbs/kdca/55/305086/download.do#page=50"}, {"alias": "성홍열", "body": "주요 증상｜열이 나고 목이 아픈 뒤 피부에 좁쌀 같은 붉은 발진이 퍼질 수 있어요. 혀가 딸기처럼 붉고 오돌토돌해지기도 해요.\n전파 경로｜원인균인 A군 연쇄상구균이 침방울이나 분비물과의 직접 접촉을 통해 옮아요.\n예방 수칙｜기침할 때는 옷소매로 가리고 흐르는 물에 비누로 30초 이상 손을 씻으세요.", "source": "질병관리청 · 국가건강정보포털 · 성홍열", "sourceUrl": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5317"}, {"alias": "백일해", "body": "주요 증상｜처음엔 콧물과 가벼운 기침이 나다가 기침이 연달아 심하게 나고 기침 끝에 토하기도 해요.\n전파 경로｜주로 기침이나 재채기로 나온 침방울을 통해 다른 사람에게 옮아요.\n예방 수칙｜백일해 예방접종 기록을 확인하고 기침할 때는 입과 코를 가리세요. 특히 어린 아기와의 밀접 접촉에 주의하세요.", "source": "질병관리청 · 국가건강정보포털 · 백일해", "sourceUrl": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6676"}, {"alias": "유행각결막염", "body": "주요 증상｜눈이 충혈되고 눈물이 나며 모래가 들어간 것처럼 불편할 수 있어요. 눈꺼풀이 붓기도 해요.\n전파 경로｜눈 분비물이 묻은 손이나 수건으로 다른 사람의 눈에 바이러스가 옮겨갈 수 있어요.\n예방 수칙｜씻지 않은 손으로 눈을 비비지 마세요. 체육 시간에도 수건이나 세면도구를 친구와 함께 쓰지 마세요.", "source": "질병관리청 · 국가건강정보포털 · 유행각결막염", "sourceUrl": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5270"}];
+DISEASES.forEach((d,i)=>d.aliases.push(HEALTH[i].alias));
+const SCHOOLS=[
+ {id:'daejeon-high',name:'대전고등학교',levels:3,classes:[]},
+];
+const TYPES={disease:'공통 감염병 정보',guideline:'학교 보건 지침',attendance:'출결·서류 안내',assessment:'평가 처리 안내',contact:'학교 문의 안내',event:'지필평가 일정'};
+const STATUSES={draft:'초안',pending:'검수 대기',published:'승인 완료',rejected:'반려',superseded:'이전 버전',archived:'공개 종료'};
+const CATEGORIES={exam:'지필평가'};
+const SITUATIONS={ill:'몸 상태가 좋지 않거나 증상이 있어요',diagnosed:'감염병 진단을 받았어요',contact:'감염병 노출이 걱정돼요',question:'결석·평가 관련 정보만 확인하고 싶어요'};
+const PLANS={
+ ill:{intro:'몸 상태를 보호자에게 알리고, 등교가 어렵다면 담임 선생님께 연락하세요.',first:'담임 선생님께 결석 사유 알리기'},
+ diagnosed:{intro:'진료받을 때 등교 가능한 시점을 묻고, 담임 선생님께 제출 서류를 확인하세요.',first:'등교 가능한 날짜 확인하기'},
+ contact:{intro:'언제 어디서 접촉했는지 정리해 보호자나 보건 선생님과 상의하세요.',first:'접촉한 날짜와 상황 정리하기'},
+ question:{intro:'결석 기간과 시험일이 겹치는지 확인하세요.',first:'결석 예정일과 시험일 비교하기'}
+};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const q=(s,root=document)=>root.querySelector(s);
+const $$=(s,root=document)=>Array.from(root.querySelectorAll(s));
+const localDate=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+function addDays(days,base=new Date()){const d=new Date(base);d.setDate(d.getDate()+days);return localDate(d);}
+const today=()=>localDate();
+const uid=()=>globalThis.crypto?.randomUUID?.()||'r-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
+const schoolBy=id=>SCHOOLS.find(s=>s.id===id);
+const diseaseBy=id=>DISEASES.find(d=>d.id===id);
+const clone=x=>JSON.parse(JSON.stringify(x));
+const norm=s=>String(s||'').toLowerCase().trim().replace(/\s+/g,'');
+const validDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')&&localDate(new Date(s+'T12:00:00'))===s;
+const safeUrl=s=>{try{const u=new URL(s);return ['https:','http:'].includes(u.protocol)&&!u.username&&!u.password?u.href:'';}catch{return '';}};
+const labelScope=r=>r.schoolId==='common'?'모든 학교 공통':r.scope==='class'?r.grade+'학년 '+r.classNo+'반':r.scope==='grade'?r.grade+'학년':'학교 전체';
+const formatDate=s=>s?String(s).slice(0,10).replaceAll('-','. '):'미등록';
+const formatDT=s=>s?String(s).replace('T',' ').slice(0,16).replaceAll('-','.'):'미등록';
+function dateTimeValid(s){return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(s||'')&&validDate(s.slice(0,10))&&+s.slice(11,13)<24&&+s.slice(14,16)<60;}
+function seed(){
+ const base={rev:1,scope:'all',grade:'',classNo:'',course:'',diseaseId:'',source:'',sourceUrl:'',publishedDate:today(),validFrom:today(),validTo:'',reviewBy:addDays(45),category:'',eventStart:'',eventEnd:'',location:'',status:'published',author:'작성자',updatedAt:new Date().toISOString(),reviewNote:''};
+ const make=(id,type,schoolId,title,body,extra={})=>({...base,id,seriesId:id,type,schoolId,title,body,...extra});
+ return {schema:2,records:[
+ ...DISEASES.map((d,i)=>make('common-'+d.id,'disease','common',d.name+(['flu','mumps'].includes(d.id)?' ('+HEALTH[i].alias+')':''),HEALTH[i].body,{diseaseId:d.id,source:HEALTH[i].source,sourceUrl:HEALTH[i].sourceUrl,publishedDate:'2026-12-28',reviewBy:'2027-06-28',author:'Healthcool',reviewNote:HEALTH[i].source+' 요약'})),
 
-// 관리자 화면 미리보기: 실제 인증이나 서버 권한을 부여하지 않는 프런트엔드 시연 모드
-let adminPreview = false;
-let demoRole = "teacher";
-function setAdminPreview(enabled){
-  adminPreview = enabled;
-  document.body.classList.toggle("admin-mode", enabled);
-  document.querySelectorAll(".admin-nav,.admin-nav-label").forEach(el=>el.classList.toggle("hidden",!enabled));
-  $("#adminModeToggle").textContent = enabled ? "학생 화면으로 돌아가기" : "관리자 화면 미리보기";
-  $("#sidebarNote").textContent = enabled
-    ? "관리자 화면 시연 모드입니다. 실제 계정 인증·권한 검증은 연결되어 있지 않습니다."
-    : "승인된 자료만 학생에게 공개합니다. 학교별 기준이 확인되지 않은 경우 학교에 직접 문의하세요.";
-  if(enabled) navigate("admin-home"); else navigate("home");
-}
-$("#adminModeToggle").addEventListener("click",()=>setAdminPreview(!adminPreview));
-$("#newDiseaseBtn").addEventListener("click",()=>$("#diseaseEditor").classList.remove("hidden"));
-$("#closeDiseaseEditor").addEventListener("click",()=>$("#diseaseEditor").classList.add("hidden"));
-$("#saveDiseaseDraft").addEventListener("click",()=>alert("초안 저장 시연입니다. 실제 데이터베이스에는 저장되지 않았습니다."));
-$("#submitDiseaseReview").addEventListener("click",()=>alert("검수 요청 시연입니다. 실제 담당 교사에게 전송되지 않았습니다."));
-$("#guidelineDraftBtn").addEventListener("click",()=>$("#guidelineDraftArea").classList.toggle("hidden"));
-$("#guidelineSubmit").addEventListener("click",()=>alert("학교 지침 검수 요청 시연입니다. 실제 서버에는 전송되지 않았습니다."));
-$("#newEventBtn").addEventListener("click",()=>$("#eventEditor").classList.toggle("hidden"));
-$("#saveEventDemo").addEventListener("click",()=>alert("일정 검수 요청 시연입니다. 실제 일정은 등록되지 않았습니다."));
-$("#inviteAdminBtn").addEventListener("click",()=>$("#inviteArea").classList.toggle("hidden"));
-$("#sendInviteDemo").addEventListener("click",()=>alert("초대 기능 시연입니다. 실제 초대 메일은 발송되지 않았습니다."));
-document.querySelectorAll(".approve-btn").forEach(btn=>btn.addEventListener("click",()=>{
-  if(demoRole!=="teacher"){alert("담당 교사 권한에서만 최종 승인할 수 있습니다.");return;}
-  const item=btn.closest("[data-approval]");
-  item.querySelector(".pill").textContent="승인 시연 완료";
-  item.querySelector(".pill").className="pill blue";
-  item.querySelector(".approval-actions").innerHTML="<span class='small muted'>화면 시연 상태이며 실제 공개 데이터는 변경되지 않았습니다.</span>";
-}));
-document.querySelectorAll(".reject-btn").forEach(btn=>btn.addEventListener("click",()=>{
-  if(demoRole!=="teacher"){alert("담당 교사 권한에서만 반려할 수 있습니다.");return;}
-  const item=btn.closest("[data-approval]");
-  item.querySelector(".pill").textContent="반려 시연 완료";
-  item.querySelector(".pill").className="pill";
-  item.querySelector(".approval-actions").innerHTML="<span class='small muted'>화면 시연 상태이며 실제 자료에는 반영되지 않았습니다.</span>";
-}));
-document.querySelectorAll("[data-demo-action]").forEach(btn=>btn.addEventListener("click",()=>alert(btn.dataset.demoAction+" 실제 저장 기능은 아직 연결되지 않았습니다.")));
-document.querySelectorAll(".admin-edit").forEach(btn=>btn.addEventListener("click",()=>alert("자료 상세 편집 화면 시연입니다. 실제 자료 변경은 저장되지 않습니다.")));
-if(new URLSearchParams(location.search).get("preview")==="admin") setAdminPreview(true);
 
+
+
+
+
+ ],audit:[]};
+}
+function validateRecord(r){
+ const errors=[];
+ if(!TYPES[r.type])errors.push('자료 유형을 선택하세요.');
+ if(!String(r.title||'').trim())errors.push('제목을 입력하세요.');
+ if(!String(r.body||'').trim())errors.push('안내 내용을 입력하세요.');
+ if(!String(r.source||'').trim())errors.push('출처 문서 또는 담당 기관을 입력하세요.');
+ if(r.sourceUrl&&!safeUrl(r.sourceUrl))errors.push('원문 링크는 올바른 http 또는 https URL이어야 합니다.');
+ if(!validDate(r.publishedDate))errors.push('원문 발행·확인일을 입력하세요.');else if(r.publishedDate>today())errors.push('원문 발행·확인일은 미래 날짜일 수 없습니다.');
+ if(!validDate(r.validFrom))errors.push('공개 적용 시작일을 입력하세요.');
+ if(r.validTo&&(!validDate(r.validTo)||r.validTo<r.validFrom))errors.push('적용 종료일은 시작일보다 빠를 수 없습니다.');
+ if(!validDate(r.reviewBy)||r.reviewBy<r.validFrom)errors.push('재검토 예정일은 적용 시작일 이후여야 합니다.');
+ if(r.type==='disease'){
+   if(r.schoolId!=='common')errors.push('공통 감염병 자료는 공통 영역에 등록해야 합니다.');
+   if(!diseaseBy(r.diseaseId))errors.push('감염병을 선택하세요.');
+ }else{
+   const school=schoolBy(r.schoolId);
+   if(!school)errors.push('적용 학교를 선택하세요.');
+   if(!['all','grade'].includes(r.scope))errors.push('공개 범위를 선택하세요.');
+   if(r.scope!=='all'&&(!school||!Number.isInteger(+r.grade)||+r.grade<1||+r.grade>school.levels))errors.push('올바른 적용 학년을 선택하세요.');
+   if(r.scope==='class'&&(!school||!Number.isInteger(+r.classNo)||+r.classNo<1||+r.classNo>school.classes[+r.grade-1]))errors.push('올바른 적용 반을 선택하세요.');
+   if(r.type==='guideline'&&r.diseaseId&&!diseaseBy(r.diseaseId))errors.push('감염병 분류가 올바르지 않습니다.');
+ }
+ if(r.type==='event'){
+   if(r.category!=='exam')errors.push('일정 분류를 선택하세요.');
+   if(!dateTimeValid(r.eventStart)||!dateTimeValid(r.eventEnd))errors.push('시작 및 종료 일시를 입력하세요.');
+   else if(r.eventEnd<r.eventStart)errors.push('일정 종료는 시작보다 빠를 수 없습니다.');
+ }
+ return errors;
+}
+function availability(r,date=today()){
+ if(r.status!=='published')return 'hidden';
+ if(r.validFrom>date)return 'future';
+ if((r.validTo&&r.validTo<date)||(r.reviewBy&&r.reviewBy<date))return 'expired';
+ return 'active';
+}
+function scopeMatches(r,ctx){
+ if(r.schoolId==='common')return true;
+ if(!ctx.schoolId||r.schoolId!==ctx.schoolId)return false;
+ if(r.scope==='all')return true;
+ if(!ctx.grade||String(ctx.grade)!==String(r.grade))return false;
+ if(r.scope==='grade')return true;
+ return !!ctx.classNo&&String(ctx.classNo)===String(r.classNo);
+}
+function publicRecords(db,ctx,date=today()){
+ return db.records.filter(r=>availability(r,date)==='active'&&scopeMatches(r,ctx));
+}
+function eventRange(r,from,to){return r.eventEnd.slice(0,10)>=from&&r.eventStart.slice(0,10)<=to;}
+function getEvents(db,ctx,from=today(),to=addDays(30),category='all'){
+ return publicRecords(db,ctx).filter(r=>r.type==='event'&&r.category==='exam'&&(category==='all'||r.category===category)&&eventRange(r,from,to)).sort((a,b)=>a.eventStart.localeCompare(b.eventStart));
+}
+function addAudit(db,r,role,action){db.audit.unshift({id:uid(),at:new Date().toISOString(),actor:role==='teacher'?'검수 담당자':'자료 작성자',action,title:r.title,schoolId:r.schoolId});db.audit=db.audit.slice(0,300);}
+function transitionRecord(db,id,action,role,note=''){
+ const r=db.records.find(x=>x.id===id);
+ if(!r)throw Error('자료를 찾을 수 없습니다.');
+ if(action==='submit'){
+   if(!['draft','rejected'].includes(r.status))throw Error('초안 또는 반려 자료만 검수 요청할 수 있습니다.');
+   const errors=validateRecord(r);if(errors.length)throw Error(errors.join(' '));
+   r.status='pending';r.reviewNote='';
+ }else if(action==='approve'||action==='reject'||action==='archive'){
+   if(role!=='teacher')throw Error('검수 담당자만 실행할 수 있습니다.');
+   if(action==='archive'){
+     if(r.status!=='published')throw Error('공개 승인된 자료만 공개 종료할 수 있습니다.');
+     if(!note.trim())throw Error('공개 종료 사유를 입력하세요.');
+     r.status='archived';r.reviewNote=note.trim();
+   }else{
+     if(r.status!=='pending')throw Error('검수 대기 자료만 처리할 수 있습니다.');
+     if(action==='reject'){
+       if(!note.trim())throw Error('반려 사유를 입력하세요.');
+       r.status='rejected';r.reviewNote=note.trim();
+     }else{
+       const errors=validateRecord(r);
+       if(r.validFrom>today())errors.push('적용 시작일은 오늘 또는 이전 날짜로 선택하세요.');
+       if(r.validTo&&r.validTo<today())errors.push('적용 기간이 종료되었습니다.');
+       if(r.reviewBy<today())errors.push('재검토 예정일이 지났습니다.');
+       if(errors.length)throw Error(errors.join(' '));
+       if(db.records.some(x=>x.seriesId===r.seriesId&&x.rev>=r.rev&&x.id!==r.id&&['published','superseded','archived'].includes(x.status)))throw Error('더 최신 버전이 존재합니다.');
+       for(const old of db.records)if(old.seriesId===r.seriesId&&old.id!==r.id&&old.status==='published'){old.status='superseded';old.updatedAt=new Date().toISOString();}
+       r.status='published';r.reviewNote=note.trim()||'승인';
+     }
+   }
+ }else throw Error('지원하지 않는 작업입니다.');
+ r.updatedAt=new Date().toISOString();
+ addAudit(db,r,role,({submit:'검수 요청',approve:'승인 및 공개',reject:'반려',archive:'공개 종료'})[action]);
+ return r;
+}
+function createRevision(db,id){
+ const old=db.records.find(x=>x.id===id);
+ if(!old||!['published','archived'].includes(old.status))throw Error('승인된 자료에서만 수정 버전을 만들 수 있습니다.');
+ if(db.records.some(x=>x.seriesId===old.seriesId&&['draft','pending','rejected'].includes(x.status)))throw Error('이미 진행 중인 수정본이 있습니다. 기존 수정본을 이용하세요.');
+ const rev=Math.max(...db.records.filter(x=>x.seriesId===old.seriesId).map(x=>x.rev))+1;
+ const r={...clone(old),id:uid(),rev,status:'draft',reviewNote:'',author:'자료 작성자',updatedAt:new Date().toISOString(),validFrom:today()};
+ db.records.push(r);addAudit(db,r,'editor','수정 초안 생성');return r;
+}
+function guidanceModel(db,ctx,input){
+ if(!SITUATIONS[input.situation])throw Error('현재 상황을 선택하세요.');
+ if(!validDate(input.from)||!validDate(input.to)||input.from>input.to)throw Error('결석 마지막 날은 시작일과 같거나 늦어야 해요.');
+ if(input.disease&&input.disease!=="other"&&!diseaseBy(input.disease))throw Error('감염병 선택을 확인하세요.');
+ const all=publicRecords(db,ctx);
+ return {plan:PLANS[input.situation],showHealth:input.situation!=='question'||!!input.disease,disease:all.filter(r=>r.type==='disease'&&input.disease&&r.diseaseId===input.disease),guidelines:all.filter(r=>r.type==='guideline'&&(!r.diseaseId||r.diseaseId===input.disease)),attendance:all.filter(r=>r.type==='attendance'),assessment:all.filter(r=>r.type==='assessment'),events:getEvents(db,ctx,input.from,input.to).filter(r=>r.category==='exam')};
+}
+// ── PRESENTATION: sample dataset, student context only in memory ──
+let storageOK=true,db;
+try{const raw=localStorage.getItem(STORAGE_KEY)??localStorage.getItem('healthcool_daejeon_v33');db=raw?JSON.parse(raw):seed();if(db.schema!==2||!Array.isArray(db.records)||!Array.isArray(db.audit))throw Error('schema');}catch{db=seed();storageOK=false;}
+if(db.expanded34){
+ db.records=db.records.filter(r=>!r.diseaseId||diseaseBy(r.diseaseId));
+ delete db.expanded34;
+}
+const state={mode:'student',page:'home',role:'editor',ctx:{schoolId:'daejeon-high',grade:'',classNo:''},disease:'',diseaseSearch:'',eventCategory:'all',eventRange:'30',adminSchool:'all',adminType:'all',adminStatus:'all',adminSearch:'',guide:{situation:'',disease:'',from:today(),to:today(),missDays:'unknown',task26:'auto'},guideResult:null,checklist:new Set()};
+let modalPrevious=null,toastTimer;
+function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(db));storageOK=true;}catch{storageOK=false;}q('#storageNotice').hidden=storageOK;}
+function toast(msg){const el=q('#live');el.textContent=msg;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,4200);}
+function opt(value,label,current){return '<option value="'+esc(value)+'"'+(String(value)===String(current)?' selected':'')+'>'+esc(label)+'</option>';}
+const options=(obj,current)=>Object.entries(obj).map(([k,v])=>opt(k,v,current)).join('');
+const numeric=(n,current,placeholder)=>opt('',placeholder,current)+Array.from({length:n},(_,i)=>opt(i+1,(i+1)+(placeholder.includes('반')?'반':'학년'),current)).join('');
+const schoolOpts=(current,blank='학교 미선택')=>opt('',blank,current)+SCHOOLS.map(s=>opt(s.id,s.name,current)).join('');
+const diseaseOpts=(current,blank='모름 / 해당 없음')=>opt('',blank,current)+DISEASES.map(d=>opt(d.id,d.name,current)).join('');
+const typeTag=r=>'<span class="tag neutral">'+esc(TYPES[r.type]||r.type)+'</span>';
+function statusTag(r){const a=availability(r);const label=a==='expired'?'재검토·기간 만료':a==='future'?'적용 예정':STATUSES[r.status]||r.status;return '<span class="tag '+(a==='expired'||r.status==='pending'?'warn':r.status==='rejected'?'danger':r.status==='published'?'':'neutral')+'">'+esc(label)+'</span>';}
+const empty=t=>'<div class="empty">'+esc(t)+'</div>';
+const header=(title,desc,action='')=>'<div class="header"><div><h1>'+esc(title)+'</h1><p>'+esc(desc)+'</p></div>'+action+'</div>';
+const section=(title,link='',label='전체 보기')=>'<div class="section-title"><h2>'+esc(title)+'</h2>'+(link?'<a href="'+esc(link)+'">'+esc(label)+' →</a>':'')+'</div>';
+const linkBtn=(href,text,primary=false)=>'<a class="btn '+(primary?'primary':'')+'" href="'+esc(href)+'">'+esc(text)+'</a>';
+const button=(action,text,extra='',cls='')=>'<button type="button" class="btn '+cls+'" data-action="'+esc(action)+'" '+extra+'>'+esc(text)+'</button>';
+function scopeLine(r){const school=r.schoolId==='common'?'공통':schoolBy(r.schoolId)?.name||'학교';return school+' · '+labelScope(r)+(r.course?' · '+r.course:'');}
+function bodyHtml(r){
+ if(r.type!=='disease')return esc(r.body);
+ return r.body.split('\n').map(line=>{const [label,...rest]=line.split('｜');return rest.length?'<div class="fact"><b>'+esc(label)+'</b><span>'+esc(rest.join('｜'))+'</span></div>':esc(line)}).join('');
+}
+function recordCard(r,detail=true){
+ const url=safeUrl(r.sourceUrl);
+ return '<article class="record">'+(r.type==='disease'?'':'<h3>'+esc(r.title)+'</h3>')+'<div class="record-body">'+bodyHtml(r)+'</div><div class="meta">'+(url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(r.source)+' ↗</a>':esc(r.source))+' · '+esc(formatDate(r.publishedDate))+'</div></article>';
+}
+const recordStack=(rs,message)=>rs.length?'<div class="stack">'+rs.map(r=>recordCard(r)).join('')+'</div>':empty(message);
+function eventCard(r){
+ const d=r.eventStart.slice(0,10).split('-');
+ return '<article class="event-item"><div class="event-date"><span>'+Number(d[1])+'월</span><b>'+Number(d[2])+'</b></div><div><span class="tag">'+esc(CATEGORIES[r.category]||'일정')+'</span><h3>'+esc(r.title)+'</h3><p>'+esc(formatDT(r.eventStart))+' ~ '+esc(formatDT(r.eventEnd))+'</p><p>'+esc(labelScope(r)+(r.course?' · '+r.course:'')+(r.location?' · '+r.location:''))+'</p><p class="record-body">'+bodyHtml(r)+'</p><details><summary class="tiny muted">자료 출처·적용 정보</summary><div class="meta">'+esc(r.source)+' · '+esc(formatDate(r.publishedDate))+' · 버전 '+esc(r.rev)+(safeUrl(r.sourceUrl)?' · <a href="'+esc(safeUrl(r.sourceUrl))+'" target="_blank" rel="noopener noreferrer">원문 ↗</a>':'')+'</div></details></div></article>';
+}
+const eventStack=(rs,msg)=>rs.length?'<div class="stack">'+rs.map(eventCard).join('')+'</div>':empty(msg);
+const studentNav=[['home','⌂','오늘의 안내'],['guide','✚','상황별 안내'],['diseases','⊕','감염병 정보'],['events','▦','지필평가 일정'],['rules','▤','출결·평가']];
+const adminNav=[['dashboard','▦','운영 대시보드'],['content','▤','통합 자료 관리'],['review','✓','검수 및 승인'],['audit','◷','변경 이력'],['settings','⚙','설정']];
+function readRoute(){
+ const [mode,page]=(location.hash.replace(/^#/,'')||'student/home').split('/');
+ if(mode==='admin'&&adminNav.some(x=>x[0]===page)){state.mode='admin';state.page=page;}
+ else{state.mode='student';state.page=studentNav.some(x=>x[0]===page)||page==='policy'?page:'home';}
+}
+function goto(mode,page){const hash='#'+mode+'/'+page;if(location.hash!==hash)location.hash=hash;else{readRoute();render();}}
+function renderSidebar(){
+ const nav=state.mode==='admin'?adminNav:studentNav;
+ q('#sidebar').innerHTML='<div class="side-label">'+(state.mode==='admin'?'ADMIN WORKSPACE':'STUDENT GUIDE')+'</div><nav class="nav" aria-label="'+(state.mode==='admin'?'관리자':'학생')+' 메뉴">'+nav.map(([id,icon,label])=>'<a href="#'+state.mode+'/'+id+'"'+(state.page===id?' aria-current="page"':'')+'><span class="nav-icon" aria-hidden="true">'+icon+'</span>'+esc(label)+'</a>').join('')+'</nav>';
+ q('#modeButton').textContent=state.mode==='admin'?'학생 화면으로':'관리자';
+ q('#brandLink').href=state.mode==='admin'?'#admin/dashboard':'#student/home';
+}
+function renderContext(){
+ const s=schoolBy(state.ctx.schoolId);
+ if(state.mode==='admin'){
+ q('#context').innerHTML='<div class="context"><div><div class="context-title">대전고등학교 · 관리자</div></div><div class="context-controls"><label for="role">역할<select class="select" id="role">'+opt('editor','자료 작성자',state.role)+opt('teacher','검수 담당자',state.role)+'</select></label></div></div>';
+ return;
+ }
+ q('#context').innerHTML='<div class="context"><div><div class="context-title">대전고등학교</div></div><div class="context-controls"><label for="grade"><select aria-label="학년 선택" class="select" id="grade">'+numeric(s?.levels||3,state.ctx.grade,'학년 선택')+'</select></label></div></div>';
+}
+function contactCard(){
+ const s=schoolBy(state.ctx.schoolId);
+ const contacts=publicRecords(db,state.ctx).filter(r=>r.type==='contact');
+ return '<div class="card"><h2>문의처</h2>'+(contacts.length?recordStack(contacts):'<p>출결·서류는 담임 선생님, 건강 상담은 보건실, 시험은 교과 선생님께 문의하세요.</p>')+'</div>';
+}
+function home(){
+ const es=getEvents(db,state.ctx,today(),addDays(7));
+ const rs=publicRecords(db,state.ctx).filter(r=>['guideline','attendance','assessment'].includes(r.type)).sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt));
+ const features=[['diseases','감염병 정보','증상과 학교 복귀 기준','M12 2v20M2 12h20M5 5l14 14M5 19L19 5'],['events','지필평가 일정','시험 날짜와 시간표','M3 6h18v15H3zM3 10h18M7 3v5M17 3v5M8 15h3'],['rules','출결·평가 안내','결석신고서와 인정점 계산','M5 3h10l4 4v14H5zM9 11h6M9 15h5']];
+ return `<section class="hero"><div class="copy"><h1>아파서 학교를 쉬어야 할 때</h1><p>결석할 때 필요한 서류와<br>시험 일정을 확인하세요.</p>${linkBtn('#student/guide','상황별 안내　→',true)}</div><svg class="campus" viewBox="0 0 620 330" aria-hidden="true"><defs><g id="tree"><path d="M-44-64C-69-116-25-187 4-177C43-178 76-62 27-49Q-13-31-44-64"/><path d="M0-177Q-35-90-11-44C-76-53-50-176 0-177" fill="#fff" opacity=".16"/><path stroke="#345466" stroke-width="5" fill="none" d="M0 0v-122M0-68l27-32M0-84l-19-21"/></g></defs>
+<circle cx="485" cy="86" r="43" fill="#ffcf62"/><path fill="#fff" d="M60 126q1-14 20-15q8-38 45-23q19-2 24 20q25-4 31 18ZM384 103q1-12 17-11q9-28 33-13q17-5 25 10q21-2 28 14Z"/>
+<path fill="none" stroke="#345678" stroke-width="2.5" stroke-linecap="round" d="M184 58q11 0 15 8q5-9 16-10M225 35q8 0 12 6q5-7 11-7M562 100q7-1 11 5q3-7 12-8"/>
+<path fill="#b1d6c7" d="M0 330Q60 158 225 214T620 145V330Z"/>
+<path fill="#fff2d3" d="M136 151H580V330H136Z"/><path fill="#eac697" d="M136 151H580V164H136Z"/><path fill="#375785" d="M126 142H590V155H126Z"/><g transform="translate(155 173)"><path fill="#779ac0" d="M0 0h32v29H0z"/><path fill="#afcfe2" d="M0 0h32L0 25Z"/><path stroke="#fff9e6" stroke-width="2" d="M16 0v29M0 9h32"/><path stroke="#d9b996" stroke-width="3" d="M-3 30h38"/></g><g transform="translate(155 221)"><path fill="#779ac0" d="M0 0h32v29H0z"/><path fill="#afcfe2" d="M0 0h32L0 25Z"/><path stroke="#fff9e6" stroke-width="2" d="M16 0v29M0 9h32"/><path stroke="#d9b996" stroke-width="3" d="M-3 30h38"/></g><g transform="translate(155 269)"><path fill="#779ac0" d="M0 0h32v29H0z"/><path fill="#afcfe2" d="M0 0h32L0 25Z"/><path stroke="#fff9e6" stroke-width="2" d="M16 0v29M0 9h32"/><path stroke="#d9b996" stroke-width="3" d="M-3 30h38"/></g><g transform="translate(202 173)"><path fill="#779ac0" d="M0 0h32v29H0z"/><path fill="#afcfe2" d="M0 0h32L0 25Z"/><path stroke="#fff9e6" stroke-width="2" d="M16 0v29M0 9h32"/><path stroke="#d9b996" stroke-width="3" d="M-3 30h38"/></g><g transform="translate(202 221)"><path fill="#779ac0" d="M0 0h32v29H0z"/><path fill="#afcfe2" d="M0 0h32L0 25Z"/><path stroke="#fff9e6" stroke-width="2" d="M16 0v29M0 9h32"/><path stroke="#d9b996" stroke-width="3" d="M-3 30h38"/></g><g transform="translate(202 269)"><path fill="#779ac0" d="M0 0h32v29H0z"/><path fill="#afcfe2" d="M0 0h32L0 25Z"/><path stroke="#fff9e6" stroke-width="2" d="M16 0v29M0 9h32"/><path stroke="#d9b996" stroke-width="3" d="M-3 30h38"/></g><g transform="translate(249 173)"><path fill="#779ac0" d="M0 0h32v29H0z"/><path fill="#afcfe2" d="M0 0h32L0 25Z"/><path stroke="#fff9e6" stroke-width="2" d="M16 0v29M0 9h32"/><path stroke="#d9b996" stroke-width="3" d="M-3 30h38"/></g><g transform="translate(249 221)"><path fill="#779ac0" d="M0 0h32v29H0z"/><path fill="#afcfe2" d="M0 0h32L0 25Z"/><path stroke="#fff9e6" stroke-width="2" d="M16 0v29M0 9h32"/><path stroke="#d9b996" stroke-width="3" d="M-3 30h38"/></g><g transform="translate(249 269)"><path fill="#779ac0" d="M0 0h32v29H0z"/><path fill="#afcfe2" d="M0 0h32L0 25Z"/><path stroke="#fff9e6" stroke-width="2" d="M16 0v29M0 9h32"/><path stroke="#d9b996" stroke-width="3" d="M-3 30h38"/></g><g transform="translate(391 173)"><path fill="#779ac0" d="M0 0h32v29H0z"/><path fill="#afcfe2" d="M0 0h32L0 25Z"/><path stroke="#fff9e6" stroke-width="2" d="M16 0v29M0 9h32"/><path stroke="#d9b996" stroke-width="3" d="M-3 30h38"/></g><g transform="translate(391 221)"><path fill="#779ac0" d="M0 0h32v29H0z"/><path fill="#afcfe2" d="M0 0h32L0 25Z"/><path stroke="#fff9e6" stroke-width="2" d="M16 0v29M0 9h32"/><path stroke="#d9b996" stroke-width="3" d="M-3 30h38"/></g><g transform="translate(391 269)"><path fill="#779ac0" d="M0 0h32v29H0z"/><path fill="#afcfe2" d="M0 0h32L0 25Z"/><path stroke="#fff9e6" stroke-width="2" d="M16 0v29M0 9h32"/><path stroke="#d9b996" stroke-width="3" d="M-3 30h38"/></g><g transform="translate(438 173)"><path fill="#779ac0" d="M0 0h32v29H0z"/><path fill="#afcfe2" d="M0 0h32L0 25Z"/><path stroke="#fff9e6" stroke-width="2" d="M16 0v29M0 9h32"/><path stroke="#d9b996" stroke-width="3" d="M-3 30h38"/></g><g transform="translate(438 221)"><path fill="#779ac0" d="M0 0h32v29H0z"/><path fill="#afcfe2" d="M0 0h32L0 25Z"/><path stroke="#fff9e6" stroke-width="2" d="M16 0v29M0 9h32"/><path stroke="#d9b996" stroke-width="3" d="M-3 30h38"/></g><g transform="translate(438 269)"><path fill="#779ac0" d="M0 0h32v29H0z"/><path fill="#afcfe2" d="M0 0h32L0 25Z"/><path stroke="#fff9e6" stroke-width="2" d="M16 0v29M0 9h32"/><path stroke="#d9b996" stroke-width="3" d="M-3 30h38"/></g><g transform="translate(485 173)"><path fill="#779ac0" d="M0 0h32v29H0z"/><path fill="#afcfe2" d="M0 0h32L0 25Z"/><path stroke="#fff9e6" stroke-width="2" d="M16 0v29M0 9h32"/><path stroke="#d9b996" stroke-width="3" d="M-3 30h38"/></g><g transform="translate(485 221)"><path fill="#779ac0" d="M0 0h32v29H0z"/><path fill="#afcfe2" d="M0 0h32L0 25Z"/><path stroke="#fff9e6" stroke-width="2" d="M16 0v29M0 9h32"/><path stroke="#d9b996" stroke-width="3" d="M-3 30h38"/></g><g transform="translate(485 269)"><path fill="#779ac0" d="M0 0h32v29H0z"/><path fill="#afcfe2" d="M0 0h32L0 25Z"/><path stroke="#fff9e6" stroke-width="2" d="M16 0v29M0 9h32"/><path stroke="#d9b996" stroke-width="3" d="M-3 30h38"/></g><g transform="translate(532 173)"><path fill="#779ac0" d="M0 0h32v29H0z"/><path fill="#afcfe2" d="M0 0h32L0 25Z"/><path stroke="#fff9e6" stroke-width="2" d="M16 0v29M0 9h32"/><path stroke="#d9b996" stroke-width="3" d="M-3 30h38"/></g><g transform="translate(532 221)"><path fill="#779ac0" d="M0 0h32v29H0z"/><path fill="#afcfe2" d="M0 0h32L0 25Z"/><path stroke="#fff9e6" stroke-width="2" d="M16 0v29M0 9h32"/><path stroke="#d9b996" stroke-width="3" d="M-3 30h38"/></g><g transform="translate(532 269)"><path fill="#779ac0" d="M0 0h32v29H0z"/><path fill="#afcfe2" d="M0 0h32L0 25Z"/><path stroke="#fff9e6" stroke-width="2" d="M16 0v29M0 9h32"/><path stroke="#d9b996" stroke-width="3" d="M-3 30h38"/></g>
+<path stroke="#405c80" stroke-width="3" d="M335 105V37"/><path fill="#f27550" d="M336 38q16-10 42 1v24q-21-10-42-1Z"/>
+<path fill="#cb6545" d="M293 330V128L335 94L377 128V330Z"/><path fill="#ef9166" d="M301 330V128L335 94L369 128V330Z"/>
+<path stroke="#2d4c77" fill="none" stroke-width="10" d="M282 134L335 90L388 134"/>
+<circle cx="335" cy="154" r="24" fill="#fff9eb" stroke="#375785" stroke-width="4"/><path stroke="#375785" stroke-width="3" d="M335 138v16l11 6"/>
+<path fill="#345678" d="M310 330V249H360V330Z"/><path stroke="#99c1d6" stroke-width="17" d="M324 263v37M346 263v37"/>
+<path fill="#fff4db" d="M280 234h110v15H280Z"/><path stroke="#fff4db" stroke-width="7" d="M319 195v22M335 195v22M351 195v22"/>
+<use href="#tree" transform="translate(36 327) scale(0.44)" fill="#8cc29b"/><use href="#tree" transform="translate(99 327) scale(0.95)" fill="#519981"/><use href="#tree" transform="translate(163 327) scale(0.69)" fill="#8abd72"/><use href="#tree" transform="translate(208 327) scale(0.4)" fill="#388470"/><use href="#tree" transform="translate(476 327) scale(0.56)" fill="#7ab575"/><use href="#tree" transform="translate(547 327) scale(1.12)" fill="#438c79"/><use href="#tree" transform="translate(610 327) scale(0.81)" fill="#91bf76"/><path fill="#71aa65" d="M0 330q12-35 53-25q26-39 65-8q39-10 50 14q35-34 66-4q46-4 50 23Zm390 0q15-39 55-22q26-31 62-15q21 5 28 19q36-44 85-19v37Z"/></svg></section>
+ <div class="overview"><div>${section('다가오는 지필평가','#student/events','전체 일정')}
+ ${es.length?es.map(r=>`<details class="exam"><summary><b>${+r.eventStart.slice(5,7)}월 ${+r.eventStart.slice(8,10)}일</b><span>${esc(r.title)}<small>${esc(labelScope(r))} · ${esc(r.eventStart.slice(11,16))}</small></span></summary>${eventCard(r)}</details>`).join(''):empty('앞으로 7일간 등록된 시험이 없습니다.')}
+ ${state.ctx.grade?'':'<p class="fine">학년을 선택하면 학년별 일정도 볼 수 있어요.</p>'}</div>
+ <div>${section('바로가기')}${features.map(([id,t,d,path])=>`<a class="quick" href="#student/${id}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${id==='diseases'?'<circle cx="12" cy="12" r="7"/>':''}<path d="${path}"/></svg><span>${t}<small>${d}</small></span></a>`).join('')}</div></div>
+ ${rs.length?section('최근 학교 안내','#student/rules','전체 안내')+'<div class="card">'+recordStack(rs.slice(0,2))+'</div>':''}`;
+}
+// 대전고등학교 2026학년도. 학교알리미 4-가의 공개 파일 번호는 학기별로 다르다.
+const hwp26=(batch,num)=>'https://www.schoolinfo.go.kr/servlets/EiFileDownLoad.do?SHL_IDF_CD=cbbfc3a8-0eba-47a2-aff3-346149af2469&JG_BURYU_CD=JG040&JG_HANGMOK_CD=14&JG_GUBUN=1&JG_YEAR=2026&JG_CHASU='+batch+'&USE_YN=Y&FILE_SEQ='+num;
+const djFile=(menu,key)=>'https://djhs.djsch.kr/boardCnts/fileDown.do?m='+menu+'&s=daejeon&fileSeq='+key;
+const calendar26=m=>'https://djhs.djsch.kr/schedule/list.do?s=daejeon&schdYear=2026&schdMonth='+m;
+const kdPage=(id,p)=>'https://www.kdca.go.kr/bbs/kdca/55/'+id+'/download.do#page='+p;
+const refs26={
+ rules:['대전고 학업성적관리규정 제18조 · 12월 개정본 HWP',hwp26(1,11)],
+ old:['대전고 3월 시행본 HWP',hwp26(3,3)],
+ school:['학교알리미 · 대전고 4-가','https://www.schoolinfo.go.kr/ei/ss/Pneiss_b01_s0.do?GS_CD=S060000174'],
+ forms:['대전고 출결 양식 · HWP 및 PDF','https://djhs.djsch.kr/boardCnts/view.do?action=view&boardID=41828&boardSeq=9710324&lev=0&m=0201'],
+ sick:['질병 결석신고서 PDF',djFile('0201','768da1c6e3433c4b5355bead216f3bef')],
+ yes:['인정 결석신고서 PDF',djFile('0201','7ab24af7b5e14cda4337086fadf4ac7b')],
+ ministry:['교육부 · 고등학교 기재요령','https://star.moe.go.kr/web/contents/m21100.do?schYr=2026'],
+ attend:['교육부 · 출석인정 기준','https://star.moe.go.kr/afile/fileDownload/HtLmn?menuName=m21100&bdId=107752#page=54'],
+ docs:['교육부 · 질병결석 증빙','https://star.moe.go.kr/web/contents/m30103.do?id=114184&schM=view'],
+ deadline:['교육부 · 기한 계산','https://star.moe.go.kr/web/contents/m30103.do?id=116004&schM=view'],
+ infection:['교육부 · 감염병 증빙','https://star.moe.go.kr/web/contents/m30103.do?id=111991&schM=view'],
+ law:['학교보건법 시행령 제22조','https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%ED%95%99%EA%B5%90%EB%B3%B4%EA%B1%B4%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9/%EC%A0%9C22%EC%A1%B0'],
+ region:['대전교육청 시행지침 제17조 PDF','https://www.dje.go.kr/boardCnts/fileDown.do?m=031401&s=dje&fileSeq=b49a757cfd7a7595a68ac9de8b5b17ea#page=17'],
+ office:['대전교육청 · 지침 게시물','https://www.dje.go.kr/boardCnts/view.do?boardID=10395&boardSeq=3346594&lev=0&searchType=S&statusYN=W&page=1&s=dje&m=031401&opType=N&prntBoardID=0&prntBoardSeq=0&prntLev=0'],
+ directive:['교육부훈령 제555호','https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000274694&chrClsCd=010202&urlMode=admRulRvsInfoR'],
+ list:['질병관리청 · 법정감염병 목록','https://dportal.kdca.go.kr/pot/ii/sttyInftnsds/sttyInftnsds.do?icdCd=ND0405'],
+ eye:['질병관리청 · 안과 감염병 분류','https://kdca.go.kr/bbs/kdca/55/307100/download.do#page=52'],
+ april:['중간고사 시간표 PDF',djFile('0203','028ff31cdcc7d4caebaf0251e6265274')],
+ june:['6월 학사일정',calendar26('06')],july:['7월 학사일정',calendar26('07')],oct:['10월 학사일정',calendar26('10')],
+ dec:['기말고사 시간표 PDF',djFile('0203','bc5b588de21f67bd5332540f93c4ce40')]
+};
+const out26=(txt,url)=>'<a class="ref26" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(txt)+' ↗</a>';
+const cite26=(...ids)=>'<div class="cite26">'+ids.map(k=>out26(...refs26[k])).join('')+'</div>';
+const file26=k=>'<a class="btn small" target="_blank" rel="noopener noreferrer" href="'+esc(refs26[k][1])+'">'+refs26[k][0]+' ↓</a>';
+const back26={
+ flu:['해열제를 쓰지 않고 열이 내린 뒤 최소 24시간은 집에서 쉬세요. 해열제를 썼다면 마지막 투약 시점부터 48시간까지 경과를 살펴보세요.','인플루엔자',kdPage(310104,24)],
+ covid:['기침·발열·두통 등 주요 증상이 나아진 뒤 24시간까지 격리를 권고해요. 증상이 심하거나 면역이 약하면 의료진과 기간을 정하세요.','코로나19','https://kdca.go.kr/bbs/kdca/55/309273/download.do#page=28'],
+ norovirus:['구토와 설사 등 증상이 모두 사라진 뒤에도 48시간 동안 학교 등 단체생활을 피하세요.','수인성·식품매개감염병',kdPage(304362,398)],
+ varicella:['발진이 시작된 뒤 최소 5일이 지나고 모든 물집에 딱지가 생길 때까지 쉬세요. 접종 후 감염돼 딱지가 생기지 않으면 새 발진이 24시간 동안 없는지 확인하세요.','수두',kdPage(307666,74)],
+ measles:['발진이 시작된 날을 0일로 보고 4일째까지 등교를 중지해요. 면역이 약하면 격리 기간이 늘어날 수 있어요.','홍역',kdPage(307666,93)],
+ mumps:['귀밑 침샘이 붓기 시작한 날을 0일로 보고 5일째까지 격리해요.','유행성이하선염',kdPage(307666,125)],
+ hfmd:['열이 없고 물집이 마른 뒤 복귀해요. 몸 상태가 좋지 않다면 더 쉬어야 할지 의료진과 상의하세요.','수족구병',kdPage(305086,30)],
+ scarlet:['적절한 항생제 치료를 시작한 뒤 최소 24시간 동안 등교를 중지해요.','성홍열',kdPage(306134,116)],
+ pertussis:['적절한 항생제 치료를 시작한 뒤 5일이 지나야 해요. 치료받지 않았다면 최소 3주 이상, 기침이 멎을 때까지 격리하고 의료진에게 복귀 시점을 확인하세요.','백일해',kdPage(307666,19)],
+ kerato:['유행성각결막염은 비법정 감염병이에요. 안과에서 전염 가능 기간을 확인하고, 학교가 정한 등교중지 기간을 따르세요.','유행각결막염','https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5270']
+};
+function return26(id){
+ const b=back26[id];
+ if(!b)return '';
+ return `<div class="return26"><h3>${esc(diseaseBy(id).name)} · 복귀 기준</h3><p>${b[0]}</p><p>${id==='kerato'?'교내 확산을 막기 위해 학교장이 필요하다고 인정한 기간은 출석인정 대상이에요.':'이 병 때문에 학교에 못 간 날은 출석인정 대상이에요. 학교에 증빙을 내고 인정 기간을 확인하세요.'}</p>
+ <div class="cite26">${out26('질병관리청 · '+b[1],b[2])}${out26(...refs26[id==='kerato'?'eye':'list'])}${out26(...refs26.attend)}</div></div>`;
+}
+const periods26=[
+ ['1학기 중간고사','123',['04-24','04-27','04-28','04-29','04-30'],['april']],
+ ['1학기 기말고사','123',['06-29','06-30','07-01','07-02','07-03'],['june','july']],
+ ['2학기 중간고사','12',['10-12','10-13','10-14','10-15','10-16'],['oct']],
+ ['2학기 기말고사','3',['10-12','10-13','10-14','10-15','10-16'],['oct']],
+ ['2학기 기말고사','12',['12-14','12-15','12-16','12-17','12-18'],['dec']]
+];
+function exams26(from='2026-03-01',to='2027-02-28'){
+ const grade=state.ctx.grade;
+ const lines=periods26.map(([title,grades,days,src])=>{
+ if(grade&&!grades.includes(String(grade)))return '';
+ const matches=days.filter(d=>'2026-'+d>=from&&'2026-'+d<=to);
+ if(!matches.length)return '';
+ return `<div class="exam26"><b>${grades==='123'?'전 학년':grades.split('').join('·')+'학년'} · ${title}</b><span>${matches.map(d=>d.replace('-','.')).join(' / ')}</span>${cite26(...src)}</div>`;
+ }).join('');
+ return lines?'<div class="calendar26">'+lines+'</div>':'';
+}
+function source26(){
+ return `<details class="fold26"><summary>적용 학년도와 개정 이력</summary><p>2026학년도 · 2026년 12월 28일 확인</p>
+ <p><b>대전고</b> 3월 1일 시행본과 12월 14일 시행본의 인정점 규정(제18조)은 같아요. 12월 개정본은 학교알리미 공시 4-가의 4월 항목에 있는 ‘14조 개정’ 파일이에요.</p>${cite26('rules','old','school')}
+ <p><b>대전광역시교육청</b> 2026년 3월 1일 시행 고등학교 학업성적관리시행지침 제17조를 확인했어요.</p>${cite26('region','office')}
+ <p><b>교육부</b> 2026년 2월 12일 개정된 훈령 제555호와 2026학년도 고등학교 기재요령을 적용했어요.</p>${cite26('directive','ministry')}</details>`;
+}
+function papers26(){
+ return `<div class="two26">
+ <article><h3>출석인정결석</h3><p>법정 감염병 때문에 학교에 못 갔거나 학교장이 등교를 중지한 기간은 출석으로 인정해요. 비법정 감염병도 학교장이 교내 확산 방지를 위해 필요하다고 인정하면 해당돼요.</p>
+ <p><b>대전고 인정 양식</b>에 사유와 기간을 적고, 병명과 해당 날짜를 확인할 수 있는 자료를 준비하세요. 진료확인서·진단서·소견서·처방전 등이 양식에 있어요.</p>
+ <p>담임 확인란에 문자 메시지도 있어요. 문자만으로 가능한지, 제출일은 언제인지 담임 선생님께 확인하세요.</p>${file26('yes')}${cite26('attend','infection','law')}</article>
+ <article><h3>질병결석</h3><p>일반 질병으로 수업에 빠지면 질병결석 일수에 들어가요. 결석 시작일부터 <b>5일 이내</b>에 신고서와 증빙을 내고 학교장 승인을 받아야 해요.</p>
+ <p><b>대전고 기준</b> 월 3일 이상 또는 연속 3일 이상이면 진료확인서·진단서·소견서 등 의료 증빙이 필요해요. 상습적이지 않은 2일 이내 결석은 처방전이나 담임교사 확인서도 가능해요.</p>
+ <p>주말·공휴일 계산은 학교에 확인하세요. 부득이한 경우 학교장이 기한을 따로 정할 수 있어요.</p>${file26('sick')}${cite26('docs','deadline')}</article></div>
+ <div class="note26"><b>신고서 작성</b> 학생과 보호자가 함께 서명하고, 서명할 때는 이름을 정자로 적으세요. 증빙은 뒤에 붙이세요. 지각·조퇴·결과는 별도 양식을 써요. ${out26(...refs26.forms)}</div>`;
+}
+function sequence26(){
+ return `<ol class="steps26"><li><b>학교에 알리기</b>담임 선생님께 진단일과 결석 예정일을 알리고, 시험과 겹치면 응시 방법을 먼저 물어보세요.</li><li><b>진료 자료 챙기기</b>병명과 진료일, 등교를 쉬어야 할 기간이 기록됐는지 확인하세요.</li><li><b>서류 제출하기</b>인정·질병 중 맞는 양식을 고르고 복귀 전에 제출기한이 지나지 않도록 확인하세요.</li><li><b>학교로 돌아가기</b>의료진의 안내와 학교의 등교중지 기간을 확인한 뒤 밀린 수행평가 날짜를 정하세요.</li></ol>${cite26('law','forms','docs','rules')}`;
+}
+function score26(){
+ return `<div class="rates26"><div><strong>100%</strong><b>감염병 등 인정 결시</b><p>법정 감염병으로 시험에 못 갔거나 학교장이 인정한 비법정 감염병, 학교보건법상 등교중지 등으로 결시한 경우</p></div>
+ <div><strong>80%</strong><b>일반 질병 결시</b><p>질병으로 시험을 치르지 못하고 정해진 증빙을 제출해 학교장의 승인을 받은 경우</p></div></div>
+ <p><b>정기시험 때 아프면</b> 결시한 날의 진료확인서를 챙기세요. 대전고는 질병 결시 증빙으로 병명·진료기간이 적힌 진단서나 의사 의견서를 첨부한 결석신고서, 또는 시험 당일 진료확인서를 명시해요. 결시일부터 5일 이내 제출하고 학교장 승인을 받아야 해요.</p>
+ ${cite26('rules','region')}
+ <details class="fold26"><summary>평소 결석과 시험 결시의 서류 차이</summary><p>대전교육청 제17조는 상습적이지 않은 2일 이내 질병결석에 학부모 의견서·처방전 등도 예로 들어요. 대전고 제18조 제4항은 정기고사 당일 진료확인서를 명시하므로 짧은 결석이라도 처방전만 준비하지 않도록 하세요.</p>
+ <p>감염병으로 출석인정을 신청할 때는 증빙과 기한을 학교에 따로 확인하세요. 분리시험실 운영 여부는 시험별 공지를 확인하세요.</p>${cite26('region','rules','yes')}</details>
+ <details class="fold26" id="math26"><summary>인정점 계산하기</summary>
+ <p>100%는 환산한 점수 전체를 인정한다는 뜻이에요. 기준 시험과 결시한 시험의 같은 과목 평균을 사용해요.</p>
+ <div class="eq26">내 기준 시험 점수 × (결시 시험 평균 ÷ 기준 시험 평균) × 인정 비율</div>
+ <p>규정 예시대로 75점 × (65.4 ÷ 70.5) × 80%를 계산하면 약 55.66점이에요.</p>
+ <div class="calc26">${[['base26','내 기준 시험 점수','75'],['avg26','기준 시험 과목 평균','70.5'],['miss26','결시 시험 과목 평균','65.4']].map(([id,label,ph])=>`<label for="${id}">${label}<input class="input" type="number" id="${id}" inputmode="decimal" min="0" max="100" step="any" placeholder="예) ${ph}" autocomplete="off"></label>`).join('')}</div>
+ <output class="note26" id="out26" aria-live="polite">세 값을 입력하면 두 비율로 계산해요.</output>
+ <p class="tiny">100점 만점 기준 예상값이에요. 만점을 넘으면 100점으로 제한하고 소수 둘째 자리까지 표시해요.</p>${cite26('rules')}</details>
+ <details class="fold26"><summary>기준 시험 점수가 없다면</summary><p>응시한 기준 시험이 없으면 아래 순서에서 처음으로 쓸 수 있는 점수에 인정 비율을 적용해요. 시험을 한 번만 보는 과목도 같아요.</p>
+ <ol><li>지난 학기 같은 과목의 중간·기말 평균</li><li>이번 학기 같은 교과의 중간·기말 평균</li><li>지난 학기 같은 교과의 중간·기말 평균</li><li>이번 시험에서 응시한 다른 과목의 평균</li><li>이번 시험에서 결시한 과목의 전체 평균</li></ol>
+ <p>지난 학기는 같은 학년 안에서만 봐요. 같은 교과에 여러 과목이 있으면 과목 평균을 사용하고, 이미 받은 인정점은 다른 인정점의 기준으로 쓰지 않아요.</p>${cite26('rules')}</details>`;
+}
+function scoreInput26(){
+ const [mine,avg,miss]=['base26','avg26','miss26'].map(k=>q('#'+k).valueAsNumber);
+ const pts=rate=>Math.min(100,mine*(miss/avg)*rate).toFixed(2);
+ q('#out26').textContent=[mine,avg,miss].some(Number.isNaN)?'세 값을 입력하면 두 비율로 계산해요.':[mine,avg,miss].some(x=>x<0||x>100)||avg<=0?'0~100 사이로 입력하세요. 기준 시험 평균은 0보다 커야 해요.':'100% 적용 시 '+pts(1)+'점 · 80% 적용 시 '+pts(.8)+'점';
+}
+function performance26(){
+ const gr=Number(state.ctx.grade);
+ const grades=gr?[gr]:[1,2,3];
+ const example=['독서와 작문','공통국어2','독서와 작문','심화 국어'][gr||0];
+ return `<p>교과 선생님께 놓친 평가와 복귀 예정일을 알리고 <b>별도 응시 날짜</b>를 먼저 확인하세요. 과목별 평가계획에서 ‘결시자’ 또는 ‘장기간 결석’을 찾으면 돼요.</p>
+ <p>예를 들어 ${gr||2}학년 2학기 <b>${example}</b>은 결석으로 참여하지 못하면 복귀 후 따로 평가해요. 장기 미인정 결석은 제외해요. 질병으로 오래 결석해 응시할 수 없으면 해당 영역의 기본점수를 부여해요.</p>
+ <div class="subjects26">${grades.map(i=>`<div><b>${i}학년</b> ${out26('1학기 계획 HWP',hwp26(1,[10,8,9][i-1]))} ${out26('2학기 계획 HWP',hwp26(3,i-1))}</div>`).join('')}</div>
+ <p class="tiny">대전고 제9조 · 과목별 평가계획에서 결시자 처리 기준을 정해요.</p>${cite26('school','rules')}`;
+}
+const block26=(title,body)=>`<section class="box26"><h2>${title}</h2>${body}</section>`;
+function extras26(records){
+ return records.length?block26('학교 추가 안내',recordStack(records)):''; 
+}
+function rulesPage(){
+ const rs=publicRecords(db,state.ctx).filter(r=>['guideline','attendance','assessment'].includes(r.type));
+ return `<div class="page26">${header('출결·평가 안내','',linkBtn('#student/guide','내 상황 확인하기 →',true))}
+ <div class="year26">2026학년도 · 12월 14일 개정 기준</div>
+ ${block26('결석신고서와 증빙서류',papers26())}
+ ${block26('지필평가를 놓쳤을 때',score26())}
+ ${block26('수행평가를 놓쳤을 때',performance26())}
+ ${block26('확진부터 학교 복귀까지',sequence26()+linkBtn('#student/diseases','감염병별 복귀 기준 보기'))}
+ ${extras26(rs)}${contactCard()}${source26()}</div>`;
+}
+function guide(){
+ const g=state.guide;
+ return `<div class="page26">${header('내 상황에 맞는 안내','')}
+ <form id="guideForm" class="card" autocomplete="off"><div class="form-grid">
+ <div class="form-group"><label for="situation">현재 상황</label><select id="situation" name="situation" required>${opt('','상황을 선택하세요',g.situation)+options(SITUATIONS,g.situation)}</select></div>
+ <div class="form-group"><label for="guideDisease">감염병 선택</label><select id="guideDisease" name="disease">${diseaseOpts(g.disease)+opt('other','기타 · 목록에 없는 감염병',g.disease)}</select></div>
+ <div class="form-group"><label for="from">결석 시작일</label><input id="from" name="from" type="date" required value="${esc(g.from)}"></div>
+ <div class="form-group"><label for="to">결석 마지막 날</label><input id="to" name="to" type="date" required value="${esc(g.to)}"></div>
+ <div class="form-group"><label for="missDays">일반 질병결석 일수 <span class="tiny muted">수업일 기준</span></label><select name="missDays" id="missDays">${options({unknown:'아직 몰라요',short:'1~2일 · 월 누적 2일 이내',long:'연속 3일 이상 또는 월 누적 3일 이상'},g.missDays)}</select></div>
+ <div class="form-group"><label for="task26">놓친 평가 또는 예정된 평가</label><select name="task26" id="task26">${options({auto:'등록된 시험일과 비교',exam:'지필평가',work:'수행평가',both:'지필평가와 수행평가',none:'해당 없음'},g.task26)}</select></div>
+ </div><div class="actions"><button type="submit" class="btn primary">안내 보기</button>${button('clear-guide','입력 지우기')}</div></form>
+ ${state.guideResult?guidanceResult():''}</div>`;
+}
+function guidanceResult(){
+ const g=state.guide,m=guidanceModel(db,state.ctx,g),id=g.disease,known=!!back26[id];
+ const diagnosed=g.situation==='diagnosed',grade=state.ctx.grade;
+ const days=Math.round((Date.parse(g.to)-Date.parse(g.from))/86400000)+1;
+ const yearOK=g.from>='2026-03-01'&&g.to<='2027-02-28';
+ const dates=exams26(g.from,g.to);
+ const overlap=!!dates||m.events.length>0;
+ const exam=g.task26==='exam'||g.task26==='both'||(g.task26==='auto'&&overlap);
+ const work=g.task26==='work'||g.task26==='both';
+ const name=known?diseaseBy(id).name:id==='other'?'기타':'';
+ const focus=diagnosed&&known&&id!=='kerato';
+ const first=focus?'출석인정결석 서류를 먼저 확인하세요':g.situation==='contact'?'접촉 날짜와 학교의 등교 안내를 확인하세요':diagnosed?'학교가 인정하는 결석 사유와 기간을 확인하세요':'결석 사유에 맞는 서류를 준비하세요';
+ const examAdvice=id==='kerato'?'교내 확산 방지를 위해 학교장이 필요하다고 인정한 결시는 환산 점수의 100%를 적용해요. 일반 질병 결시라면 당일 진료확인서를 준비하세요.':focus?'법정 감염병으로 결시가 인정되면 환산 점수의 100%를 적용해요.':'일반 질병으로 결시하면 시험 당일 진료확인서를 챙기세요. 승인되면 환산 점수의 80%를 적용해요.';
+ const short='상습적이지 않고 연속·월 누적 모두 2일 이내라면 처방전이나 담임교사 확인서도 가능해요.';
+ const long='월 3일 이상 또는 연속 3일 이상이면 진료확인서·진단서·소견서 등 의료 증빙이 필요해요.';
+ const dayNote=g.missDays==='long'?long:g.missDays==='short'?short:days<=2?short+' 이번 달 다른 질병결석까지 합해 3일 이상이면 의료 증빙이 필요해요.':'휴일을 제외한 실제 수업일을 세세요. '+long+' '+short;
+ const sickText=`<p><b>일반 질병결석</b> · ${dayNote} 결석 시작일부터 5일 이내에 신고서와 증빙을 제출해 학교장 승인을 받으세요. 휴일 계산은 담임 선생님께 확인하세요.</p>${file26('sick')}${cite26('docs','deadline')}`;
+ const recognized=`<p><b>출석인정결석</b> · 법정 감염병으로 못 나온 날이나 학교가 등교중지를 명한 기간은 출석인정 대상이에요. 인정 양식에 결석 사유와 날짜를 적고 병명·기간을 확인할 자료를 붙이세요. 제출일은 담임 선생님께 확인하세요.</p>${file26('yes')}${cite26('attend','infection','law')}`;
+ const sign=`<div class="note26">학생과 보호자가 함께 서명하고 이름은 정자로 적으세요. ${out26(...refs26.forms)}</div>`;
+ const documents=focus?recognized+'<details class="fold26"><summary>인정 기간 이후에도 아프다면</summary>'+sickText+'</details>':sickText+recognized;
+ const checks=[m.plan.first,exam?'응시 방법과 결시 당일 증빙 확인하기':'학교가 인정하는 결석 기간 확인하기','학생·보호자 서명과 증빙 제출하기',work?'교과별 추가 평가 일정 정하기':'복귀 전 등교 가능 시점 확인하기'];
+ const custom=[...m.guidelines,...m.attendance,...m.assessment];
+ const fold=(label,inner,active)=>`<details class="fold26" ${active?'open':''}><summary>${label}</summary>${inner}</details>`;
+ return `<section id="guideResult" tabindex="-1">
+ <div class="outcome26"><div class="year26">${esc(name||'결석 안내')} · ${esc(g.from)} ~ ${esc(g.to)} · 달력상 ${days}일</div>
+ <h2>${yearOK?first:'2026학년도 밖의 날짜가 포함돼요'}</h2><p>${yearOK?esc(m.plan.intro):'아래 출결·평가 규정은 2026년 3월부터 2027년 2월까지만 참고하세요. 다른 학년도는 해당 학년도의 규정을 확인하세요.'}</p>
+ ${exam&&yearOK?'<p><b>'+(overlap?'시험 기간과 겹쳐요.':'지필평가 확인')+'</b> 응시 방법을 학교에 먼저 물어보세요. '+examAdvice+'</p>'+cite26('rules'):''}</div>
+ ${known?block26(diagnosed?'등교 전 확인':'선택한 감염병의 복귀 기준',return26(id)+(m.disease.length?fold('증상과 예방 수칙',recordStack(m.disease),false):'')):id==='other'?block26('기타 · 증상별 안내',otherHelp()):''}
+ ${block26('제출할 서류 · 2026학년도',documents+sign)}
+ ${block26('결석 기간과 겹치는 평가',dates+(m.events.length?eventStack(m.events):'')+(overlap?'<p>선택 과목과 반별 시간표에서 내 시험일을 확인하세요.</p>':'<p>이 기간에 등록된 지필평가가 없어요. 수행평가는 교과별 공지를 확인하세요.</p>')+(!grade?'<p class="tiny">학년을 고르면 해당 학년의 추가 등록 일정도 확인할 수 있어요.</p>':'')+fold('지필평가 · 증빙과 인정점 계산',score26(),exam&&yearOK)+fold('수행평가 · 추가 응시와 과목별 기준',performance26(),work&&yearOK))}
+ ${extras26(custom)}
+ ${block26('복귀 전 체크리스트','<ul class="checklist">'+checks.map((c,i)=>`<li><input type="checkbox" id="todo${i}" data-check="${i}" ${state.checklist.has(i)?'checked':''}><label for="todo${i}">${esc(c)}</label></li>`).join('')+'</ul><p class="tiny" id="checkCount">'+state.checklist.size+'/'+checks.length+'개 확인</p>')}
+ ${linkBtn('#student/rules','전체 출결·평가 기준 보기')}${source26()}</section>`;
+}
+function otherHelp(){
+ const groups=[
+ ['열·기침·목 통증','다른 사람과 가까이 있는 시간을 줄이고, 함께 있어야 한다면 마스크를 쓰고 창문을 열어 환기하세요.',11],
+ ['설사·구토','물을 조금씩 자주 마시고 비누로 손을 씻으세요. 증상이 있을 때는 다른 사람이 먹을 음식을 만들지 마세요.',12],
+ ['눈 충혈·눈곱','눈을 비비지 말고 수건, 베개, 안약을 따로 쓰세요. 눈 주변을 닦기 전후에 손을 씻으세요.',13],
+ ['그 밖의 증상','언제부터 어디가 불편했는지, 증상이 어떻게 달라졌는지 적어 보호자나 보건 선생님께 알려주세요.',10]];
+ return '<div class="symptoms"><p>불편한 증상을 골라 대처 방법을 확인하세요.</p>'+groups.map(([title,body,i])=>'<details><summary>'+title+'</summary><p>'+body+'</p><a href="'+helpUrls[i-10]+'" target="_blank" rel="noopener noreferrer">미국 CDC · 예방 수칙 ↗</a></details>').join('')+'<p class="urgent">숨쉬기 어렵거나 가슴에 통증이 있으면 즉시 119에 도움을 요청하세요.</p></div>';
+}
+const helpUrls=["https://www.cdc.gov/hygiene/about/index.html", "https://www.cdc.gov/respiratory-viruses/prevention/precautions-when-sick.html", "https://www.cdc.gov/norovirus/prevention/index.html", "https://www.cdc.gov/conjunctivitis/prevention/index.html"];
+function diseasePage(){
+ return header('감염병 정보','')+
+
+ '<div class="card"><div class="form-group"><label for="diseaseSearch">감염병 검색</label><input id="diseaseSearch" type="search" value="'+esc(state.diseaseSearch)+'" placeholder="병명 또는 약칭 검색 (독감, 볼거리 등)"></div><button class="otherLink" type="button" data-action="disease-select" data-id="other">기타 · 병명을 모르거나 목록에 없어요 <span>증상별 안내 →</span></button><div id="diseaseList" class="disease-grid" style="margin-top:15px"></div></div><div id="diseaseDetail" tabindex="-1" style="margin-top:15px"></div>';
+}
+function renderDiseaseItems(){
+ const list=DISEASES.filter(d=>[d.name,...d.aliases].some(a=>norm(a).includes(norm(state.diseaseSearch))));
+ if(state.disease!=="other"&&!list.some(d=>d.id===state.disease))state.disease="";const publicD=publicRecords(db,state.ctx).filter(r=>r.type==='disease');
+ q('#diseaseList').innerHTML=list.length?list.map(d=>'<button type="button" class="disease-option" data-action="disease-select" data-id="'+esc(d.id)+'" aria-pressed="'+(d.id===state.disease)+'"><strong>'+esc(d.name)+'</strong><small>'+(publicD.some(r=>r.diseaseId===d.id)?'안내 보기 →':'승인 자료 미등록')+'</small></button>').join(''):'<p class="unlisted">검색 결과가 없어요. 아래에서 증상별 안내를 확인하세요.</p>';
+ const other=state.disease==='other'||!list.length;
+ q('.otherLink').hidden=!list.length;
+ if(other){
+ q('#diseaseDetail').innerHTML='<div class="card"><h2>기타 · 증상별 안내</h2>'+otherHelp()+'<div class="actions">'+button('guide-disease','상황별 안내 보기','data-id="other"','primary')+'</div></div>';
+ return;
+ }
+ const d=diseaseBy(state.disease);const related26=publicRecords(db,state.ctx).filter(r=>r.type==='guideline'&&(!r.diseaseId||r.diseaseId===d?.id));
+ q('#diseaseDetail').innerHTML=d?'<div class="card"><h2>'+esc(d.name)+'</h2><div class="stack">'+recordStack(publicD.filter(r=>r.diseaseId===d.id),'등록된 정보가 없습니다.')+return26(d.id)+(related26.length?recordStack(related26):'')+'</div><div class="actions">'+button('guide-disease','상황별 안내 보기','data-id="'+esc(d.id)+'"','primary')+'</div></div>':empty('감염병을 선택하세요.');
+}
+function eventsPage(){
+ const to=addDays(Number(state.eventRange));
+ const rs=getEvents(db,state.ctx,today(),to,state.eventCategory);
+ return header('지필평가 일정','')+
+ '<div class="card"><div class="toolbar"><label class="form-group"><span>기간</span><select id="eventRange">'+opt('7','앞으로 7일',state.eventRange)+opt('30','앞으로 30일',state.eventRange)+opt('90','앞으로 90일',state.eventRange)+'</select></label><span class="count">'+rs.length+'개 일정</span></div>'+eventStack(rs,'이 기간에 등록된 시험이 없습니다.')+'</div>'+block26('2026학년도 지필평가 일정',exams26()+'<p class="fine">월·일 기준입니다. 선택 과목과 반별 시간은 시간표를 확인하세요.</p>')+linkBtn('#student/guide','결석 기간과 비교하기');
+}
+function policyPage(){
+ return header('개인정보 안내','')+
+ '<div class="card stack"><h2>학생 입력</h2><p>학년, 건강 상태, 선택한 감염병과 체크리스트와 계산기 입력값은 새로고침하면 지워집니다.</p><h2>관리자 자료</h2><p>자료와 변경 이력은 현재 브라우저에만 저장됩니다. 누구나 관리자 화면에 접근할 수 있으니 학생 이름과 건강정보는 입력하지 마세요.</p></div>';
+}
+// ── ADMIN: unified records, draft -> review -> publishing, version history ──
+const allAdmin=()=>db.records.slice().sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt));
+function adminDashboard(){
+ const pending=db.records.filter(r=>r.status==='pending');
+ const active=db.records.filter(r=>availability(r)==='active');
+ const expired=db.records.filter(r=>availability(r)==='expired');
+ const draft=db.records.filter(r=>['draft','rejected'].includes(r.status));
+ return header('운영 대시보드','',button('new-record','＋ 자료 작성','','primary'))+
+ '<div class="grid four">'+[['검수 대기',pending.length,'처리 필요'],['공개 중',active.length,'적용 범위 내'],['재검토·만료',expired.length,'학생에게 숨김'],['초안·반려',draft.length,'작성 필요']].map(([a,b,c])=>'<div class="card metric"><p>'+esc(a)+'</p><strong>'+b+'</strong><span class="tag neutral">'+esc(c)+'</span></div>').join('')+'</div>'+
+ '<div class="grid" style="margin-top:15px"><div class="card"><h2>검수 대기</h2>'+ (pending.length?pending.slice(0,4).map(r=>'<div class="rowline"><div><h3>'+esc(r.title)+'</h3><span class="tiny muted">'+esc(scopeLine(r))+'</span></div>'+button('view-record','검토','data-id="'+esc(r.id)+'"','small')+'</div>').join(''):empty('검수 대기 자료가 없습니다.'))+'<div class="actions">'+linkBtn('#admin/review','검수 목록 보기')+'</div></div><div class="card"><h2>최신성 확인</h2>'+(expired.length?expired.slice(0,4).map(r=>'<div class="rowline"><div><h3>'+esc(r.title)+'</h3><span class="tiny muted">재검토: '+esc(formatDate(r.reviewBy))+'</span></div>'+button('revise','수정본 작성','data-id="'+esc(r.id)+'"','small')+'</div>').join(''):empty('현재 재검토 기간이 지난 공개 자료가 없습니다.'))+'<div class="actions">'+linkBtn('#admin/content','전체 자료 관리')+'</div></div></div>'+
+ '';
+}
+function adminFiltered(){
+ return allAdmin().filter(r=>(state.adminSchool==='all'||r.schoolId===state.adminSchool)&&(state.adminType==='all'||r.type===state.adminType)&&(state.adminStatus==='all'||(state.adminStatus==='expired'?availability(r)==='expired':r.status===state.adminStatus))&&norm(r.title+' '+r.body+' '+r.source+' '+(diseaseBy(r.diseaseId)?.name||'')).includes(norm(state.adminSearch)));
+}
+function contentPage(){
+ return header('통합 자료 관리','',button('new-record','＋ 새 자료 작성','','primary'))+
+ '<div class="card"><div class="toolbar"><label class="form-group wide"><span>자료 검색</span><input id="adminSearch" value="'+esc(state.adminSearch)+'" placeholder="제목, 내용, 출처 검색" type="search"></label><label class="form-group"><span>소속</span><select id="adminSchool">'+opt('all','전체',state.adminSchool)+opt('common','공통 자료',state.adminSchool)+SCHOOLS.map(s=>opt(s.id,s.name,state.adminSchool)).join('')+'</select></label><label class="form-group"><span>유형</span><select id="adminType">'+opt('all','전체',state.adminType)+options(TYPES,state.adminType)+'</select></label><label class="form-group"><span>상태</span><select id="adminStatus">'+opt('all','전체',state.adminStatus)+options(STATUSES,state.adminStatus)+opt('expired','재검토·만료',state.adminStatus)+'</select></label></div><div id="adminTable"></div></div>';
+}
+function renderAdminTable(){
+ const rs=adminFiltered();
+ q('#adminTable').innerHTML='<p class="tiny muted" style="margin-bottom:10px">'+rs.length+'개 자료 · 버전별 표시</p>'+(rs.length?'<div class="table-wrap"><table class="table"><thead><tr><th scope="col">자료</th><th scope="col">공개 범위</th><th scope="col">상태</th><th scope="col">재검토</th><th scope="col">작업</th></tr></thead><tbody>'+rs.map(r=>'<tr><td><b>'+esc(r.title)+'</b><small>'+esc(TYPES[r.type])+' · v'+esc(r.rev)+'</small></td><td>'+esc(scopeLine(r))+'</td><td>'+statusTag(r)+'</td><td>'+esc(formatDate(r.reviewBy))+'</td><td><div class="actions">'+button('view-record','보기','data-id="'+esc(r.id)+'"','small')+(['draft','rejected'].includes(r.status)?button('edit-record','편집','data-id="'+esc(r.id)+'"','small'):'')+(['published','archived'].includes(r.status)?button('revise','수정본','data-id="'+esc(r.id)+'"','small'):'')+'</div></td></tr>').join('')+'</tbody></table></div>':empty('조건에 맞는 자료가 없습니다.'));
+}
+function reviewPage(){
+ const list=db.records.filter(r=>r.status==='pending').sort((a,b)=>a.updatedAt.localeCompare(b.updatedAt));
+ return header('검수 및 승인','')+
+ (state.role==='teacher'?'':'<p>승인과 반려는 검수 담당자가 할 수 있습니다.</p>')+'<div class="card">'+(list.length?'<div class="stack">'+list.map(r=>'<div class="record"><div class="record-head"><h3>'+esc(r.title)+'</h3><span class="tag warn">검수 대기</span></div><p>'+esc(TYPES[r.type])+' · '+esc(scopeLine(r))+' · 버전 '+r.rev+'</p><div class="actions">'+button('view-record','상세 검토','data-id="'+esc(r.id)+'"','primary')+'</div></div>').join('')+'</div>':empty('현재 검수 요청된 자료가 없습니다.'))+'</div>';
+}
+function auditPage(){
+ return header('변경 이력','')+'<div class="card"><div class="table-wrap"><table class="table"><thead><tr><th scope="col">자료</th><th scope="col">작업</th><th scope="col">작업자</th><th scope="col">일시</th></tr></thead><tbody>'+db.audit.map(a=>'<tr><td>'+esc(a.title)+'</td><td>'+esc(a.action)+'</td><td>'+esc(a.actor)+'</td><td>'+esc(new Date(a.at).toLocaleString('ko-KR'))+'</td></tr>').join('')+'</tbody></table></div></div>';
+}
+function settingsPage(){
+ return header('설정','')+
+ '<div class="card"><h2>데이터 관리</h2><p>작성한 자료와 변경 이력은 이 브라우저에만 저장됩니다.</p><div class="actions">'+button('export-demo','JSON 내보내기')+button('reset-demo','데이터 초기화','','danger')+'</div></div>';
+}
+function render(){
+ renderSidebar();renderContext();
+ q('#storageNotice').hidden=storageOK;
+ const views={home,guide,diseases:diseasePage,events:eventsPage,rules:rulesPage,policy:policyPage,dashboard:adminDashboard,content:contentPage,review:reviewPage,audit:auditPage,settings:settingsPage};
+ q('#view').innerHTML=(views[state.page]||home)();
+ if(state.page==='diseases')renderDiseaseItems();
+ if(state.page==='content')renderAdminTable();
+ document.title='대전고등학교 · Healthcool | '+(q('#view h1')?.textContent.replace(/\s+/g,' ').trim()||'학교생활 안내');
+}
+// ── Dialogs and event delegation ──
+function openDialog(title,content){
+ if(!q('#modalRoot').innerHTML)modalPrevious=document.activeElement;
+ q('#modalRoot').innerHTML='<div class="dialog-overlay" data-overlay><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogHeading" tabindex="-1"><div class="dialog-top"><h2 id="dialogHeading">'+esc(title)+'</h2>'+button('close-modal','닫기','','small')+'</div>'+content+'</section></div>';
+ document.body.style.overflow='hidden';q('.dialog').focus();
+}
+function closeDialog(restore=true){q('#modalRoot').innerHTML='';document.body.style.overflow='';if(restore&&modalPrevious?.isConnected)modalPrevious.focus();modalPrevious=null;}
+function modalError(msg){let el=q('#modalError');if(!el){el=document.createElement('div');el.id='modalError';el.className='notice warn';el.setAttribute('role','alert');q('.dialog').append(el);}el.textContent=msg;el.scrollIntoView?.({block:'nearest'});}
+function field(id,label,control,cls=''){return '<div class="form-group '+cls+'"><label for="'+esc(id)+'">'+esc(label)+'</label>'+control+'</div>';}
+function input(id,value='',type='text',attributes=''){return '<input id="'+esc(id)+'" name="'+esc(id)+'" type="'+type+'" value="'+esc(value)+'" '+attributes+'>';}
+function select(id,opts,disabled=false){return '<select id="'+esc(id)+'" name="'+esc(id)+'" '+(disabled?'disabled':'')+'>'+opts+'</select>';}
+function formRecord(record){
+ const r=record||{type:state.adminType!=='all'?state.adminType:state.adminSchool==='common'?'disease':'guideline',schoolId:state.adminSchool==='all'||state.adminSchool==='common'?'daejeon-high':state.adminSchool,scope:'all',grade:'',classNo:'',diseaseId:'',title:'',body:'',source:'',sourceUrl:'',publishedDate:today(),validFrom:today(),validTo:'',reviewBy:addDays(30),category:'exam',course:'',location:'',eventStart:'',eventEnd:'',rev:1};
+ const schoolId=r.schoolId==='common'?'daejeon-high':r.schoolId;
+ const s=schoolBy(schoolId);
+ const locked=!!record&&record.rev>1;
+ openDialog(record?'자료 수정 · v'+record.rev:'새 자료 작성',
+ '<div class="notice">학생 이름이나 건강정보는 입력하지 마세요.</div><form id="recordForm" data-id="'+esc(record?.id||'')+'"><div id="modalError" role="alert" class="notice warn" hidden></div><div class="form-grid">'+
+ field('rType','자료 유형',select('rType',options(TYPES,r.type),locked))+
+ '<input type="hidden" id="rSchool" name="rSchool" value="daejeon-high">'+
+ field('rDisease','관련 감염병',select('rDisease',diseaseOpts(r.diseaseId,'공통 / 미분류')),'disease-field')+
+ field('rScope','공개 범위',select('rScope',options({all:'학교 전체',grade:'특정 학년'},r.scope)),'school-field')+
+ field('rGrade','적용 학년',select('rGrade',numeric(s?.levels||0,r.grade,'학년 선택')),'grade-field')+
+ field('rClass','적용 반',select('rClass',numeric(s&&r.grade?s.classes[+r.grade-1]:0,r.classNo,'반 선택')),'class-field')+
+ field('rTitle','자료 제목',input('rTitle',r.title,'text','required maxlength="100"'),'full')+
+ field('rBody','안내 내용','<textarea id="rBody" name="rBody" maxlength="4000" placeholder="안내 내용">'+esc(r.body)+'</textarea>','full')+
+ field('rSource','출처 문서 / 기관',input('rSource',r.source,'text','maxlength="150"'))+
+ field('rUrl','원문 링크 (선택)',input('rUrl',r.sourceUrl,'url','placeholder="https://..." maxlength="500"'))+
+ field('rPublished','원문 발행·확인일',input('rPublished',r.publishedDate,'date'))+
+ field('rReview','재검토 예정일',input('rReview',r.reviewBy,'date'))+
+ field('rFrom','적용 시작일',input('rFrom',r.validFrom,'date'))+
+ field('rTo','적용 종료일 (선택)',input('rTo',r.validTo,'date'))+
+ field('rCategory','일정 분류',select('rCategory',options(CATEGORIES,r.category||'exam')),'event-field')+
+ field('rCourse','과목 (선택)',input('rCourse',r.course,'text','maxlength="70"'),'event-field')+
+ field('rStart','일정 시작',input('rStart',r.eventStart,'datetime-local'),'event-field')+
+ field('rEnd','일정 종료',input('rEnd',r.eventEnd,'datetime-local'),'event-field')+
+ field('rPlace','장소 (선택)',input('rPlace',r.location,'text','maxlength="100"'),'event-field full')+
+ '</div><p class="help">승인하면 바로 공개됩니다.</p><div class="actions"><button class="btn primary" type="submit" value="draft">초안 저장</button><button class="btn" type="submit" value="submit">저장 후 검수 요청</button>'+button('close-modal','취소')+'</div></form>');
+ updateRecordForm();
+}
+function updateRecordForm(rebuild=false){
+ const f=q('#recordForm');if(!f)return;
+ const type=q('#rType').value,scope=q('#rScope').value;
+ const school=schoolBy(q('#rSchool').value);
+ if(rebuild){
+   let grade=q('#rGrade').value,cls=q('#rClass').value;
+   if(!school||+grade>school.levels)grade='';
+   q('#rGrade').innerHTML=numeric(school?.levels||0,grade,'학년 선택');
+   if(!school||!grade||+cls>school.classes[+grade-1])cls='';
+   q('#rClass').innerHTML=numeric(school&&grade?school.classes[+grade-1]:0,cls,'반 선택');
+ }
+ const show=(sel,on)=>$$(sel,f).forEach(el=>el.hidden=!on);
+ show('.school-field',type!=='disease');
+ show('.grade-field',type!=='disease'&&scope!=='all');
+ show('.class-field',type!=='disease'&&scope==='class');
+ show('.disease-field',type==='disease'||type==='guideline');
+ show('.event-field',type==='event');
+}
+function recordValues(f,existing){
+ const v=id=>q('#'+id,f).value.trim();
+ const type=v('rType'),scope=type==='disease'?'all':v('rScope');
+ const id=existing?.id||uid();
+ return {...(existing||{}),id,seriesId:existing?.seriesId||id,rev:existing?.rev||1,type,
+ schoolId:type==='disease'?'common':v('rSchool'),scope,
+ grade:scope==='all'?'':v('rGrade'),classNo:scope==='class'?v('rClass'):'',
+ diseaseId:['disease','guideline'].includes(type)?v('rDisease'):'',
+ title:v('rTitle'),body:v('rBody'),source:v('rSource'),sourceUrl:v('rUrl'),
+ publishedDate:v('rPublished'),validFrom:v('rFrom'),validTo:v('rTo'),reviewBy:v('rReview'),
+ category:type==='event'?v('rCategory'):'',course:type==='event'?v('rCourse'):'',
+ eventStart:type==='event'?v('rStart'):'',eventEnd:type==='event'?v('rEnd'):'',location:type==='event'?v('rPlace'):'',
+ status:'draft',author:state.role==='teacher'?'검수 담당자':'자료 작성자',updatedAt:new Date().toISOString(),reviewNote:existing?.reviewNote||''};
+}
+function detailRecord(id){
+ const r=db.records.find(x=>x.id===id);if(!r)throw Error('자료를 찾을 수 없습니다.');
+ const old=db.records.find(x=>x.seriesId===r.seriesId&&x.id!==r.id&&x.status==='published');
+ const actions=[];
+ const arg='data-id="'+esc(r.id)+'"';
+ if(['draft','rejected'].includes(r.status)){actions.push(button('edit-record','편집',arg));actions.push(button('submit-record','검수 요청',arg,'primary'));}
+ if(['published','archived'].includes(r.status))actions.push(button('revise','새 수정본',arg));
+ if(r.status==='published'&&state.role==='teacher')actions.push(button('decision','공개 종료',arg+' data-kind="archive"','danger'));
+ if(r.status==='pending'&&state.role==='teacher'){actions.push(button('approve-record','승인 및 학생 공개',arg,'primary'));actions.push(button('decision','반려',arg+' data-kind="reject"','danger'));}
+ const oldSection=old?'<div class="card" style="margin-top:12px"><h3>기존 공개본 · 대조용</h3>'+recordCard(old)+'</div>':'';
+ const checks=r.status==='pending'&&state.role==='teacher'?'<label style="display:flex;gap:9px;align-items:start;margin:16px 0"><input type="checkbox" id="reviewConfirm" style="width:19px;height:19px;accent-color:var(--brand)"> <span>출처, 적용 대상, 기간, 내용를 확인했습니다.</span></label>':'';
+ openDialog('자료 상세 검토','<div class="record-head">'+statusTag(r)+'<span class="tiny muted">버전 '+r.rev+' · '+esc(r.author)+'</span></div>'+recordCard(r)+(r.type==='event'?'<div class="notice" style="margin-top:12px">일정: '+esc(formatDT(r.eventStart))+' ~ '+esc(formatDT(r.eventEnd))+'<br>분류: '+esc(CATEGORIES[r.category]||'미등록')+' · 장소: '+esc(r.location||'미등록')+'</div>':'')+(r.reviewNote?'<p class="notice" style="margin-top:12px">검수 메모: '+esc(r.reviewNote)+'</p>':'')+oldSection+checks+'<div class="actions">'+actions.join('')+'</div>');
+}
+function decisionDialog(id,kind){
+ const r=db.records.find(x=>x.id===id);if(!r)throw Error('자료가 없습니다.');
+ const action=kind==='archive'?'공개 종료':'반려';
+ openDialog(action+' 사유','<p class="muted">'+esc(r.title)+'</p><form id="decisionForm" data-id="'+esc(id)+'" data-kind="'+esc(kind)+'" style="margin-top:13px"><div class="form-group"><label for="decisionNote">'+action+' 사유</label><textarea required maxlength="1000" id="decisionNote"></textarea></div><div class="actions"><button type="submit" class="btn danger">'+action+' 확정</button>'+button('view-record','상세로 돌아가기','data-id="'+esc(id)+'"')+'</div></form>');
+}
+function renderPreserve(id){render();if(id)q('#'+id)?.focus();}
+function changeContext(id,val){
+ if(id==='school'){state.ctx.schoolId=val;state.ctx.grade='';state.ctx.classNo='';}
+ if(id==='grade'){state.ctx.grade=val;state.ctx.classNo='';}
+ if(id==='classNo')state.ctx.classNo=val;
+ if(state.page!=='guide')state.guideResult=null;state.checklist.clear();renderPreserve(id);
+}
+function clearHealth(){state.guide={situation:'',disease:'',from:today(),to:today(),missDays:'unknown',task26:'auto'};state.guideResult=null;state.checklist.clear();}
+function captureGuide(){const f=q('#guideForm');if(!f)return;const data=new FormData(f);state.guide={situation:data.get('situation')||'',disease:data.get('disease')||'',from:data.get('from')||'',to:data.get('to')||'',task26:data.get('task26')||'auto',missDays:data.get('missDays')||'unknown'};}
+function changeTheme(){
+ const next=document.documentElement.dataset.theme==='dark'?'light':'dark';applyTheme(next);
+ try{localStorage.setItem(THEME_KEY,next);}catch{}
+}
+function applyTheme(theme){theme=theme==='dark'?'dark':'light';document.documentElement.dataset.theme=theme;q('#themeButton').textContent=theme==='dark'?'☀':'☾';q('#themeButton').setAttribute('aria-label',theme==='dark'?'라이트 모드 전환':'다크 모드 전환');}
+function exportDemo(){
+ const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='healthcool-daejeon.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('데이터 내보내기를 요청했습니다.');
+}
+function runAction(btn){
+ const a=btn.dataset.action,id=btn.dataset.id;
+ try{
+ switch(a){
+  case 'theme':changeTheme();break;
+  case 'toggle-mode':closeDialog(false);clearHealth();goto(state.mode==='student'?'admin':'student',state.mode==='student'?'dashboard':'home');break;
+  case 'clear-guide':clearHealth();render();q('#situation')?.focus();break;
+  case 'disease-select':state.disease=id;renderDiseaseItems();q('#diseaseDetail').focus({preventScroll:true});q('#diseaseDetail').scrollIntoView({block:'start'});break;
+  case 'guide-disease':clearHealth();state.guide.disease=id;goto('student','guide');break;
+  case 'close-modal':closeDialog();break;
+  case 'new-record':if(state.mode!=='admin')break;formRecord(null);break;
+  case 'view-record':if(state.mode!=='admin')break;detailRecord(id);break;
+  case 'edit-record':{
+    if(state.mode!=='admin')break;
+    const r=db.records.find(x=>x.id===id);if(!r||!['draft','rejected'].includes(r.status))throw Error('편집 가능한 초안·반려 자료가 아닙니다.');formRecord(r);break;}
+  case 'revise':{
+    if(state.mode!=='admin')break;
+    const r=createRevision(db,id);persist();render();formRecord(r);toast('새 수정 초안을 만들었습니다. 기존 공개본은 유지됩니다.');break;}
+  case 'submit-record':if(state.mode!=='admin')break;transitionRecord(db,id,'submit',state.role);persist();closeDialog(false);render();toast('검수 요청되었습니다. 아직 학생에게 공개되지 않습니다.');break;
+  case 'approve-record':if(state.mode!=='admin')break;if(!q('#reviewConfirm')?.checked)throw Error('검수 확인 항목을 체크하세요.');transitionRecord(db,id,'approve',state.role);persist();closeDialog(false);render();toast('자료가 승인되어 해당 학생 범위에 공개됩니다.');break;
+  case 'decision':if(state.mode==='admin'&&state.role==='teacher')decisionDialog(id,btn.dataset.kind);break;
+  case 'export-demo':if(state.mode==='admin')exportDemo();break;
+  case 'reset-demo':if(state.mode==='admin')openDialog('데이터 초기화','<div class="notice warn">작성한 자료, 검수 상태 및 변경 이력이 모두 삭제됩니다.</div><div class="actions">'+button('reset-confirm','초기화 확정','','danger')+button('close-modal','취소')+'</div>');break;
+  case 'reset-confirm':if(state.mode==='admin'){db=seed();persist();closeDialog(false);render();toast('데이터를 초기화했습니다.');}break;
+ }
+ }catch(e){if(q('.dialog')){const err=q('#modalError');if(err)err.hidden=false;modalError(e.message);}else toast(e.message);}
+}
+document.addEventListener('click',e=>{
+ const skip=e.target.closest('.skip');if(skip){e.preventDefault();q('#main').focus();q('#main').scrollIntoView({block:'start'});return;}
+ const btn=e.target.closest('[data-action]');if(btn){runAction(btn);return;}
+ if(e.target.matches('[data-overlay]'))closeDialog();
+});
+document.addEventListener('change',e=>{
+ const el=e.target,id=el.id;
+ if(['school','grade','classNo'].includes(id)){changeContext(id,el.value);return;}
+ if(id==='role'){state.role=el.value;renderPreserve(id);toast('역할이 변경되었습니다.');return;}
+ if(id==='eventCategory'||id==='eventRange'){state[id]=el.value;renderPreserve(id);return;}
+ if(['adminSchool','adminType','adminStatus'].includes(id)){state[id]=el.value;renderAdminTable();return;}
+ if(el.dataset.check!==undefined){const i=+el.dataset.check;el.checked?state.checklist.add(i):state.checklist.delete(i);q('#checkCount').textContent=state.checklist.size+'/'+$$('#guideResult [data-check]').length+'개 확인';return;}
+ if(el.closest('#recordForm')&&['rType','rSchool','rScope','rGrade'].includes(id)){updateRecordForm(['rSchool','rGrade'].includes(id));return;}
+});
+document.addEventListener('input',e=>{
+ const el=e.target;
+ if(el.closest('.calc26'))scoreInput26();
+ if(el.id==='diseaseSearch'){state.disease='';state.diseaseSearch=el.value;renderDiseaseItems();}
+ if(el.id==='adminSearch'){state.adminSearch=el.value;renderAdminTable();}
+ if(el.closest('#guideForm')){if(el.id==='from'&&el.value&&(state.guide.from===state.guide.to||el.value>q('#to').value))q('#to').value=el.value;captureGuide();if(state.guideResult){state.guideResult=null;state.checklist.clear();q('#guideResult')?.remove();}}
+});
+document.addEventListener('submit',e=>{
+ const f=e.target;if(!['guideForm','recordForm','decisionForm'].includes(f.id))return;e.preventDefault();
+ try{
+ if(f.id==='guideForm'){
+   captureGuide();guidanceModel(db,state.ctx,state.guide);state.guideResult=true;state.checklist.clear();render();q('#guideResult')?.focus();q('#guideResult')?.scrollIntoView({block:'start'});
+ }else if(f.id==='recordForm'&&state.mode==='admin'){
+   const previous=f.dataset.id?db.records.find(x=>x.id===f.dataset.id):null;
+   if(previous&&!['draft','rejected'].includes(previous.status))throw Error('더 이상 편집할 수 없는 자료입니다.');
+   const r=recordValues(f,previous);if(!r.title)throw Error('자료 제목을 입력하세요.');
+   const submitting=e.submitter?.value==='submit';
+   if(submitting){const errors=validateRecord(r);if(errors.length)throw Error(errors.join(' '));}
+   if(previous)db.records[db.records.findIndex(x=>x.id===previous.id)]=r;else db.records.push(r);
+   addAudit(db,r,state.role,previous?'초안 수정':'초안 생성');
+   if(submitting)transitionRecord(db,r.id,'submit',state.role);
+   persist();closeDialog(false);render();toast(submitting?'자료를 저장하고 검수 요청했습니다.':'초안을 저장했습니다.');
+ }else if(f.id==='decisionForm'&&state.mode==='admin'){
+   transitionRecord(db,f.dataset.id,f.dataset.kind,state.role,q('#decisionNote').value);
+   persist();closeDialog(false);render();toast(f.dataset.kind==='archive'?'자료 공개를 종료했습니다.':'반려 사유를 등록했습니다.');
+ }
+ }catch(err){if(q('.dialog')){const el=q('#modalError');if(el)el.hidden=false;modalError(err.message);}else toast(err.message);}
+});
+document.addEventListener('keydown',e=>{
+ const d=q('.dialog');if(!d)return;
+ if(e.key==='Escape'){e.preventDefault();closeDialog();return;}
+ if(e.key==='Tab'){
+   const focusable=$$('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex="0"]',d).filter(el=>el.getClientRects().length);
+   const first=focusable[0],last=focusable.at(-1);if(!first){e.preventDefault();return;}
+   if(e.shiftKey&&(document.activeElement===first||document.activeElement===d)){e.preventDefault();last.focus();}
+   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+ }
+});
+window.addEventListener('hashchange',()=>{
+ const was=state.mode;closeDialog(false);readRoute();if(was!==state.mode)clearHealth();render();window.scrollTo(0,0);q('#main')?.focus({preventScroll:true});
+});
+try{applyTheme(localStorage.getItem(THEME_KEY));}catch{applyTheme('light');}
+readRoute();render();
 </script>
 </body>
 </html>
